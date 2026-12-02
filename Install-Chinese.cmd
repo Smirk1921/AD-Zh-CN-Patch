@@ -7,7 +7,7 @@ if not exist "%~dp0patch-manifest.json" goto incomplete
 if not exist "%~dp0payload\zh-cn-catalog.js" goto incomplete
 if not exist "%~dp0payload\zh-cn-runtime.js" goto incomplete
 if not exist "%~dp0payload\zh-cn.css" goto incomplete
-if not exist "%~dp0payload\fonts\LXGWWenKai-Medium.ttf" goto incomplete
+if not exist "%~dp0payload\fonts\LXGWWenKai-Medium.woff2" goto incomplete
 if not exist "%~dp0payload\fonts\OFL.txt" goto incomplete
 if not "%~2"=="" goto usage
 

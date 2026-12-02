@@ -76,8 +76,8 @@ SOFTWARE.
 ## LXGW WenKai / 霞鹜文楷
 
 - 项目：https://github.com/lxgw/LxgwWenKai
-- 字体文件：`payload/fonts/LXGWWenKai-Medium.ttf`
+- 字体文件：`payload/fonts/LXGWWenKai-Medium.woff2`
 - Copyright 2021-2026 LXGW；Copyright 2020 The Klee Project Authors
 - 许可证：SIL Open Font License 1.1
 
-完整版权声明、附加许可和 OFL 1.1 正文位于 `payload/fonts/OFL.txt`。本汉化包分发的是官方未修改 TTF，字体不可单独出售。
+完整版权声明、附加许可和 OFL 1.1 正文位于 `payload/fonts/OFL.txt`。字体未做子集裁剪或字形修改，仅由官方 TTF 无损转换为 WOFF2 以便随游戏界面加载；该转换属于 OFL 附加许可明确允许的“为网页字体分发而转换格式”的情形。字体不可单独出售。

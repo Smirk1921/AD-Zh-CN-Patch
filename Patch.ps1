@@ -29,8 +29,8 @@ $Script:AdditionalSteamRoots = @($SteamRoot)
 # Bump both lines together with patch-manifest.json whenever the payload changes.
 # SupportedManifestVersion is the version this script ships with; the upgrade
 # list is every earlier released version whose install can be rebuilt safely.
-$Script:SupportedManifestVersion = "0.3.7"
-$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6")
+$Script:SupportedManifestVersion = "0.3.8"
+$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6", "0.3.7")
 
 function Write-Step {
     param([string]$Message)
@@ -514,7 +514,7 @@ function Read-AsarFileBytes {
             $read += $count
         }
         # The unary comma keeps PowerShell from expanding every byte onto the
-        # pipeline, which is essential for the bundled 25 MB font payload.
+        # pipeline, which is essential for the bundled font payload.
         return ,$bytes
     }
     finally {
@@ -528,6 +528,88 @@ function Get-GameVersionFromAsar {
     $bytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath "AppFiles/version.txt"
     $text = (New-Object Text.UTF8Encoding($false)).GetString($bytes)
     return ($text | ConvertFrom-Json).version.ToString([Globalization.CultureInfo]::InvariantCulture)
+}
+
+function Get-ThirdPartyPatchKind {
+    # Returns a short description when the active archive is a Chinese patch
+    # built by another project, so status output and install errors can name it
+    # instead of reporting a generic "unknown archive". Our own patch is
+    # identified by its catalog/runtime files and never reaches this report.
+    param([Parameter(Mandatory = $true)][string]$AsarPath)
+    try {
+        $header = Read-AsarHeader -Path $AsarPath
+        foreach ($own in @("AppFiles/js/zh-cn-catalog.js", "AppFiles/js/zh-cn-runtime.js",
+                "AppFiles/stylesheets/fonts/LXGWWenKai-Medium.ttf")) {
+            if (Get-AsarEntry -Tree $header.Tree -ArchivePath $own) { return $null }
+        }
+        if (Get-AsarEntry -Tree $header.Tree -ArchivePath "AppFiles/stylesheets/zh-cn.css") {
+            return "source-level build, e.g. TheNotoBarth/antimatter-dimensions-steam-zh"
+        }
+        $indexBytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath "AppFiles/index.html"
+        $indexText = (New-Object Text.UTF8Encoding($false)).GetString($indexBytes)
+        if ($indexText -match '(?:^|["''/\s])zh-cn\.css') {
+            return "source-level build, e.g. TheNotoBarth/antimatter-dimensions-steam-zh"
+        }
+    }
+    catch {
+        return $null
+    }
+    return $null
+}
+
+function Find-ReclaimableOriginal {
+    # Other installers leave the pristine archive next to app.asar. Adopt it
+    # only when its SHA-256 matches the supported original byte-for-byte.
+    param(
+        [Parameter(Mandatory = $true)][string]$AsarPath,
+        [Parameter(Mandatory = $true)][string]$OriginalHash
+    )
+    $resources = Split-Path -Parent $AsarPath
+    foreach ($name in @("app.asar.zh-cn-orig.bak", "app.asar.bak")) {
+        $candidate = Join-Path $resources $name
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        if ((Get-Sha256 -Path $candidate) -eq $OriginalHash) { return $candidate }
+    }
+    return $null
+}
+
+function Get-ForeignBackupFiles {
+    param([Parameter(Mandatory = $true)][string]$AsarPath)
+    $resources = Split-Path -Parent $AsarPath
+    $found = New-Object Collections.Generic.List[string]
+    foreach ($name in @("app.asar.zh-cn-orig.bak", "app.asar.bak")) {
+        $candidate = Join-Path $resources $name
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) { $found.Add($candidate) }
+    }
+    return ,$found.ToArray()
+}
+
+function Get-PreservedScriptTags {
+    # Keep <script src> tags a player added to the active index.html (chart
+    # plugins and similar) when the archive is rebuilt from the original copy.
+    param([Parameter(Mandatory = $true)][string]$AsarPath)
+    $known = @("js/app.js", "js/chunk-vendors.js", "js/steam-firebase-config.js",
+        "js/zh-cn-catalog.js", "js/zh-cn-runtime.js")
+    $tags = New-Object Collections.Generic.List[string]
+    if (-not (Test-Path -LiteralPath $AsarPath -PathType Leaf)) { return ,$tags.ToArray() }
+    try {
+        $header = Read-AsarHeader -Path $AsarPath
+        $indexBytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath "AppFiles/index.html"
+        $indexText = (New-Object Text.UTF8Encoding($false)).GetString($indexBytes)
+    }
+    catch {
+        return ,$tags.ToArray()
+    }
+    $seen = New-Object "System.Collections.Generic.HashSet[string]"
+    foreach ($match in [regex]::Matches($indexText, '<script\b[^>]*\bsrc\s*=\s*["'']([^"'']+)["''][^>]*>\s*</script>', 'IgnoreCase')) {
+        $src = $match.Groups[1].Value.Trim()
+        if (-not $src) { continue }
+        $normalized = $src -replace '^\./', ''
+        if ($known -contains $normalized) { continue }
+        if (-not $seen.Add($src)) { continue }
+        $tags.Add($match.Value.Trim())
+    }
+    return ,$tags.ToArray()
 }
 
 function Assert-PayloadIntegrity {
@@ -544,7 +626,10 @@ function Assert-PayloadIntegrity {
 }
 
 function Build-PatchedIndex {
-    param([Parameter(Mandatory = $true)][byte[]]$OriginalBytes)
+    param(
+        [Parameter(Mandatory = $true)][byte[]]$OriginalBytes,
+        [string[]]$ExtraScriptTags = @()
+    )
     $encoding = New-Object Text.UTF8Encoding($false)
     $html = $encoding.GetString($OriginalBytes)
     if ($html.Contains([string]$Script:Manifest.indexMarker)) {
@@ -565,6 +650,10 @@ function Build-PatchedIndex {
         '  <!-- ' + [string]$Script:Manifest.indexMarker + ' -->' + "`n" +
         '  <script defer src="js/zh-cn-catalog.js"></script>' + "`n" +
         '  <script defer src="js/zh-cn-runtime.js"></script>'
+    foreach ($tag in $ExtraScriptTags) {
+        if ([string]::IsNullOrWhiteSpace($tag)) { continue }
+        $injection += "`n  " + $tag.Trim()
+    }
     $html = $html.Replace($scriptAnchor, $injection)
     return ,$encoding.GetBytes($html)
 }
@@ -589,13 +678,14 @@ function Copy-StreamRange {
 function Build-PatchedAsar {
     param(
         [Parameter(Mandatory = $true)][string]$OriginalPath,
-        [Parameter(Mandatory = $true)][string]$OutputPath
+        [Parameter(Mandatory = $true)][string]$OutputPath,
+        [string[]]$ExtraScriptTags = @()
     )
     Assert-PayloadIntegrity
     $header = Read-AsarHeader -Path $OriginalPath
     $originalDataLength = [int64]$header.ArchiveLength - [int64]$header.DataOffset
     $indexBytes = Read-AsarFileBytes -ArchivePath $OriginalPath -Header $header -InternalPath "AppFiles/index.html"
-    $patchedIndex = Build-PatchedIndex -OriginalBytes $indexBytes
+    $patchedIndex = Build-PatchedIndex -OriginalBytes $indexBytes -ExtraScriptTags $ExtraScriptTags
 
     $appendItems = New-Object Collections.ArrayList
     [void]$appendItems.Add([pscustomobject]@{
@@ -810,6 +900,29 @@ function Resolve-InstallSource {
     # patch. The new archive is then rebuilt from the pristine backup.
     if (-not $State -or [string]$State.status -ne "installed" -or
         -not $State.patchedSha256 -or $CurrentHash -ne ([string]$State.patchedSha256).ToUpperInvariant()) {
+        # Another Chinese patch may own the archive. When it left a byte-exact
+        # copy of the supported original next to app.asar, rebuild from that
+        # copy so the player does not have to verify game files manually.
+        $reclaimable = Find-ReclaimableOriginal -AsarPath $AsarPath -OriginalHash $originalHash
+        if ($reclaimable) {
+            Assert-CompatibleOriginal -ResolvedGameRoot $ResolvedGameRoot -AsarPath $reclaimable -CurrentHash $originalHash
+            Write-Step "Detected another Chinese patch. Its backup is the supported original: $reclaimable"
+            Write-Step "The new patch will be built from that verified original archive."
+            return [pscustomobject]@{
+                OriginalPath = $reclaimable
+                BackupPath = $null
+                IsUpgrade = $false
+            }
+        }
+        $thirdParty = Get-ThirdPartyPatchKind -AsarPath $AsarPath
+        if ($thirdParty) {
+            throw ("Another Simplified Chinese patch is installed ({0}). Restore the original files with that patch's own restore option (or Steam 'Verify integrity of game files'), then run this installer again. No files were changed." -f $thirdParty)
+        }
+        $foreignBackups = Get-ForeignBackupFiles -AsarPath $AsarPath
+        if ($foreignBackups.Count -gt 0) {
+            $names = @($foreignBackups | ForEach-Object { Split-Path -Leaf $_ }) -join ", "
+            throw ("Another patch installer left {0} next to app.asar, but it is not the supported original archive. Restore the original files (Steam 'Verify integrity of game files'), then run this installer again. No files were changed." -f $names)
+        }
         throw "Unsupported app.asar SHA-256: $CurrentHash. Steam may have updated the game; no files were changed."
     }
     if (-not $State.patchVersion -or [string]$State.patchVersion -eq [string]$Script:Manifest.patchVersion) {
@@ -900,6 +1013,25 @@ function Show-Status {
         }
     }
     catch { }
+    $reclaimable = Find-ReclaimableOriginal -AsarPath $asarPath -OriginalHash $originalHash
+    if ($reclaimable) {
+        Write-Step "Status: another Simplified Chinese patch is installed; it left the supported original at $reclaimable."
+        Write-Step "Run Install to rebuild this patch from that verified original archive."
+        return
+    }
+    $thirdParty = Get-ThirdPartyPatchKind -AsarPath $asarPath
+    if ($thirdParty) {
+        Write-Step "Status: another Simplified Chinese patch is installed ($thirdParty)."
+        Write-Step "This installer will not overwrite it. Restore the original files first, then run Install."
+        return
+    }
+    $foreignBackups = Get-ForeignBackupFiles -AsarPath $asarPath
+    if ($foreignBackups.Count -gt 0) {
+        $names = @($foreignBackups | ForEach-Object { Split-Path -Leaf $_ }) -join ", "
+        Write-Step "Status: another patch installer left $names next to app.asar, but the current archive is not the supported original."
+        Write-Step "Restore the original files (Steam 'Verify integrity of game files'), then run Install."
+        return
+    }
     Write-Step "Status: unknown or updated game archive. The patch will refuse to overwrite it."
 }
 
@@ -958,7 +1090,17 @@ function Install-Patch {
         else {
             Write-Step "Building a patched ASAR from the verified local game archive..."
         }
-        Build-PatchedAsar -OriginalPath ([string]$installSource.OriginalPath) -OutputPath $temporary
+        # Carry over player-added script tags only when the active archive is
+        # the original build or one of our own patches. A foreign Chinese patch
+        # may ship its own loader scripts, and those must not survive here.
+        $preservedScripts = @()
+        if ([bool]$installSource.IsUpgrade -or (Test-SamePath -Left ([string]$installSource.OriginalPath) -Right $asarPath)) {
+            $preservedScripts = Get-PreservedScriptTags -AsarPath $asarPath
+            if ($preservedScripts.Count -gt 0) {
+                Write-Step ("Preserving {0} existing user script tag(s) from the active index.html." -f $preservedScripts.Count)
+            }
+        }
+        Build-PatchedAsar -OriginalPath ([string]$installSource.OriginalPath) -OutputPath $temporary -ExtraScriptTags $preservedScripts
         Assert-PatchedAsar -Path $temporary
         $patchedHash = Get-Sha256 -Path $temporary
 

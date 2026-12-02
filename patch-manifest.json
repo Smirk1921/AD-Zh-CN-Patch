@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "patchVersion": "0.3.7",
+  "patchVersion": "0.3.8",
   "displayName": "Antimatter Dimensions Simplified Chinese Patch",
-  "indexMarker": "AD-ZH-CN-PATCH:0.3.7",
+  "indexMarker": "AD-ZH-CN-PATCH:0.3.8",
   "game": {
     "appId": "1399720",
     "buildId": "16370635",
@@ -35,7 +35,7 @@
       "source": "payload\\zh-cn-catalog.js",
       "archivePath": "AppFiles/js/zh-cn-catalog.js",
       "size": 1561748,
-      "sha256": "67756C4291D931D04411AB2CE296387BFA5B52B857765881EEF41608020CC07D"
+      "sha256": "A38D5A03FCCE502F6EDA0C8A7C96E945FF055A4A5B11E81A4E6DA3D8B24F08E7"
     },
     {
       "source": "payload\\zh-cn-runtime.js",
@@ -46,14 +46,14 @@
     {
       "source": "payload\\zh-cn.css",
       "archivePath": "AppFiles/stylesheets/zh-cn.css",
-      "size": 2621,
-      "sha256": "0CF5078AB197286C738CAD13486791A15CA2D8E8F0E1927883A82602BC459D67"
+      "size": 2619,
+      "sha256": "F555312019C331224E232C7CB087611941FB728D9E46A09B45B0B4CEE308C2F0"
     },
     {
-      "source": "payload\\fonts\\LXGWWenKai-Medium.ttf",
-      "archivePath": "AppFiles/stylesheets/fonts/LXGWWenKai-Medium.ttf",
-      "size": 25379848,
-      "sha256": "D4BDEB38A39151D74D084CBA5090F8CB7D20BF83EEDB78C35939AE70B9F4E3F6"
+      "source": "payload\\fonts\\LXGWWenKai-Medium.woff2",
+      "archivePath": "AppFiles/stylesheets/fonts/LXGWWenKai-Medium.woff2",
+      "size": 8952188,
+      "sha256": "EC2022329B12DE91682436D5DDB0353B71D5CFFFCAA83763B3861AD898E1047F"
     },
     {
       "source": "payload\\fonts\\OFL.txt",

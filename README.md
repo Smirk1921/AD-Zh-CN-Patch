@@ -1,10 +1,10 @@
-# 《反物质维度》简体中文汉化补丁（0.3.7 社区热修版）
+# 《反物质维度》简体中文汉化补丁（0.3.8 社区热修版）
 
 这是适用于 Steam Windows 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
 
 本仓库在上游 0.3.2 补丁的基础上，对遗漏翻译做了一次系统性的整理与修复（详见下文[本仓库的工作](#本仓库的工作)）。补丁包含中文文本、中文字体和安装/卸载工具；无需安装 Node.js、Python 或其他软件，也不需要联网。
 
-补丁版本号（`0.3.7`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
+补丁版本号（`0.3.8`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
 
 **本仓库不包含、也不分发任何游戏本体文件**；安装器仅替换游戏目录中的 `resources/app.asar`，并会先校验游戏版本与原文件哈希。
 
@@ -18,6 +18,23 @@
 - **霞鹜文楷字体**：LXGW（SIL OFL 1.1）。
 
 完整的第三方许可文本见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 `payload/fonts/OFL.txt`。
+
+## 与其他汉化包的关系
+
+Steam 版的汉化并不只有本仓库，按谱系区分：
+
+| 项目 | 方式 | 与本仓库的关系 |
+| --- | --- | --- |
+| [aquamarine309/ADChinese](https://github.com/aquamarine309/ADChinese) | 网页版源码内汉化 | 本补丁译文的**上游**（见上文致谢） |
+| [TheNotoBarth/antimatter-dimensions-steam-zh](https://github.com/TheNotoBarth/antimatter-dimensions-steam-zh) | Steam 源码级重编译 | 以本仓库 0.3.7 的翻译目录为译文来源，已在 `THIRD_PARTY_NOTICES` 中署名；与本补丁**互斥** |
+| [Counting777Stars/fwz](https://github.com/Counting777Stars/fwz) | 预构建 `app.asar` 一键替换 | 独立谱系，目标同为 Steam 版；与本补丁**互斥** |
+| [oooo0h/antimatter-dimensions-zh](https://github.com/oooo0h/antimatter-dimensions-zh) | GitHub Pages 网页版 | 使用本仓库 Round 7 的 payload 快照（不含 0.3.3 之后的修正），与本地安装无关 |
+| [mushduck/ADEChinese](https://github.com/mushduck/ADEChinese) | 《终局》模组的硬编码汉化 | 不同游戏版本，不能用于 Steam 版 |
+
+同一份 `resources/app.asar` 只能被一个补丁占用：
+
+- 本安装器会识别上述项目的产物。若当前是源码级汉化（含 `stylesheets/zh-cn.css` 且没有本补丁的 `js/zh-cn-catalog.js`），会提示先还原英文；若对方在 `resources` 下留有**哈希与受支持原版完全一致**的备份（`app.asar.zh-cn-orig.bak`、`app.asar.bak`），安装器会直接采用该备份重建，无需手动“验证游戏文件完整性”。
+- 反向迁移（先装本补丁、再装其他汉化）时，请先运行 `Uninstall-Chinese.cmd`。部分安装器会把当前 `app.asar` 当作“英文原版”备份，导致其“还原英文”实际还原成中文。
 
 ## 本仓库的工作
 
@@ -50,10 +67,17 @@
 
 **验证方法**：将补丁运行时的匹配核心原样移植到独立验证台；每轮修改都通过占位符/标签/汉字/冲突机械校验，并运行覆盖全部历史修复的回归用例（最终 247 用例）；另对全部 33 个 `ToggleButton` 标签逐一扫描 `标签 ON/OFF` 形态。对游戏 `app.asar` 的每次重建都做 764 个文件的字节级回比对。静态全量覆盖率扫描显示已覆盖 UI 候选从 12,710 条提升至 13,579 条。
 
+**0.3.8 变更（不涉及译文）**：
+
+- **第三方汉化包识别与迁移**：`Check-Patch.cmd` 与安装器现在能分辨“源码级汉化”与“预构建 asar 一键包”。对方留在 `resources` 下的原版备份若哈希与受支持原版一致，安装器会直接用它重建，不再要求玩家先手动“验证游戏文件完整性”；若备份已被污染或不存在，则给出明确的还原指引。
+- **保留玩家脚本**：从原版或本补丁的旧版升级时，`index.html` 中玩家自行加入的 `<script src>`（如点数图表插件）会被保留；从其他汉化包迁移时不会保留对方自己的加载脚本。
+- **字体改为 woff2**：霞鹜文楷由 25.4 MB TTF 转为 8.5 MB WOFF2（8,952,188 字节）。转换前后均为 46,867 个字形、46,490 个码位，未做子集裁剪。
+- 运行时脚本 `zh-cn-runtime.js` 与翻译目录的覆盖范围不变。
+
 **兼容性说明**：
 
 - 本包 `payload/zh-cn-catalog.js` 与上游 0.3.2 的哈希不同。已安装上游 0.3.2 的用户请先运行上游的 `Uninstall-Chinese.cmd` 还原原版，再安装本包。
-- 从本仓库的旧热修版（0.3.2）升级：直接双击 `Install-Chinese.cmd` 即可，安装器会从已验证的原版备份重建。**注意**：重建基于原版 `app.asar`，因此若你另外装了修改 `app.asar` 的 Mod（如 HoldKeys 长按 Mod），升级后需要重新安装该 Mod（按「先汉化、后其它 Mod」的顺序）。
+- 从本仓库的旧热修版（0.3.2–0.3.7）升级：直接双击 `Install-Chinese.cmd` 即可，安装器会从已验证的原版备份重建。**注意**：重建基于原版 `app.asar`，因此若你另外装了修改 `app.asar` 的 Mod（如 HoldKeys 长按 Mod），升级后需要重新安装该 Mod（按「先汉化、后其它 Mod」的顺序）。
 - 本包可与 HoldKeys 长按 Mod（锚点式安装的版本）共存；建议安装顺序：先汉化、后其它 Mod。
 - 游戏更新后请先运行 `Check-Patch.cmd` 查看状态，等待适配版本，不要手动替换 `app.asar`。
 

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "LXGW WenKai AD Web";
-  src: url("fonts/LXGWWenKai-Medium.ttf") format("truetype");
+  src: url("fonts/LXGWWenKai-Medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
@@ -10,7 +10,7 @@
    replacing the game's Latin face, icon fonts, or deliberately unusual themes. */
 @font-face {
   font-family: Typewriter;
-  src: url("fonts/LXGWWenKai-Medium.ttf") format("truetype");
+  src: url("fonts/LXGWWenKai-Medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
