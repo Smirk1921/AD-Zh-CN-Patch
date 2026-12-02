@@ -38,7 +38,7 @@
  * dilationPenalty description, and the bare "Next" wording.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.8",
+  "patchVersion": "0.3.9",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,

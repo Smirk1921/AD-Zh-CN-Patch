@@ -29,8 +29,8 @@ $Script:AdditionalSteamRoots = @($SteamRoot)
 # Bump both lines together with patch-manifest.json whenever the payload changes.
 # SupportedManifestVersion is the version this script ships with; the upgrade
 # list is every earlier released version whose install can be rebuilt safely.
-$Script:SupportedManifestVersion = "0.3.8"
-$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6", "0.3.7")
+$Script:SupportedManifestVersion = "0.3.9"
+$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6", "0.3.7", "0.3.8")
 
 function Write-Step {
     param([string]$Message)
@@ -141,6 +141,32 @@ function Get-NormalizedFullPath {
     return $full
 }
 
+function Join-SafePath {
+    param(
+        [Parameter(Mandatory = $true)][string]$Base,
+        [Parameter(Mandatory = $true)][string]$Child
+    )
+    # Join-Path resolves through the PowerShell provider and throws
+    # DriveNotFoundException when the base lives on a Steam library whose
+    # drive is not connected (external or network libraries). Combine is a
+    # string-only join; every caller still verifies existence with Test-Path.
+    return [IO.Path]::Combine($Base, $Child)
+}
+
+function Test-LibraryAvailable {
+    param([string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path)) { return $false }
+    try {
+        $expanded = [Environment]::ExpandEnvironmentVariables($Path)
+        $root = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($expanded))
+    }
+    catch { return $false }
+    # Only drive-letter roots can be ruled out without touching the file
+    # system. UNC and device roots are left for Test-Path to decide.
+    if ($root -match '^[A-Za-z]:\\?$') { return [IO.Directory]::Exists($root) }
+    return $true
+}
+
 function Test-SamePath {
     param(
         [string]$Left,
@@ -210,11 +236,16 @@ function Get-SteamLibraryRoots {
     param([Parameter(Mandatory = $true)][string]$SteamRoot)
     $libraries = New-Object "Collections.Generic.List[string]"
     Add-CandidatePath -List $libraries -Path $SteamRoot
-    $vdf = Join-Path $SteamRoot "steamapps\libraryfolders.vdf"
+    $vdf = Join-SafePath -Base $SteamRoot -Child "steamapps\libraryfolders.vdf"
     if (Test-Path -LiteralPath $vdf -PathType Leaf) {
         $text = Read-Utf8TextFile -Path $vdf
         foreach ($match in [regex]::Matches($text, '"path"\s+"([^"]+)"', [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
-            Add-CandidatePath -List $libraries -Path ($match.Groups[1].Value -replace '\\\\', '\')
+            $libraryPath = $match.Groups[1].Value -replace '\\\\', '\'
+            if (-not (Test-LibraryAvailable -Path $libraryPath)) {
+                Write-Step "Skipping Steam library on a drive that is not connected: $libraryPath"
+                continue
+            }
+            Add-CandidatePath -List $libraries -Path $libraryPath
         }
     }
     return $libraries
@@ -239,7 +270,7 @@ function Get-AppManifestForGameRoot {
     param([Parameter(Mandatory = $true)][string]$ResolvedGameRoot)
     $commonDirectory = Split-Path -Parent $ResolvedGameRoot
     $steamAppsDirectory = Split-Path -Parent $commonDirectory
-    return Read-SteamAppManifest -Path (Join-Path $steamAppsDirectory "appmanifest_1399720.acf")
+    return Read-SteamAppManifest -Path (Join-SafePath -Base $steamAppsDirectory -Child "appmanifest_1399720.acf")
 }
 
 function Test-GameRootShape {
@@ -247,8 +278,8 @@ function Test-GameRootShape {
     if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Container)) {
         return $false
     }
-    return (Test-Path -LiteralPath (Join-Path $Path "Antimatter Dimensions.exe") -PathType Leaf) -and
-        (Test-Path -LiteralPath (Join-Path $Path "resources\app.asar") -PathType Leaf)
+    return (Test-Path -LiteralPath (Join-SafePath -Base $Path -Child "Antimatter Dimensions.exe") -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-SafePath -Base $Path -Child "resources\app.asar") -PathType Leaf)
 }
 
 function Add-ManifestGameRoot {
@@ -256,9 +287,9 @@ function Add-ManifestGameRoot {
         [Parameter(Mandatory = $true)][object]$List,
         [Parameter(Mandatory = $true)][string]$SteamAppsDirectory
     )
-    $manifest = Read-SteamAppManifest -Path (Join-Path $SteamAppsDirectory "appmanifest_1399720.acf")
+    $manifest = Read-SteamAppManifest -Path (Join-SafePath -Base $SteamAppsDirectory -Child "appmanifest_1399720.acf")
     if (-not $manifest -or $manifest.AppId -ne "1399720" -or -not $manifest.InstallDir) { return }
-    Add-CandidatePath -List $List -Path (Join-Path $SteamAppsDirectory ("common\{0}" -f $manifest.InstallDir))
+    Add-CandidatePath -List $List -Path (Join-SafePath -Base $SteamAppsDirectory -Child ("common\{0}" -f $manifest.InstallDir))
 }
 
 function Get-ExplicitGameRoots {
@@ -295,7 +326,7 @@ function Get-ExplicitGameRoots {
         }
         Add-ManifestGameRoot -List $candidates -SteamAppsDirectory $full
         foreach ($library in Get-SteamLibraryRoots -SteamRoot $full) {
-            Add-ManifestGameRoot -List $candidates -SteamAppsDirectory (Join-Path $library "steamapps")
+            Add-ManifestGameRoot -List $candidates -SteamAppsDirectory (Join-SafePath -Base $library -Child "steamapps")
         }
         if ([string]::Equals($leafName, "common", [StringComparison]::OrdinalIgnoreCase)) {
             Add-ManifestGameRoot -List $candidates -SteamAppsDirectory (Split-Path -Parent $full)
@@ -376,10 +407,10 @@ function Resolve-GameInstallation {
     foreach ($steamRoot in Get-SteamRoots) {
         if (-not (Test-Path -LiteralPath $steamRoot -PathType Container)) { continue }
         foreach ($library in Get-SteamLibraryRoots -SteamRoot $steamRoot) {
-            $manifestPath = Join-Path $library "steamapps\appmanifest_1399720.acf"
+            $manifestPath = Join-SafePath -Base $library -Child "steamapps\appmanifest_1399720.acf"
             $appManifest = Read-SteamAppManifest -Path $manifestPath
             if (-not $appManifest -or -not $appManifest.InstallDir) { continue }
-            Add-CandidatePath -List $candidates -Path (Join-Path $library ("steamapps\common\{0}" -f $appManifest.InstallDir))
+            Add-CandidatePath -List $candidates -Path (Join-SafePath -Base $library -Child ("steamapps\common\{0}" -f $appManifest.InstallDir))
         }
     }
 

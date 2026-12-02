@@ -1,10 +1,10 @@
-# 《反物质维度》简体中文汉化补丁（0.3.8 社区热修版）
+# 《反物质维度》简体中文汉化补丁（0.3.9 社区热修版）
 
 这是适用于 Steam Windows 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
 
 本仓库在上游 0.3.2 补丁的基础上，对遗漏翻译做了一次系统性的整理与修复（详见下文[本仓库的工作](#本仓库的工作)）。补丁包含中文文本、中文字体和安装/卸载工具；无需安装 Node.js、Python 或其他软件，也不需要联网。
 
-补丁版本号（`0.3.8`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
+补丁版本号（`0.3.9`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
 
 **本仓库不包含、也不分发任何游戏本体文件**；安装器仅替换游戏目录中的 `resources/app.asar`，并会先校验游戏版本与原文件哈希。
 
@@ -73,6 +73,12 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 - **保留玩家脚本**：从原版或本补丁的旧版升级时，`index.html` 中玩家自行加入的 `<script src>`（如点数图表插件）会被保留；从其他汉化包迁移时不会保留对方自己的加载脚本。
 - **字体改为 woff2**：霞鹜文楷由 25.4 MB TTF 转为 8.5 MB WOFF2（8,952,188 字节）。转换前后均为 46,867 个字形、46,490 个码位，未做子集裁剪。
 - 运行时脚本 `zh-cn-runtime.js` 与翻译目录的覆盖范围不变。
+
+**0.3.9 变更（仅安装器）**：
+
+- 修复 Steam 库所在磁盘未连接时安装器直接失败的问题（[issue #1](https://github.com/Smirk1921/AD-Zh-CN-Patch/issues/1)）。根因是 `Join-Path` 会经 PowerShell provider 解析并在盘符不存在时抛 `DriveNotFoundException`；现已改用字符串拼接 + 盘符探测，断开的库会被跳过并提示 `Skipping Steam library on a drive that is not connected: …`，其余库继续扫描。
+- 同时覆盖三种相关场景：安装器自动扫描、拖入 Steam 根目录、以及游戏本身装在已拔出移动硬盘上时的目录探测。
+- payload 与 0.3.8 相同，仅版本标记变化。
 
 **兼容性说明**：
 
