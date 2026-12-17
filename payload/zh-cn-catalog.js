@@ -49,9 +49,13 @@
  * Local hotfix (round 16, 2026-12-17): revive legacy {0}/{value} placeholder
  * rules (patterns + exacts moved to patterns), perk '- ' prefix, glyph
  * tooltip name, Reality modal gain sentence, Reality-reset duration.
+ * Local hotfix (round 17, 2026-12-17): move revived legacy placeholder
+ * rules behind curated rules (stop them shadowing specific sentences),
+ * exact glyph tooltip names, Total Antimatter requirement rules, and
+ * Normal Challenge display-name exacts.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.13",
+  "patchVersion": "0.3.14",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -74,6 +78,67 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "runtimeEquivalentPatternsSkipped": 5
   },
   "exact": {
+    "Celestial Glyph of Time": "超神符文：时间",
+    "Celestial Glyph of Dilation": "超神符文：时间膨胀",
+    "Celestial Glyph of Replication": "超神符文：复制",
+    "Celestial Glyph of Infinity": "超神符文：无限",
+    "Celestial Glyph of Power": "超神符文：力量",
+    "Celestial Glyph of Effarig": "超神符文：鹿颈长",
+    "Transcendent Glyph of Time": "卓越符文：时间",
+    "Transcendent Glyph of Dilation": "卓越符文：时间膨胀",
+    "Transcendent Glyph of Replication": "卓越符文：复制",
+    "Transcendent Glyph of Infinity": "卓越符文：无限",
+    "Transcendent Glyph of Power": "卓越符文：力量",
+    "Transcendent Glyph of Effarig": "卓越符文：鹿颈长",
+    "Mythical Glyph of Time": "传说符文：时间",
+    "Mythical Glyph of Dilation": "传说符文：时间膨胀",
+    "Mythical Glyph of Replication": "传说符文：复制",
+    "Mythical Glyph of Infinity": "传说符文：无限",
+    "Mythical Glyph of Power": "传说符文：力量",
+    "Mythical Glyph of Effarig": "传说符文：鹿颈长",
+    "Legendary Glyph of Time": "传奇符文：时间",
+    "Legendary Glyph of Dilation": "传奇符文：时间膨胀",
+    "Legendary Glyph of Replication": "传奇符文：复制",
+    "Legendary Glyph of Infinity": "传奇符文：无限",
+    "Legendary Glyph of Power": "传奇符文：力量",
+    "Legendary Glyph of Effarig": "传奇符文：鹿颈长",
+    "Epic Glyph of Time": "史诗符文：时间",
+    "Epic Glyph of Dilation": "史诗符文：时间膨胀",
+    "Epic Glyph of Replication": "史诗符文：复制",
+    "Epic Glyph of Infinity": "史诗符文：无限",
+    "Epic Glyph of Power": "史诗符文：力量",
+    "Epic Glyph of Effarig": "史诗符文：鹿颈长",
+    "Rare Glyph of Time": "稀有符文：时间",
+    "Rare Glyph of Dilation": "稀有符文：时间膨胀",
+    "Rare Glyph of Replication": "稀有符文：复制",
+    "Rare Glyph of Infinity": "稀有符文：无限",
+    "Rare Glyph of Power": "稀有符文：力量",
+    "Rare Glyph of Effarig": "稀有符文：鹿颈长",
+    "Uncommon Glyph of Time": "罕见符文：时间",
+    "Uncommon Glyph of Dilation": "罕见符文：时间膨胀",
+    "Uncommon Glyph of Replication": "罕见符文：复制",
+    "Uncommon Glyph of Infinity": "罕见符文：无限",
+    "Uncommon Glyph of Power": "罕见符文：力量",
+    "Uncommon Glyph of Effarig": "罕见符文：鹿颈长",
+    "Common Glyph of Time": "普通符文：时间",
+    "Common Glyph of Dilation": "普通符文：时间膨胀",
+    "Common Glyph of Replication": "普通符文：复制",
+    "Common Glyph of Infinity": "普通符文：无限",
+    "Common Glyph of Power": "普通符文：力量",
+    "Common Glyph of Effarig": "普通符文：鹿颈长",
+    "Pure Glyph of Reality": "纯净符文：现实",
+    "1st Antimatter Dimension Autobuyer Challenge": "第 1 反物质维度自动购买器挑战",
+    "2nd Antimatter Dimension Autobuyer Challenge": "第 2 反物质维度自动购买器挑战",
+    "3rd Antimatter Dimension Challenge": "第 3 反物质维度挑战",
+    "4th Antimatter Dimension Autobuyer Challenge": "第 4 反物质维度自动购买器挑战",
+    "5th Antimatter Dimension Autobuyer Challenge": "第 5 反物质维度自动购买器挑战",
+    "6th Antimatter Dimension Autobuyer Challenge": "第 6 反物质维度自动购买器挑战",
+    "7th Antimatter Dimension Autobuyer Challenge": "第 7 反物质维度自动购买器挑战",
+    "8th Antimatter Dimension Autobuyer Challenge": "第 8 反物质维度自动购买器挑战",
+    "Tickspeed Autobuyer Challenge": "计数频率自动购买器挑战",
+    "Automated Dimension Boosts Challenge": "自动维度提升挑战",
+    "Automated Antimatter Galaxies Challenge": "自动反物质星系挑战",
+    "Automated Big Crunches Challenge": "自动大坍缩挑战",
     "Mouseover": "将鼠标悬停于",
     "Void": "虚空",
     "Perk Points.": "复兴点数。",
@@ -5744,6 +5809,20 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
   },
   "patterns": [
     {
+      "from": "Requirement: {{#0}} Total Antimatter this Eternity",
+      "to": "解锁条件：本永恒内总反物质达到 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Requirement: {{#0}} Total Antimatter",
+      "to": "解锁条件：总反物质达到 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
       "from": "Thanks for your dedication for the game! You reached {{#0}} Eternity Points on your first Reality.",
       "to": "感谢你对游戏的奉献！你在第一次现实中获得了 {{#0}} 永恒点数。"
     },
@@ -6122,20 +6201,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       }
     },
     {
-      "from": "{{#0}} Glyph of {{#1}}",
-      "to": "{{#0}}符文：{{#1}}",
-      "captureTypes": [
-        "text",
-        "text"
-      ],
-      "captureTransforms": {
-        "0": "translate",
-        "1": "translate"
-      }
-    },
-    {
       "from": "You will gain {{#0}}, {{#1}}, and {{#2}}.",
-      "to": "你将获得 {{#0}}、{{#1}} 和 {{#2}}。",
+      "to": "你将获得 {{#0}}、{{#1}}和 {{#2}}。",
       "captureTypes": [
         "text",
         "text",
@@ -7010,1138 +7077,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "captureTransforms": {
         "0": "translate",
         "1": "translate"
-      }
-    },
-    {
-      "from": " {{#0}} and close this modal ",
-      "to": "{{#0}} 并关闭此弹窗"
-    },
-    {
-      "from": " Cannot generate template (You have {{#0}}) ",
-      "to": "无法生成模板（你当前有 {{#0}}）"
-    },
-    {
-      "from": " Your new name will be {{#0}} ",
-      "to": "你的新名字将为 {{#0}}"
-    },
-    {
-      "from": " This will irreversibly delete {{#0}}! ",
-      "to": "这将不可逆地删除 {{#0}}！"
-    },
-    {
-      "from": " Get a hint about the Reality itself ({{#0}} left) ",
-      "to": "获取一条关于现实本身的提示（剩余 {{#0}} 条）",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Get a hint on what Glyphs to use ({{#0}} left) ",
-      "to": "获取一条关于该使用哪些符文的提示（剩余 {{#0}} 条）",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You will reach this if you charge your Black Hole for {{#0}}. ",
-      "to": "为黑洞充能 {{#0}} 即可达到此目标。",
-      "captureTransforms": {
-        "0": "duration"
-      }
-    },
-    {
-      "from": " Projected Glyph Level: {{#0}} ",
-      "to": "预计符文等级：{{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " {{#0}} will not be imported due to the {{#1}} constant limit. ",
-      "to": "由于 {{#1}} 常量上限，{{#0}} 将不会被导入。"
-    },
-    {
-      "from": "Preset slot #{{#0}}",
-      "to": "预设槽位 #{{#0}}"
-    },
-    {
-      "from": " Full game completions: {{#0}} ",
-      "to": "完全通关次数：{{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Your current input {{#0}} ",
-      "to": "你当前的输入{{#0}} "
-    },
-    {
-      "from": " Your current input will be {{#0}} the number ",
-      "to": "你当前的输入将{{#0}}数字 "
-    },
-    {
-      "from": " The \"{{#0}}\" Set contains the following {{#1}}: ",
-      "to": "“{{#0}}”配置包含以下{{#1}}："
-    },
-    {
-      "from": " You have no custom options for changing Glyph {{#0}}s. ",
-      "to": "你没有用于更改符文{{#0}}的自定义选项。"
-    },
-    {
-      "from": " Glyph BG color: {{#0}} ",
-      "to": "符文背景颜色：{{#0}}"
-    },
-    {
-      "from": "{{#0}} AI messages",
-      "to": "{{#0}} AI 消息",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} message repeat buffer",
-      "to": "{{#0}} 条消息重复缓冲",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} scroll speed",
-      "to": "{{#0}} 滚动速度",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Minimum for commas in exponent: {{#0}} digits",
-      "to": "指数中使用逗号的最小值：{{#0}} 位",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Minimum for notation in exponent: {{#0}} digits",
-      "to": "指数中使用计数法的最小值：{{#0}} 位",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You are about to {{#0}} {{#1}} ",
-      "to": "你即将{{#0}}{{#1}}"
-    },
-    {
-      "from": " If you exit Dilation now, you will {{#0}}. ",
-      "to": "如果你现在退出时间膨胀，你将{{#0}}。"
-    },
-    {
-      "from": " Reality Glyph level must be higher than {{#0}} ",
-      "to": "现实符文等级必须高于 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Replacing a Glyph will restart this {{#0}}. ",
-      "to": "替换符文将重启当前的{{#0}}。"
-    },
-    {
-      "from": "Importing this {{#0}} will not purchase any new Time Studies.",
-      "to": "导入此{{#0}}不会购买任何新的时间研究。"
-    },
-    {
-      "from": " Are you sure you want to change to the {{#0}} editor? ",
-      "to": "你确定要切换到{{#0}}编辑器吗？"
-    },
-    {
-      "from": " {{#0}} Condition Lock ",
-      "to": "{{#0}}条件锁"
-    },
-    {
-      "from": " fail the requirement for the {{#0}} \"{{#1}}\" ",
-      "to": "无法满足{{#0}}“{{#1}}”的条件"
-    },
-    {
-      "from": " {{#0}} all reactions ",
-      "to": "{{#0}}所有反应"
-    },
-    {
-      "from": " {{#0}} all autobuyers ",
-      "to": "{{#0}}所有自动购买器"
-    },
-    {
-      "from": " Autobuyer will trigger at the Glyph level cap of {{#0}}. ",
-      "to": "自动购买器将在符文等级上限为 {{#0}} 时触发。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Your script has the following {{#0}}:",
-      "to": "你的脚本存在以下{{#0}}："
-    },
-    {
-      "from": " Charged (Activates with Black Hole 1, {{#0}} remaining) ",
-      "to": "已充能（与黑洞 1 同时激活，剩余 {{#0}}）"
-    },
-    {
-      "from": " Inactive (Activation in {{#0}}) ",
-      "to": "未激活（{{#0}} 后激活）"
-    },
-    {
-      "from": " {{#0}} Black Hole ",
-      "to": "{{#0}} 黑洞"
-    },
-    {
-      "from": " Starts at {{#0}} faster for {{#1}} seconds, once per hour. ",
-      "to": "初始为 {{#0}} 的速度，持续 {{#1}} 秒，每小时一次。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " by a random value between +{{#0}} and +{{#1}}. ",
-      "to": "，随机幅度介于 +{{#0}} 到 +{{#1}} 之间。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " You have {{#0}}. ",
-      "to": "你拥有 {{#0}}。"
-    },
-    {
-      "from": " you will actually gain a total of {{#0}} ({{#1}}/min). ",
-      "to": "你实际将总共获得 {{#0}}（{{#1}}/分钟）。",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": " You will gain {{#0}} next Reality ({{#1}}/min). ",
-      "to": "你将在下次现实时获得 {{#0}}（{{#1}}/分钟）。",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": " Time to obtain: {{#0}} ",
-      "to": "获得所需时间：{{#0}}"
-    },
-    {
-      "from": " {{#0}} ticks / sec ",
-      "to": "{{#0}} 次/秒",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " but also increases gained Singularities by {{#0}}. ",
-      "to": "但同时也会使奇点获取量增加 {{#0}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Each step increases the required Dark Energy by {{#0}}, ",
-      "to": "每调整一档，所需暗能量增加 {{#0}}，",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You have {{#0}} ",
-      "to": "你拥有 {{#0}}"
-    },
-    {
-      "from": " Gaining {{#0}}/sec ",
-      "to": "获取 {{#0}}/秒"
-    },
-    {
-      "from": " Level {{#0}} to {{#1}} ",
-      "to": "等级 {{#0}} 到 {{#1}}",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": ", which has been increased to {{#0}} per second",
-      "to": "，其已被提升至每秒 {{#0}}"
-    },
-    {
-      "from": " {{#0}} RM gain ",
-      "to": "{{#0}} RM 获取量",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Goal Span: {{#0}} IP - {{#1}} IP ",
-      "to": "目标范围：{{#0}} IP - {{#1}} IP"
-    },
-    {
-      "from": " All rewards ×{{#0}} ",
-      "to": "所有奖励 ×{{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You have {{#0}} you may want to do before Reality. {{#1}} ",
-      "to": "你还有 {{#0}} 或许想在进入现实前完成。 {{#1}}"
-    },
-    {
-      "from": "Costs: {{#0}} IP",
-      "to": "费用：{{#0}} IP",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Automatically gain the next missing Achievement in {{#0}}",
-      "to": "自动获得下一个缺失成就还需 {{#0}}"
-    },
-    {
-      "from": " An average cannot be calculated with no {{#0}}. ",
-      "to": "没有任何 {{#0}} 时无法计算平均值。"
-    },
-    {
-      "from": " You have not done {{#0}} {{#1}} yet. ",
-      "to": "你尚未进行过 {{#0}} {{#1}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " {{#0}} (Next Replicanti Galaxy at {{#1}} cap) ",
-      "to": "{{#0}}（下一个复制器星系将在 {{#1}} 上限时获得）",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": " Will unlock {{#0}} ",
-      "to": "将解锁 {{#0}}"
-    },
-    {
-      "from": "You have completed {{#0}} prior to this playthrough.",
-      "to": "你在本次游玩之前已完成过 {{#0}}。"
-    },
-    {
-      "from": " You have {{#0}} {{#1}}. ",
-      "to": "你拥有 {{#0}} {{#1}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You have completed the entire game {{#0}}. ",
-      "to": "你已完成整个游戏 {{#0}}。"
-    },
-    {
-      "from": " You have seen {{#0}} in total. ",
-      "to": "你总共见过 {{#0}}。"
-    },
-    {
-      "from": " You have seen {{#0}}. ",
-      "to": "你见过 {{#0}}。"
-    },
-    {
-      "from": " You have spent {{#0}} in this {{#1}}. ({{#2}} real time) ",
-      "to": "你在本次 {{#1}} 中已花费 {{#0}}。（现实时间 {{#2}}）"
-    },
-    {
-      "from": " You have unlocked {{#0}}. ",
-      "to": "你已解锁了 {{#0}}。"
-    },
-    {
-      "from": " You will gain {{#0}} {{#1}} on Eternity ({{#2}} per minute). ",
-      "to": "你将在永恒时获得 {{#0}} {{#1}}（{{#2}}/分钟）。",
-      "captureTypes": [
-        "numeric",
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": " Gain {{#0}}. ",
-      "to": "获得 {{#0}}。"
-    },
-    {
-      "from": " Reach {{#0}} to Eternity and gain Tachyon Particles. ",
-      "to": "达到 {{#0}} 即可进入永恒并获得超光速粒子。"
-    },
-    {
-      "from": " You are gaining {{#0}}. ",
-      "to": "你正在获得 {{#0}}。"
-    },
-    {
-      "from": " {{#0}} on Eternity ",
-      "to": "永恒时获得：{{#0}}"
-    },
-    {
-      "from": " Next goal at {{#0}} IP ",
-      "to": "下一目标：{{#0}} IP",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Peak: {{#0}}/min at {{#1}} RS ",
-      "to": "峰值：{{#0}}/分钟（{{#1}} RS 时）",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Automatic {{#0}}\r\n          turned {{#1}} {{#2}}",
-      "to": "自动{{#0}}已切换为 {{#1}} {{#2}}"
-    },
-    {
-      "from": "Black Holes toggled {{#0}}",
-      "to": "黑洞已切换为 {{#0}}"
-    },
-    {
-      "from": "Checked {{#0}} ({{#1}}),\r\n        moving to line {{#2}}\r\n        (start of {{#3}} loop)",
-      "to": "已检查 {{#0}}（{{#1}}），转至第 {{#2}} 行（{{#3}} 循环开始）"
-    },
-    {
-      "from": "Continuing after WAIT ({{#0}} occurred for\r\n            {{#1}}, after {{#2}})",
-      "to": "已执行 WAIT 指令，继续运行（{{#0}} 已发生于 {{#1}}，用时 {{#2}}）"
-    },
-    {
-      "from": "EC {{#0}} unlocked",
-      "to": "已解锁永恒挑战 {{#0}}"
-    },
-    {
-      "from": "Partially loaded study preset {{#0}}\r\n            (missing {{#1}})",
-      "to": "部分加载研究预设 {{#0}}（缺少 {{#1}}）"
-    },
-    {
-      "from": "Reach {{#0}}\r\n            to use this command",
-      "to": "达到 {{#0}} 后才能使用该指令"
-    },
-    {
-      "from": "Storing game time toggled {{#0}}",
-      "to": "储存游戏时间已切换为 {{#0}}"
-    },
-    {
-      "from": "ECs cannot be completed more than {{#0}} times",
-      "to": "永恒挑战最多只能完成 {{#0}} 次",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "notify \"Running Template Climb EP (to {{#0}})\"",
-      "to": "notify \"正在运行模板：攀登 EP（至 {{#0}}）\"",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "notify \"Running Template Grind Eternities (to {{#0}})\"",
-      "to": "notify \"正在运行模板：刷永恒次数（至 {{#0}}）\"",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "notify \"Running Template Grind Infinities (to {{#0}})\"",
-      "to": "notify \"正在运行模板：刷无限次数（至 {{#0}}）\"",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Black Hole {{#0}}",
-      "to": "黑洞已{{#0}}"
-    },
-    {
-      "from": "{{#0}}th and higher Dimensions",
-      "to": "第 {{#0}} 维及更高维度"
-    },
-    {
-      "from": "Get {{#0}} to level {{#1}}",
-      "to": "将 {{#0}} 升至 {{#1}} 级"
-    },
-    {
-      "from": "You have unlocked V-Achievement\r\n        '{{#0}}' tier {{#1}}",
-      "to": "你已解锁薇成就“{{#0}}”第 {{#1}} 层",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": "give a {{#0}} multiplier ",
-      "to": "提供 {{#0}} 倍率，作用于",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "to Dimensions 1-{{#0}}",
-      "to": "第 1-{{#0}} 维度"
-    },
-    {
-      "from": "unlock the {{#0}}th Dimension",
-      "to": "解锁第 {{#0}} 维度"
-    },
-    {
-      "from": "having more than {{#0}}",
-      "to": "无限次数超过 {{#0}}"
-    },
-    {
-      "from": "require having less Infinities ({{#0}} ",
-      "to": "要求的无限次数少于你已有数量（{{#0}}"
-    },
-    {
-      "from": "require spending less time in it ({{#0}} ",
-      "to": "在其中花费的时间需少于你已花费的时间（{{#0}}"
-    },
-    {
-      "from": "spending more than {{#0}} in it",
-      "to": "在其中花费的时间超过 {{#0}}"
-    },
-    {
-      "from": "You may only have one {{#0}} Glyph equipped!",
-      "to": "至多只能装备一个 {{#0}} 符文！"
-    },
-    {
-      "from": "{{#0}} Autobuyer set to buy {{#1}}",
-      "to": "{{#0}} 自动购买器设为购买 {{#1}}"
-    },
-    {
-      "from": "{{#0}} Autobuyer toggled {{#1}}",
-      "to": "{{#0}} 自动购买器已切换为 {{#1}}"
-    },
-    {
-      "from": "Glyph respec is now {{#0}}",
-      "to": "符文重置状态现为 {{#0}}"
-    },
-    {
-      "from": "Time Study respec is now {{#0}}",
-      "to": "时间研究重置状态现为 {{#0}}"
-    },
-    {
-      "from": "Be offline for a period of over {{#0}} hours (real time).",
-      "to": "离线时间超过 {{#0}} 小时（现实时间）。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Play for {{#0}} billion years.",
-      "to": "累计游玩 {{#0}} 十亿年。"
-    },
-    {
-      "from": "Alchemy Reaction efficiency {{#0}} ➜ {{#1}}\r\n        {{#2}}",
-      "to": "炼金反应效率 {{#0}} ➜ {{#1}} {{#2}}",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Tachyon Galaxies are {{#0}} stronger\r\n      per {{#1}} Replicanti",
-      "to": "超光速星系强度每 {{#1}} 复制器提高 {{#0}}",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Dark Matter {{#0}} / {{#1}}",
-      "to": "暗物质 {{#0}} / {{#1}}",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Have {{#0}} total Galaxies",
-      "to": "所有种类的星系总数达到 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Pour {{#0}} / {{#1}} RM",
-      "to": "注入 {{#0}} / {{#1}} RM",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Reach {{#0}} / {{#1}} {{#2}}.",
-      "to": "达到 {{#0}} / {{#1}} {{#2}}。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Reach {{#0}} / {{#1}} completions in {{#2}}.",
-      "to": "在 {{#2}} 中达到 {{#0}} / {{#1}} 次完成。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "EP gain {{#0}}",
-      "to": "EP 获取 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "IP gain {{#0}}",
-      "to": "IP 获取 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Max RG count +{{#0}}",
-      "to": "复制器星系上限 +{{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Ascend up to the {{#0}} DMD",
-      "to": "至多自动飞升 {{#0}} 暗物质维度"
-    },
-    {
-      "from": "Autobuy up to the {{#0}} DMD",
-      "to": "至多自动购买 {{#0}} 暗物质维度"
-    },
-    {
-      "from": "Unlock Reality with at most {{#0}} equipped.",
-      "to": "在至多装备 {{#0}} 个符文的情况下解锁现实。"
-    },
-    {
-      "from": "{{#0}} AG later",
-      "to": "延后 {{#0}} 个反物质星系",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} per second",
-      "to": "每秒 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "in {{#0}} or less",
-      "to": "在不超过 {{#0}} 内"
-    },
-    {
-      "from": "in {{#0}} or less.",
-      "to": "在不超过 {{#0}} 内。"
-    },
-    {
-      "from": "Production gradually returns to normal over {{#0}} minutes.",
-      "to": "产出会在 {{#0}} 分钟内逐渐恢复正常。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} Dilated Time gain",
-      "to": "{{#0}} 膨胀时间获取量",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Reduce the Dilation penalty ({{#0}} after reduction)",
-      "to": "降低时间膨胀惩罚（降低后为 {{#0}}）",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": ", but Replicanti Galaxies are {{#0}} stronger",
-      "to": "，但复制器星系的效果提高 {{#0}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Replicanti are {{#0}} slower until {{#1}}",
-      "to": "复制器变慢 {{#0}}，直到 {{#1}}",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} of your best IP/min from your last 10 Infinities",
-      "to": "你最近 10 次无限中最佳无限点数/分钟的 {{#0}}"
-    },
-    {
-      "from": "Base AD Production from {{#0}} Dimensions",
-      "to": "来自 {{#0}} 维度的反物质维度基础产量"
-    },
-    {
-      "from": "Purchased AD {{#0}}",
-      "to": "已购买的第 {{#0}} 反物质维度"
-    },
-    {
-      "from": "Time Study {{#0}}",
-      "to": "时间研究 {{#0}}"
-    },
-    {
-      "from": "{{#0}}/sec on {{#1}} {{#2}}\r\n        ➜ {{#3}}",
-      "to": "每秒 {{#0}}，作用于 {{#1}} {{#2}} ➜ {{#3}}",
-      "captureTypes": [
-        "numeric",
-        "numeric",
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": "Purchased ID {{#0}}",
-      "to": "已购买的第 {{#0}} 无限维度"
-    },
-    {
-      "from": "Purchased TD {{#0}}",
-      "to": "已购买的第 {{#0}} 时间维度"
-    },
-    {
-      "from": "{{#0}} Lai'tela, Celestial of Dimensions",
-      "to": "{{#0}} 维度之神莱特拉"
-    },
-    {
-      "from": "Start with {{#0}} EP",
-      "to": "开局拥有 {{#0}} 永恒点数",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Start with {{#0}} TP",
-      "to": "开局拥有 {{#0}} 超光速粒子",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}}/{{#1}} Time Shards",
-      "to": "{{#0}}/{{#1}} 时间碎片",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} IP Upgrade",
-      "to": "{{#0}} 无限点数升级",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "AD Player #{{#0}}{{#1}}",
-      "to": "反物质维度玩家 #{{#0}}{{#1}}"
-    },
-    {
-      "from": "Could not parse achievement id {{#0}}",
-      "to": "无法解析成就 ID {{#0}}"
-    },
-    {
-      "from": "Unrecognized achievement {{#0}}",
-      "to": "无法识别的成就 {{#0}}"
-    },
-    {
-      "from": "Unrecognized challenge ID {{#0}}",
-      "to": "无法识别的挑战 ID {{#0}}"
-    },
-    {
-      "from": "Unrecognized secret achievement {{#0}}",
-      "to": "无法识别的隐藏成就 {{#0}}"
-    },
-    {
-      "from": "Unrecognized TS requirement type: {{#0}}",
-      "to": "无法识别的时间研究需求类型：{{#0}}"
-    },
-    {
-      "from": "Boi you fukked up - {{#0}} became REACTIVE (oh shite)",
-      "to": "小子你搞砸了——{{#0}} 变成了响应式（哦糟了）"
-    },
-    {
-      "from": "Lai'tela's Reality has been destabilized after {{#0}}.",
-      "to": "莱特拉的现实在 {{#0}} 后已失去稳定。",
-      "captureTransforms": {
-        "0": "duration"
-      }
-    },
-    {
-      "from": "Node module \"{{#0}}\" is not loaded.",
-      "to": "节点模块“{{#0}}”未加载。"
-    },
-    {
-      "from": "Size changed to {{#0}}%",
-      "to": "大小已更改为 {{#0}}%"
-    },
-    {
-      "from": " This can no longer be changed once the timer starts, and there is a limit of {{#0}} characters. ",
-      "to": "计时开始后将无法再更改，且字符数上限为 {{#0}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " The next hint will cost {{#0}} of Stored Time. You currently have {{#1}}. ",
-      "to": "下一条提示将花费 {{#0}} 储存时间。你目前拥有 {{#1}}。"
-    },
-    {
-      "from": " Refining a Glyph will remove the Glyph from your inventory, and in return, you will increase your {{#0}} Alchemy resource from {{#1}} to {{#2}}. This Glyph can raise your {{#3}} resource to at most {{#4}}. ",
-      "to": "精炼符文会将其从背包中移除，作为回报，你将把你的 {{#0}} 炼金资源从 {{#1}} 提升到 {{#2}}。该符文最多可以将你的 {{#3}} 资源提升到 {{#4}}。",
-      "captureTypes": [
-        null,
-        "numeric",
-        "numeric",
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": " You cannot gain any {{#0}} alchemy resource because you have not unlocked this Glyph's resource yet. You can still refine it anyway, but nothing will happen. Consider sacrificing the Glyph instead. ",
-      "to": "你无法获得任何 {{#0}} 炼金资源，因为你尚未解锁该符文对应的资源。你仍然可以照常精炼它，但不会产生任何效果。建议改为献祭该符文。"
-    },
-    {
-      "from": " {{#0}} of your existing presets will be overwritten by imported presets! ",
-      "to": "你的 {{#0}} 个现有预设将被导入的预设覆盖！",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " {{#0}} in this list cannot be imported due to the limit on constant count. ",
-      "to": "此列表中有 {{#0}} 个预设因常量数量限制而无法导入。"
-    },
-    {
-      "from": " These backups are still stored in the same place as your game save and can still be lost if you do anything external to the game which would delete your save itself, such as {{#0}}. You can import/export all backups at once as files, using these buttons: ",
-      "to": "这些备份仍然与你的游戏存档存储在相同位置，如果你在游戏之外进行任何会删除存档本身的操作（例如 {{#0}}），它们仍然可能丢失。你可以使用这些按钮将所有备份一次性作为文件导入/导出："
-    },
-    {
-      "from": " Note: The interface is generally optimized for Scientific notation with settings of {{#0}} and {{#1}} digits. Some text may look odd or overflow out of boxes if you differ significantly from these values. Additionally, these settings might not cause any visual changes when using certain notations. ",
-      "to": "注意：界面通常针对小数位设置为 {{#0}} 和 {{#1}} 位的科学记数法进行了优化。如果你与这些数值相差很大，某些文本可能会显示异常或溢出边框。此外，在使用某些记数法时，这些设置可能不会产生任何视觉变化。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " This will place you back into a regular {{#0}} without any restrictions. ",
-      "to": "这会将你放回一个没有任何限制的普通 {{#0}} 中。"
-    },
-    {
-      "from": " You will immediately re-enter {{#0}} again after confirming this modal. ",
-      "to": "确认此弹窗后，你会立即重新进入 {{#0}}。"
-    },
-    {
-      "from": " Dilation is permanent. You will {{#0}} and reset your current Eternity. ",
-      "to": "时间膨胀是永久性的。你将 {{#0}} 并重置当前的永恒。"
-    },
-    {
-      "from": " automatically choosing another {{#0}} based on your Glyph filter settings. ",
-      "to": "并根据你的符文筛选设置自动选择另一个 {{#0}}。"
-    },
-    {
-      "from": " You do not have any free inventory space - your selected Glyph will be automatically {{#0}}! ",
-      "to": "你没有任何空闲的背包空间——你选择的符文将被自动 {{#0}}！"
-    },
-    {
-      "from": " This will reset you to the start of your {{#0}}, giving you no rewards from your progress in your current {{#1}}. ",
-      "to": "这会将你重置到 {{#0}} 的起点，你不会从当前 {{#1}} 的进度中获得任何奖励。"
-    },
-    {
-      "from": " Are you sure you want to respec your Shop Purchases? This will not cost anything and return the {{#0}} ",
-      "to": "你确定要重置你的商店购买吗？这不会花费任何东西，并会返还 {{#0}}"
-    },
-    {
-      "from": " Changing editor modes right now will cause {{#0}} of code to be irreversibly lost! ",
-      "to": "现在更改编辑器模式会导致 {{#0}} 代码被不可逆地丢失！"
-    },
-    {
-      "from": " Your script has some errors which may not get converted properly to {{#0}} mode. Continuing on will make the Automator attempt to parse these lines anyway, although some information may get lost or not be converted properly. ",
-      "to": "你的脚本存在一些错误，可能无法正确转换为 {{#0}} 模式。继续操作会让自动机仍然尝试解析这些行，但某些信息可能会丢失或无法正确转换。"
-    },
-    {
-      "from": " Are you sure you wish to {{#0}}? Doing this right now will cause you to ",
-      "to": "你确定要 {{#0}} 吗？现在这样做会导致你"
-    },
-    {
-      "from": " Since you are currently in the {{#0}} editor, this panel will {{#1}}. ",
-      "to": "由于你当前使用的是 {{#0}} 编辑器，此面板将会 {{#1}}。"
-    },
-    {
-      "from": " Inverted Black Hole divides game speed by {{#0}}. (Currently {{#1}}",
-      "to": "反转黑洞会将游戏速度除以 {{#0}}。（当前 {{#1}}",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " While charging, game speed multipliers are {{#0}}, and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to unlock certain upgrades. ",
-      "to": "储存期间，游戏速度乘数为 {{#0}}，损失的速度会转化为储存的游戏时间。释放黑洞可以让你向前跳过时间。储存的游戏时间也用于解锁某些升级。"
-    },
-    {
-      "from": " Glyph sacrifice values are multiplied by {{#0}}; Teresa was last done at {{#1}}. ",
-      "to": "符文献祭值会乘以 {{#0}}；特蕾莎上次完成时的值为 {{#1}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " You have charged {{#0}}/{{#1}} Infinity Upgrades. Charged Infinity Upgrades have their effect altered. ",
-      "to": "你已充能 {{#0}}/{{#1}} 个无限升级。已充能的无限升级效果会被改变。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " You will regain all remaining achievements after {{#0}} if Auto Achievement ",
-      "to": "如果自动成就已开启，你将在{{#0}}后重新获得所有剩余成就"
-    },
-    {
-      "from": " Every completed row of purchased upgrades increases your Glyph level by {{#0}}. ",
-      "to": "每完成一排已购买的升级，你的符文等级都会提高{{#0}}。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": " Any 8th Time Dimensions purchased above {{#0}} will not further increase the multiplier. ",
-      "to": "超过{{#0}}后购买的任意第8时间维度都不会再进一步提高倍率。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "Checked {{#0}} ({{#1}}),\r\n          exiting loop at line {{#2}}\r\n          (end of {{#3}} loop)",
-      "to": "已检查 {{#0}}（{{#1}}），于第 {{#2}} 行退出循环（{{#3}} 循环的末尾）"
-    },
-    {
-      "from": "Purchased {{#0}} and stopped at\r\n            Time Study {{#1}}, waiting to attempt to purchase more Time Studies",
-      "to": "已购买 {{#0}}，并停在时间研究 {{#1}} 处，等待尝试购买更多时间研究"
-    },
-    {
-      "from": "Unlock The Nameless Ones' Reality (requires {{#0}} a level\r\n      {{#1}} Glyph and {{#2}} a {{#3}} rarity Glyph)",
-      "to": "解锁无名氏的现实（需要 {{#0}} 等级为 {{#1}} 的符文和 {{#2}} 稀有度为 {{#3}} 的符文）",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": "{{#0}} could not be unequipped due to lack\r\n        of space. Free up some space in your {{#1}}{{#2}}\r\n        in order to unequip {{#3}}.",
-      "to": "{{#0}}因空间不足而无法卸下。请先腾出{{#1}}{{#2}}中的空间，以便卸下{{#3}}。"
-    },
-    {
-      "from": "Black Hole charging now only uses {{#0}} of your game speed and you can\r\n        automatically discharge {{#1}} of your stored game time every {{#2}} ticks.",
-      "to": "黑洞充能现在只占用你游戏速度的{{#0}}，并且每{{#2}}刻可以自动释放{{#1}}的已储存游戏时间。",
-      "captureTypes": [
-        "numeric",
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Must be outside of all Challenges and Dilation, and the Eternity Autobuyer must be set to Eternity at zero EP.\r\n        This milestone's effect is capped at {{#0}}ms.",
-      "to": "必须处于所有挑战和时间膨胀之外，且永恒自动购买器必须设置为在 0 永恒点数时进行永恒。此里程碑的效果上限为{{#0}}毫秒。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "While offline, gain Eternities at {{#0}} the rate of your fastest{{#1}} Eternity ",
-      "to": "离线时，以你最快{{#1}}永恒速度的{{#0}}获得永恒次数",
-      "captureTypes": [
-        "numeric"
-      ],
-      "captureTransforms": {
-        "1": "duration"
-      }
-    },
-    {
-      "from": "Distant Galaxy cost scaling starts {{#0}} later\r\n        ({{#1}} per {{#2}} Dim Boosts)",
-      "to": "遥远星系的成本递增将推迟{{#0}}开始（每{{#2}}次维度提升{{#1}}）",
-      "captureTypes": [
-        null,
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "You gain more EP based on how fast your last ten Eternities\r\n      were{{#0}}",
-      "to": "你将根据最近十次永恒的快慢获得更多永恒点数{{#0}}"
-    },
-    {
-      "from": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}};\r\n        animation: a-text-grow 0.4s infinite;'>Disco Time!</span>",
-      "to": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}}; animation: a-text-grow 0.4s infinite;'>迪斯科时间！</span>"
-    },
-    {
-      "from": "Nothing happens when you click this text. And yet, you've clicked it {{#0}}.",
-      "to": "点击这段文字什么也不会发生。然而，你已经点了它{{#0}}。"
-    },
-    {
-      "from": "Pokemon {{#0}} and {{#1}} were just released! This new generation brings the total number ",
-      "to": "宝可梦{{#0}}和{{#1}}刚刚发布！这一新世代使总数"
-    },
-    {
-      "from": "Thank you for contacting customer support. Your satisfaction is very important to us, and a company\r\n          representative will be with you shortly. You are now at position {{#0}} in the queue. Thank you for\r\n          your patience, and please enjoy these quality selected news messages as you wait.",
-      "to": "感谢您联系客服。您的满意对我们非常重要，公司代表将尽快为您服务。您当前在队列中的位置是第{{#0}}位。感谢您的耐心等待，请在等待时欣赏这些精心挑选的优质新闻消息。"
-    },
-    {
-      "from": "Make a level {{#0}} Glyph with a single Glyph level factor weight at\r\n    {{#1}}",
-      "to": "制作一个等级为{{#0}}的符文，且将其中一个符文等级因子的权重设为{{#1}}",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "Reach Glyph level {{#0}} in Ra's Reality with\r\n      at most {{#1}} Glyphs equipped",
-      "to": "在拉的现实中的符文等级达到{{#0}}，且装备的符文不超过{{#1}}个",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "This template may perform poorly without Reality Upgrade \"{{#0}}\"",
-      "to": "没有现实升级\\\"{{#0}}\\\"时，此模板的表现可能不佳"
-    },
-    {
-      "from": "You probably do not need to use this due to Reality Upgrade \"{{#0}}\"",
-      "to": "由于有现实升级\\\"{{#0}}\\\"，你可能不需要使用此模板"
-    },
-    {
-      "from": "You will not start this Reality with Achievement \"{{#0}}\" - grinding\r\n            Infinities may be less useful than expected since they cannot be Banked until later",
-      "to": "你开始本次现实时将不会持有成就\\\"{{#0}}\\\"——刷无限次数的作用可能不如预期，因为要到后期才能将无限次数储备起来"
-    },
-    {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all\r\n        {{#0}}th Dimensions during future runs, but the reward will be\r\n        {{#1}} times stronger than before.",
-      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第{{#0}}维度的生产，但奖励会比之前强{{#1}}倍。",
-      "captureTypes": [
-        null,
-        "numeric"
-      ]
-    },
-    {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during\r\n      future runs, but the reward will be {{#0}} times stronger than before. Completely destabilizing\r\n      the Reality for the final Dimension will give you an additional {{#1}} to Dark Energy gain.",
-      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第2维度的生产，但奖励会比之前强{{#0}}倍。若使现实对最终维度完全失稳，你的暗能量获取还将额外增加{{#1}}。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before.",
-      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第3维度的生产，但奖励会比之前强{{#0}}倍。",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before. This boost can be\r\n        repeated for each remaining Dimension by reaching destabilization within {{#1}} seconds again.",
-      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第8维度的生产，但奖励会比之前强{{#0}}倍。只要在{{#1}}秒内再次达到失稳，此加成就能对每个剩余维度重复生效。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " You can spend some time looking for some more cracks in the Reality, but every hint you spend Stored Time on will increase the Stored Time needed for the next by a factor of {{#0}}. This cost bump will gradually go away over {{#1}} hours and figuring out what the hint means will immediately divide the cost by {{#2}}. The cost can't be reduced below {{#3}} years. ",
-      "to": "你可以花些时间去寻找现实中更多的裂缝，但每花费存储时间获取一条提示，下一条提示所需的存储时间就会增加为原来的 {{#0}} 倍。这部分增长的费用会在 {{#1}} 小时内逐渐消退，而弄清提示的含义会立即将费用除以 {{#2}}。费用无法降到 {{#3}} 年以下。",
-      "captureTypes": [
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": " Create a level {{#0}} Reality Glyph. Rarity will always be {{#1}} and level scales on your current Reality Resource amount (which is all consumed). All other Alchemy Resources will be unaffected. Reality Glyphs have unique effects, some of which are only available with higher level Glyphs. Reality Glyphs can also be sacrificed to increase all Memory Chunk gain. Like Effarig Glyphs, you cannot equip more than one at the same time. ",
-      "to": "创建一个等级为 {{#0}} 的现实符文。稀有度恒为 {{#1}}，等级取决于你当前的现实资源数量（该资源将被全部消耗）。其余所有炼金资源都不会受到影响。现实符文拥有独特的效果，其中一些效果只有更高等级的符文才能拥有。现实符文还可以被献祭以增加所有记忆碎片的获取量。和鹿颈长符文一样，你同时最多只能装备一个。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "The game is currently calculating all the resources you would gain from repeating the\r\n            Reality you just completed {{#0}} more times. Pressing \"Quick Glyphs\" with\r\n            more than {{#1}} Glyphs remaining will speed up the calculation by automatically\r\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\r\n            related to Glyphs and stop the simulation after giving all other resources.\r\n            ${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ? ",
-      "to": "游戏目前正在计算你把刚完成的现实再重复 {{#0}} 次所能获得的全部资源。当剩余符文超过 {{#1}} 个时，点击“快速符文”可通过自动献祭所有剩余符文来加速计算。点击“跳过符文”则会忽略所有与符文相关的资源，并在发放其余所有资源后停止模拟。${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ?",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "\r\n    : \"\"\r\n}\r\nOffline tick count can be adjusted between {{#0}} and {{#1}} ticks. Smaller counts will result\r\nin faster but less accurate simulations, while larger counts will result in more accurate simulations which take longer\r\nto complete. There is a limit of one day of time per game tick, meaning there are some rare situations (such as not\r\nplaying the game for more than a year) where you may not get all of the time you were away.\r\n<br>\r\n<br>\r\nOffline progress can be disabled entirely if desired, for example for diagnostic or timing purposes, or in order\r\nto do an \"online only\" playthrough of the game. Otherwise, offline progress is on by default from the very beginning\r\nof the game. Note that if offline progress is disabled, the statistic for total time played will also be paused while\r\nthe game closed.\r\n",
-      "to": ": \"\" } 离线刻度数可在 {{#0}} 至 {{#1}} 刻之间调整。数值越小，模拟越快但越不精确；数值越大，模拟越精确但耗时越长。每个游戏刻最多计入一天的时间，因此在某些罕见情况下（例如超过一年没有打开游戏），你可能无法获得全部的离线时间。 <br> <br> 如有需要，你可以完全禁用离线进度，例如出于诊断或计时的目的，或者想进行一次“仅在线”的游玩。除此之外，离线进度从游戏最开始就默认开启。注意：若禁用了离线进度，游戏关闭期间的总游玩时间统计也会一并暂停。",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "\r\nEffarig is the second Celestial you encounter.\r\nThey are unlocked by pouring at least {{#0}} RM into Teresa's container.\r\n<br>\r\n<br>\r\nEffarig introduces a currency called Relic Shards, which are obtained by using different kinds of Glyph effects during\r\na Reality. The number of distinct effects active during the Reality very strongly affects Relic Shard gain, and EP\r\naffects it to a much lesser degree. Relic Shards are the currency for Effarig unlocks, and will be gained from every\r\nReality from now on.\r\n<br>\r\n<br>\r\nUsing Relic Shards, you can purchase multiple upgrades (see \"Advanced Glyph Mechanics\") which improve your Glyphs and\r\nallow you to filter them based on their effects and rarity when you are doing fully automated Realities.\r\n<br>\r\n<br>\r\nEffarig's final unlock is their own Reality at {{#1}} Relic\r\nShards.\r\n{{#2}}\r\n<br>\r\n<br>\r\nCompleting Effarig's Reality unlocks\r\n${EffarigUnlock.reality.isUnlocked\r\n    ? ",
-      "to": "鹿颈长是你遇到的第二位天神。向特蕾莎的容器中倒入至少 {{#0}} 现实机器即可解锁。 <br> <br> 鹿颈长引入了一种名为遗迹碎片的货币，可以通过在现实过程中使用不同种类的符文效果来获得。现实期间生效的不同效果种类数会极大影响遗迹碎片的获取量，而永恒点数的影响则小得多。遗迹碎片是解锁鹿颈长相关内容的货币，从现在起每次现实都会产出。 <br> <br> 用遗迹碎片可以购买多项升级（见“进阶符文机制”），这些升级能强化你的符文，并让你在进行全自动现实时根据效果和稀有度筛选符文。 <br> <br> 鹿颈长的最终解锁内容是其专属现实，需要 {{#1}} 遗迹碎片。{{#2}} <br> <br> 完成鹿颈长的现实可解锁 ${EffarigUnlock.reality.isUnlocked ?",
-      "captureTypes": [
-        "numeric",
-        "numeric"
-      ]
-    },
-    {
-      "from": "\r\nPelle Strikes are encountered on different events in the Doomed Reality. You have encountered the first Pelle Strike by\r\nreaching Infinity for the first time within a Doomed Reality. More Strikes eventually occur by further progression.\r\nEach Pelle Strike adds a nerf to a specific aspect of the game, which can be seen by clicking on the Strike name.\r\nEach Pelle Strike also unlocks a Rift bar.\r\n<br>\r\n<br>\r\nRift bars can be filled by clicking them to toggle between \"Idle\" and \"Filling\", although only two Rifts can be\r\n\"Filling\" at any given time. When active, Rifts consume {{#0}}% of a Rift-specific resource per second. Each\r\nRift offers a Rift-specific effect which are based on the total amount filled.\r\n${PelleStrikes.eternity.hasStrike\r\n    ? ",
-      "to": "在末日现实中，佩勒打击会随着不同事件而降临。在末日现实内首次达到无限时，你便遭遇了第一次佩勒打击。随着进一步推进，会有更多打击陆续出现。每次佩勒打击都会对游戏的某个特定方面施加削弱，点击打击名称即可查看。每次佩勒打击还会解锁一条裂隙条。 <br> <br> 裂隙条可以通过点击在“待机”和“填充中”之间切换来进行填充，但同一时间最多只能有两条裂隙处于“填充中”状态。激活时，裂隙每秒消耗 {{#0}}% 的该裂隙专属资源。每条裂隙都会提供一种基于总填充量的裂隙专属效果。${PelleStrikes.eternity.hasStrike ?",
-      "captureTypes": [
-        "numeric"
-      ]
-    },
-    {
-      "from": "\r\nThe Nameless Ones are the third Celestial, unlocked by completing Effarig's Eternity.\r\n<br>\r\n<br>\r\nWhen unlocking The Nameless Ones, you immediately gain access to two new mechanics related to time. You can store\r\n\"game time\" by charging your Black Hole, and you can store \"real time\" by intentionally halting your production.\r\nStored game time is also used as a currency for purchasing unlocks from The Nameless Ones.\r\n<br>\r\n<br>\r\nCharging your Black Hole gives you stored game time, which it does at the expense of setting your game speed to\r\n{{#0}}. The game is in effect using your increased game speed in order to store game time itself. Its\r\nmain use is to discharge the Black Hole, which takes uses your stored game time to skip forward in time by a duration\r\nequal to the game time stored. This is different than regular game speed multipliers in that discharging is not subject\r\nto any modifiers to game speed when it is used, only when it is stored.\r\n<br>\r\n<br>\r\nStoring real time completely stops all production, effectively pausing your game. For every real-time second that\r\npasses, you gain stored real time (modified by some efficiency factor). You can use stored real time in order to\r\namplify a Reality in the Glyphs tab. When you complete the Reality, this uses all of your stored real time at once\r\nin order to attempt to repeat that\r\nexact Reality over and over, giving you all the rewards you would normally get from the repetitions. For example, if\r\nyou have {{#1}} minutes stored and amplify a Reality which has lasted {{#2}} minutes and would\r\ngive {{#3}} RM and {{#4}} Relic Shards, the amplified Reality will give you {{#5}} RM,\r\n{{#6}} Relic Shards, {{#7}} Glyphs (subject to your filtering settings),\r\nand {{#8}} Perk Points.\r\n<br>\r\n<br>\r\nHowever, if your Reality has lasted for less than {{#9}} second, the amplification factor is capped by the\r\namount of seconds stored. For example, if you have {{#10}} seconds stored and amplify a Reality which has\r\nlasted {{#11}} seconds, you will use {{#12}} seconds to simulate {{#13}} Realities.\r\n<br>\r\n<br>\r\nYou can toggle a setting to automatically store offline time as stored real time.\r\n<br>\r\n<br>\r\nTheir first unlock costs {{#14}}\r\nyears of stored game time. It increases the softcap to Tickspeed Upgrades gained from Time Dimensions\r\n(the point at which their cost starts increasing faster)\r\nby {{#15}} Tickspeed Upgrades.\r\n<br>\r\n<br>\r\nAt {{#16}} years of stored game time, you are able\r\nto finally unlock their Reality. The reward for completing The Nameless Ones' Reality is\r\n{{#17}}\r\n<br>\r\n<br>\r\nThe Nameless Ones will not directly unlock the next Celestial.\r\n",
-      "to": "无名氏是第三位天神，通过完成“鹿颈长的永恒”（Effarig's Eternity）解锁。 <br> <br> 解锁无名氏后，你会立即获得两个与时间相关的新机制。你可以通过给黑洞充能来储存“游戏时间”，也可以通过主动暂停生产来储存“现实时间”。储存的游戏时间还会作为货币，用于从无名氏处购买解锁内容。 <br> <br> 给黑洞充能会让你获得储存的游戏时间，代价是将游戏速度设为 {{#0}}。游戏实际上是利用你提升的游戏速度来储存游戏时间本身。它的主要用途是为黑洞放电，即消耗你储存的游戏时间，向前跳过一段与所储存游戏时间相等的时长。这与普通的游戏速度倍率不同，因为放电在使用时不受任何游戏速度修正的影响，只有储存时才会受到影响。 <br> <br> 储存现实时间会完全停止所有生产，相当于暂停你的游戏。每经过一秒现实时间，你就会获得储存的现实时间（受某些效率系数修正）。你可以使用储存的现实时间，在符文页签中放大（Amplify）一次现实。当你完成这次现实时，它会一次性使用你所有储存的现实时间，尝试将这次现实原样重复进行多次，并给予你通常从这些重复中获得的所有奖励。例如，如果你储存了 {{#1}} 分钟，并放大一次已持续 {{#2}} 分钟、原本会给予 {{#3}} 现实机器和 {{#4}} 遗迹碎片的现实，那么放大后的现实将给予你 {{#5}} 现实机器、{{#6}} 遗迹碎片、{{#7}} 个符文（取决于你的过滤设置）和 {{#8}} 天赋点。 <br> <br> 然而，如果你的现实持续了不足 {{#9}} 秒，放大倍率将受限于储存的秒数。例如，如果你储存了 {{#10}} 秒，并放大一次已持续 {{#11}} 秒的现实，你将使用 {{#12}} 秒来模拟 {{#13}} 次现实。 <br> <br> 你可以在设置中开启一个选项，自动将离线时间储存为现实时间。 <br> <br> 它们的第一个解锁需要花费 {{#14}} 年储存的游戏时间。它会使从时间维度获得的计数频率升级的软上限（即其价格开始加速上涨的时点）提高 {{#15}} 个计数频率升级。 <br> <br> 当储存的游戏时间达到 {{#16}} 年时，你终于可以解锁它们的现实。完成无名氏的现实的奖励是 {{#17}} <br> <br> 无名氏不会直接解锁下一位天神。",
-      "captureTypes": [
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        "numeric",
-        null,
-        "numeric"
-      ],
-      "captureTransforms": {
-        "14": "duration",
-        "16": "duration"
       }
     },
     {
@@ -9847,14 +8782,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "除膨胀时间 {{#0}} 外，禁用所有毁灭现实之前的膨胀时间倍增"
     },
     {
-      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}} and Dimension Boost multiplier ^{{#2}}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} 且维度提升倍率 ^{{#2}}"
-    },
-    {
-      "from": "Multiply Dilated Time\n[and Replicanti speed] by\n+{{#1}} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 [和复制速度] +{{#1}}"
-    },
-    {
       "from": "Use a \"painful\" notation for {{#0}} real-time minutes\nafter doing an Eternity.",
       "to": "一次永恒之后，使用一种“痛苦”的记数法在线游玩 {{#0}} 分钟。"
     },
@@ -9875,10 +8802,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "captureTransforms": [
         "termList"
       ]
-    },
-    {
-      "from": "Multiply Dilated Time and Replication speed by +{{#1}} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
     },
     {
       "from": "The Automator is running at max speed ({{#0}} commands per real-time second).",
@@ -9917,10 +8840,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "{{#0}} prestige has not occurred yet, moving to line\n{{#1}} (start of until loop)",
       "to": "未进行{{#0}}，跳转至第 {{#1}} 行（until 循环的开始）"
-    },
-    {
-      "from": "\"Buy {{#0}}\" multiplier ^{{#1}} [and\nDimension Boost multiplier ^]{{#2}}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} [且\n维度提升倍率 ^]{{#2}}"
     },
     {
       "from": "Eternity for {{#0}} Eternity Points without completing Eternity Challenge 1",
@@ -10122,10 +9041,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "In addition, Time Study 132 also makes Replicanti {{#0}} times faster.",
       "to": "同时，时间研究 132 使复制速度 {{#0}}"
-    },
-    {
-      "from": "Increase the bonus from buying {{#0}} Antimatter Dimensions by {{#1}}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 {{#1}}"
     },
     {
       "from": "Nameless prevents the purchase of more than {{#0}} Infinity Dimensions",
@@ -10391,10 +9306,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "每个永恒/现实均从 {{#0}} 无限点数开始"
     },
     {
-      "from": "Dilated Time factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
-      "to": "符文等级因子中膨胀时间的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
-    },
-    {
       "from": "All Antimatter Dimension multipliers become multiplier{{#0}}",
       "to": "所有反物质维度倍数加成变成原来的{{#0}}"
     },
@@ -10421,10 +9332,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "Exported all data associated with \"{{#0}}\" to your clipboard",
       "to": "所有与 {{#0}} 脚本有关的数据已导出到剪贴板"
-    },
-    {
-      "from": "Multiply Dilated Time gain by\n+{{#1}} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 +{{#1}}"
     },
     {
       "from": "Remote Antimatter Galaxy scaling is moved to {{#0}} galaxies",
@@ -10476,10 +9383,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "Improve Replicanti multiplier formula to\n(log2(x){{#0}})+x{{#1}}",
       "to": "复制器加成无限维度的倍数计算公式变得更好\n(log2(x){{#0}})+x{{#1}}"
-    },
-    {
-      "from": "Replicanti factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
-      "to": "符文等级因子中复制器的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
     },
     {
       "from": "You gain Replicanti {{#0}} times faster under {{#1}} Replicanti.",
@@ -10607,10 +9510,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
         "numeric",
         "integer"
       ]
-    },
-    {
-      "from": "Infinity Power conversion rate:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
-      "to": "无限之力加成效果：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
     },
     {
       "from": "{{#0}} bigger multiplier when buying 8th Time Dimension",
@@ -10827,10 +9726,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "在 {{#0}} 秒内完成莱特拉的现实"
     },
     {
-      "from": "Buy {{#0}} mult. ^{{#1}}, Dimboost mult. ^{{#2}}",
-      "to": "购买 {{#0}} 个维度的倍率^{{#1}}，维度提升倍率^{{#2}}"
-    },
-    {
       "from": "Get {{#0}} Infinity Points in Eternity Challenge 7.",
       "to": "在永恒挑战7 中获得 {{#0}} 无限点数"
     },
@@ -11016,10 +9911,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "{{#0}} 不能作为指令的一部分，请移除它们"
     },
     {
-      "from": "×DT and repl. by +{{#1}} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
-    },
-    {
       "from": "ADs produce {{#0}} faster per Tickspeed upgrade",
       "to": "每个计数频率使反物质维度的生产效率 {{#0}}"
     },
@@ -11063,10 +9954,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "Your fastest completion on this tier is {{#0}}.",
       "to": "完成此层级的最快用时为 {{#0}}."
-    },
-    {
-      "from": "Antimatter production:\n{{#0}}^x ➜ {{#1}}^(x^{{#2}})",
-      "to": "反物质产量： {{#0}}^x ➜ {{#1}}^(x^{{#2}})"
     },
     {
       "from": "Continuing after WAIT\n({{#0}} is true, after {{#1}})",
@@ -11269,10 +10156,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "{{#0}}<br>Check the console for more details",
       "to": "{{#0}}<br>检查控制台以查看更多详情"
-    },
-    {
-      "from": "Bonus from buying {{#0}} Dimensions ^{{#1}}",
-      "to": "购买 {{#0}}个反物质维度的加成^{{#1}}"
     },
     {
       "from": "Buy 10 Dimension purchase multiplier: {{#0}}",
@@ -11918,10 +10801,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "×DT by +{{#1}} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 +{{#1}}"
-    },
-    {
       "from": "Black Hole power increased by {{#0}}.",
       "to": "黑洞强度增加 {{#0}}。"
     },
@@ -11936,14 +10815,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "Infinity Dimension multipliers {{#0}}",
       "to": "无限维度的加成 {{#0}}"
-    },
-    {
-      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ^{{#1}}"
-    },
-    {
-      "from": "Multiplier from \"Buy {{#0}}\" ×{{#1}}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
     },
     {
       "from": "Relic Shard gain is multiplied {{#0}}",
@@ -12474,10 +11345,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "<b {{#0}}>通常是安全的</b>"
     },
     {
-      "from": "AD \"Buy {{#0}}\" mult. ×{{#1}}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
-    },
-    {
       "from": "Antimatter_Dimensions.mp{{#0}}",
       "to": "反物质_维度.mp{{#0}}",
       "scope": "news"
@@ -13003,10 +11870,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "Automator Log Max: {{#0}}",
       "to": "自动机日志上限：{{#0}}"
-    },
-    {
-      "from": "Buy {{#0}} mult. ^{{#1}}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}}"
     },
     {
       "from": "Eternity Challenge {{#0}}",
@@ -13817,6 +12680,1210 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "captureTypes": [
         "numeric"
       ]
+    },
+    {
+      "from": " {{#0}} and close this modal ",
+      "to": "{{#0}} 并关闭此弹窗"
+    },
+    {
+      "from": " Cannot generate template (You have {{#0}}) ",
+      "to": "无法生成模板（你当前有 {{#0}}）"
+    },
+    {
+      "from": " Your new name will be {{#0}} ",
+      "to": "你的新名字将为 {{#0}}"
+    },
+    {
+      "from": " This will irreversibly delete {{#0}}! ",
+      "to": "这将不可逆地删除 {{#0}}！"
+    },
+    {
+      "from": " Get a hint about the Reality itself ({{#0}} left) ",
+      "to": "获取一条关于现实本身的提示（剩余 {{#0}} 条）",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Get a hint on what Glyphs to use ({{#0}} left) ",
+      "to": "获取一条关于该使用哪些符文的提示（剩余 {{#0}} 条）",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You will reach this if you charge your Black Hole for {{#0}}. ",
+      "to": "为黑洞充能 {{#0}} 即可达到此目标。",
+      "captureTransforms": {
+        "0": "duration"
+      }
+    },
+    {
+      "from": " Projected Glyph Level: {{#0}} ",
+      "to": "预计符文等级：{{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " {{#0}} will not be imported due to the {{#1}} constant limit. ",
+      "to": "由于 {{#1}} 常量上限，{{#0}} 将不会被导入。"
+    },
+    {
+      "from": "Preset slot #{{#0}}",
+      "to": "预设槽位 #{{#0}}"
+    },
+    {
+      "from": " Full game completions: {{#0}} ",
+      "to": "完全通关次数：{{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Your current input {{#0}} ",
+      "to": "你当前的输入{{#0}} "
+    },
+    {
+      "from": " Your current input will be {{#0}} the number ",
+      "to": "你当前的输入将{{#0}}数字 "
+    },
+    {
+      "from": " The \"{{#0}}\" Set contains the following {{#1}}: ",
+      "to": "“{{#0}}”配置包含以下{{#1}}："
+    },
+    {
+      "from": " You have no custom options for changing Glyph {{#0}}s. ",
+      "to": "你没有用于更改符文{{#0}}的自定义选项。"
+    },
+    {
+      "from": " Glyph BG color: {{#0}} ",
+      "to": "符文背景颜色：{{#0}}"
+    },
+    {
+      "from": "{{#0}} AI messages",
+      "to": "{{#0}} AI 消息",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} message repeat buffer",
+      "to": "{{#0}} 条消息重复缓冲",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} scroll speed",
+      "to": "{{#0}} 滚动速度",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Minimum for commas in exponent: {{#0}} digits",
+      "to": "指数中使用逗号的最小值：{{#0}} 位",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Minimum for notation in exponent: {{#0}} digits",
+      "to": "指数中使用计数法的最小值：{{#0}} 位",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You are about to {{#0}} {{#1}} ",
+      "to": "你即将{{#0}}{{#1}}"
+    },
+    {
+      "from": " If you exit Dilation now, you will {{#0}}. ",
+      "to": "如果你现在退出时间膨胀，你将{{#0}}。"
+    },
+    {
+      "from": " Reality Glyph level must be higher than {{#0}} ",
+      "to": "现实符文等级必须高于 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Replacing a Glyph will restart this {{#0}}. ",
+      "to": "替换符文将重启当前的{{#0}}。"
+    },
+    {
+      "from": "Importing this {{#0}} will not purchase any new Time Studies.",
+      "to": "导入此{{#0}}不会购买任何新的时间研究。"
+    },
+    {
+      "from": " Are you sure you want to change to the {{#0}} editor? ",
+      "to": "你确定要切换到{{#0}}编辑器吗？"
+    },
+    {
+      "from": " {{#0}} Condition Lock ",
+      "to": "{{#0}}条件锁"
+    },
+    {
+      "from": " fail the requirement for the {{#0}} \"{{#1}}\" ",
+      "to": "无法满足{{#0}}“{{#1}}”的条件"
+    },
+    {
+      "from": " {{#0}} all reactions ",
+      "to": "{{#0}}所有反应"
+    },
+    {
+      "from": " {{#0}} all autobuyers ",
+      "to": "{{#0}}所有自动购买器"
+    },
+    {
+      "from": " Autobuyer will trigger at the Glyph level cap of {{#0}}. ",
+      "to": "自动购买器将在符文等级上限为 {{#0}} 时触发。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Your script has the following {{#0}}:",
+      "to": "你的脚本存在以下{{#0}}："
+    },
+    {
+      "from": " Charged (Activates with Black Hole 1, {{#0}} remaining) ",
+      "to": "已充能（与黑洞 1 同时激活，剩余 {{#0}}）"
+    },
+    {
+      "from": " Inactive (Activation in {{#0}}) ",
+      "to": "未激活（{{#0}} 后激活）"
+    },
+    {
+      "from": " {{#0}} Black Hole ",
+      "to": "{{#0}} 黑洞"
+    },
+    {
+      "from": " Starts at {{#0}} faster for {{#1}} seconds, once per hour. ",
+      "to": "初始为 {{#0}} 的速度，持续 {{#1}} 秒，每小时一次。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " by a random value between +{{#0}} and +{{#1}}. ",
+      "to": "，随机幅度介于 +{{#0}} 到 +{{#1}} 之间。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " You have {{#0}}. ",
+      "to": "你拥有 {{#0}}。"
+    },
+    {
+      "from": " you will actually gain a total of {{#0}} ({{#1}}/min). ",
+      "to": "你实际将总共获得 {{#0}}（{{#1}}/分钟）。",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": " You will gain {{#0}} next Reality ({{#1}}/min). ",
+      "to": "你将在下次现实时获得 {{#0}}（{{#1}}/分钟）。",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": " Time to obtain: {{#0}} ",
+      "to": "获得所需时间：{{#0}}"
+    },
+    {
+      "from": " {{#0}} ticks / sec ",
+      "to": "{{#0}} 次/秒",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " but also increases gained Singularities by {{#0}}. ",
+      "to": "但同时也会使奇点获取量增加 {{#0}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Each step increases the required Dark Energy by {{#0}}, ",
+      "to": "每调整一档，所需暗能量增加 {{#0}}，",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You have {{#0}} ",
+      "to": "你拥有 {{#0}}"
+    },
+    {
+      "from": " Gaining {{#0}}/sec ",
+      "to": "获取 {{#0}}/秒"
+    },
+    {
+      "from": " Level {{#0}} to {{#1}} ",
+      "to": "等级 {{#0}} 到 {{#1}}",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": ", which has been increased to {{#0}} per second",
+      "to": "，其已被提升至每秒 {{#0}}"
+    },
+    {
+      "from": " {{#0}} RM gain ",
+      "to": "{{#0}} RM 获取量",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Goal Span: {{#0}} IP - {{#1}} IP ",
+      "to": "目标范围：{{#0}} IP - {{#1}} IP"
+    },
+    {
+      "from": " All rewards ×{{#0}} ",
+      "to": "所有奖励 ×{{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You have {{#0}} you may want to do before Reality. {{#1}} ",
+      "to": "你还有 {{#0}} 或许想在进入现实前完成。 {{#1}}"
+    },
+    {
+      "from": "Costs: {{#0}} IP",
+      "to": "费用：{{#0}} IP",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Automatically gain the next missing Achievement in {{#0}}",
+      "to": "自动获得下一个缺失成就还需 {{#0}}"
+    },
+    {
+      "from": " An average cannot be calculated with no {{#0}}. ",
+      "to": "没有任何 {{#0}} 时无法计算平均值。"
+    },
+    {
+      "from": " You have not done {{#0}} {{#1}} yet. ",
+      "to": "你尚未进行过 {{#0}} {{#1}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " {{#0}} (Next Replicanti Galaxy at {{#1}} cap) ",
+      "to": "{{#0}}（下一个复制器星系将在 {{#1}} 上限时获得）",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": " Will unlock {{#0}} ",
+      "to": "将解锁 {{#0}}"
+    },
+    {
+      "from": "You have completed {{#0}} prior to this playthrough.",
+      "to": "你在本次游玩之前已完成过 {{#0}}。"
+    },
+    {
+      "from": " You have {{#0}} {{#1}}. ",
+      "to": "你拥有 {{#0}} {{#1}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You have completed the entire game {{#0}}. ",
+      "to": "你已完成整个游戏 {{#0}}。"
+    },
+    {
+      "from": " You have seen {{#0}} in total. ",
+      "to": "你总共见过 {{#0}}。"
+    },
+    {
+      "from": " You have seen {{#0}}. ",
+      "to": "你见过 {{#0}}。"
+    },
+    {
+      "from": " You have spent {{#0}} in this {{#1}}. ({{#2}} real time) ",
+      "to": "你在本次 {{#1}} 中已花费 {{#0}}。（现实时间 {{#2}}）"
+    },
+    {
+      "from": " You have unlocked {{#0}}. ",
+      "to": "你已解锁了 {{#0}}。"
+    },
+    {
+      "from": " You will gain {{#0}} {{#1}} on Eternity ({{#2}} per minute). ",
+      "to": "你将在永恒时获得 {{#0}} {{#1}}（{{#2}}/分钟）。",
+      "captureTypes": [
+        "numeric",
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": " Gain {{#0}}. ",
+      "to": "获得 {{#0}}。"
+    },
+    {
+      "from": " Reach {{#0}} to Eternity and gain Tachyon Particles. ",
+      "to": "达到 {{#0}} 即可进入永恒并获得超光速粒子。"
+    },
+    {
+      "from": " You are gaining {{#0}}. ",
+      "to": "你正在获得 {{#0}}。"
+    },
+    {
+      "from": " {{#0}} on Eternity ",
+      "to": "永恒时获得：{{#0}}"
+    },
+    {
+      "from": " Next goal at {{#0}} IP ",
+      "to": "下一目标：{{#0}} IP",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Peak: {{#0}}/min at {{#1}} RS ",
+      "to": "峰值：{{#0}}/分钟（{{#1}} RS 时）",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Automatic {{#0}}\r\n          turned {{#1}} {{#2}}",
+      "to": "自动{{#0}}已切换为 {{#1}} {{#2}}"
+    },
+    {
+      "from": "Black Holes toggled {{#0}}",
+      "to": "黑洞已切换为 {{#0}}"
+    },
+    {
+      "from": "Checked {{#0}} ({{#1}}),\r\n        moving to line {{#2}}\r\n        (start of {{#3}} loop)",
+      "to": "已检查 {{#0}}（{{#1}}），转至第 {{#2}} 行（{{#3}} 循环开始）"
+    },
+    {
+      "from": "Continuing after WAIT ({{#0}} occurred for\r\n            {{#1}}, after {{#2}})",
+      "to": "已执行 WAIT 指令，继续运行（{{#0}} 已发生于 {{#1}}，用时 {{#2}}）"
+    },
+    {
+      "from": "EC {{#0}} unlocked",
+      "to": "已解锁永恒挑战 {{#0}}"
+    },
+    {
+      "from": "Partially loaded study preset {{#0}}\r\n            (missing {{#1}})",
+      "to": "部分加载研究预设 {{#0}}（缺少 {{#1}}）"
+    },
+    {
+      "from": "Reach {{#0}}\r\n            to use this command",
+      "to": "达到 {{#0}} 后才能使用该指令"
+    },
+    {
+      "from": "Storing game time toggled {{#0}}",
+      "to": "储存游戏时间已切换为 {{#0}}"
+    },
+    {
+      "from": "ECs cannot be completed more than {{#0}} times",
+      "to": "永恒挑战最多只能完成 {{#0}} 次",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "notify \"Running Template Climb EP (to {{#0}})\"",
+      "to": "notify \"正在运行模板：攀登 EP（至 {{#0}}）\"",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "notify \"Running Template Grind Eternities (to {{#0}})\"",
+      "to": "notify \"正在运行模板：刷永恒次数（至 {{#0}}）\"",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "notify \"Running Template Grind Infinities (to {{#0}})\"",
+      "to": "notify \"正在运行模板：刷无限次数（至 {{#0}}）\"",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Black Hole {{#0}}",
+      "to": "黑洞已{{#0}}"
+    },
+    {
+      "from": "{{#0}}th and higher Dimensions",
+      "to": "第 {{#0}} 维及更高维度"
+    },
+    {
+      "from": "Get {{#0}} to level {{#1}}",
+      "to": "将 {{#0}} 升至 {{#1}} 级"
+    },
+    {
+      "from": "You have unlocked V-Achievement\r\n        '{{#0}}' tier {{#1}}",
+      "to": "你已解锁薇成就“{{#0}}”第 {{#1}} 层",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": "give a {{#0}} multiplier ",
+      "to": "提供 {{#0}} 倍率，作用于",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "to Dimensions 1-{{#0}}",
+      "to": "第 1-{{#0}} 维度"
+    },
+    {
+      "from": "unlock the {{#0}}th Dimension",
+      "to": "解锁第 {{#0}} 维度"
+    },
+    {
+      "from": "having more than {{#0}}",
+      "to": "无限次数超过 {{#0}}"
+    },
+    {
+      "from": "require having less Infinities ({{#0}} ",
+      "to": "要求的无限次数少于你已有数量（{{#0}}"
+    },
+    {
+      "from": "require spending less time in it ({{#0}} ",
+      "to": "在其中花费的时间需少于你已花费的时间（{{#0}}"
+    },
+    {
+      "from": "spending more than {{#0}} in it",
+      "to": "在其中花费的时间超过 {{#0}}"
+    },
+    {
+      "from": "You may only have one {{#0}} Glyph equipped!",
+      "to": "至多只能装备一个 {{#0}} 符文！"
+    },
+    {
+      "from": "{{#0}} Autobuyer set to buy {{#1}}",
+      "to": "{{#0}} 自动购买器设为购买 {{#1}}"
+    },
+    {
+      "from": "{{#0}} Autobuyer toggled {{#1}}",
+      "to": "{{#0}} 自动购买器已切换为 {{#1}}"
+    },
+    {
+      "from": "Glyph respec is now {{#0}}",
+      "to": "符文重置状态现为 {{#0}}"
+    },
+    {
+      "from": "Time Study respec is now {{#0}}",
+      "to": "时间研究重置状态现为 {{#0}}"
+    },
+    {
+      "from": "Be offline for a period of over {{#0}} hours (real time).",
+      "to": "离线时间超过 {{#0}} 小时（现实时间）。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Play for {{#0}} billion years.",
+      "to": "累计游玩 {{#0}} 十亿年。"
+    },
+    {
+      "from": "Alchemy Reaction efficiency {{#0}} ➜ {{#1}}\r\n        {{#2}}",
+      "to": "炼金反应效率 {{#0}} ➜ {{#1}} {{#2}}",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Tachyon Galaxies are {{#0}} stronger\r\n      per {{#1}} Replicanti",
+      "to": "超光速星系强度每 {{#1}} 复制器提高 {{#0}}",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Dark Matter {{#0}} / {{#1}}",
+      "to": "暗物质 {{#0}} / {{#1}}",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Have {{#0}} total Galaxies",
+      "to": "所有种类的星系总数达到 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Pour {{#0}} / {{#1}} RM",
+      "to": "注入 {{#0}} / {{#1}} RM",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Reach {{#0}} / {{#1}} {{#2}}.",
+      "to": "达到 {{#0}} / {{#1}} {{#2}}。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Reach {{#0}} / {{#1}} completions in {{#2}}.",
+      "to": "在 {{#2}} 中达到 {{#0}} / {{#1}} 次完成。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "EP gain {{#0}}",
+      "to": "EP 获取 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "IP gain {{#0}}",
+      "to": "IP 获取 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Max RG count +{{#0}}",
+      "to": "复制器星系上限 +{{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Ascend up to the {{#0}} DMD",
+      "to": "至多自动飞升 {{#0}} 暗物质维度"
+    },
+    {
+      "from": "Autobuy up to the {{#0}} DMD",
+      "to": "至多自动购买 {{#0}} 暗物质维度"
+    },
+    {
+      "from": "Unlock Reality with at most {{#0}} equipped.",
+      "to": "在至多装备 {{#0}} 个符文的情况下解锁现实。"
+    },
+    {
+      "from": "{{#0}} AG later",
+      "to": "延后 {{#0}} 个反物质星系",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} per second",
+      "to": "每秒 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "in {{#0}} or less",
+      "to": "在不超过 {{#0}} 内"
+    },
+    {
+      "from": "in {{#0}} or less.",
+      "to": "在不超过 {{#0}} 内。"
+    },
+    {
+      "from": "Production gradually returns to normal over {{#0}} minutes.",
+      "to": "产出会在 {{#0}} 分钟内逐渐恢复正常。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} Dilated Time gain",
+      "to": "{{#0}} 膨胀时间获取量",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Reduce the Dilation penalty ({{#0}} after reduction)",
+      "to": "降低时间膨胀惩罚（降低后为 {{#0}}）",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": ", but Replicanti Galaxies are {{#0}} stronger",
+      "to": "，但复制器星系的效果提高 {{#0}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Replicanti are {{#0}} slower until {{#1}}",
+      "to": "复制器变慢 {{#0}}，直到 {{#1}}",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} of your best IP/min from your last 10 Infinities",
+      "to": "你最近 10 次无限中最佳无限点数/分钟的 {{#0}}"
+    },
+    {
+      "from": "Base AD Production from {{#0}} Dimensions",
+      "to": "来自 {{#0}} 维度的反物质维度基础产量"
+    },
+    {
+      "from": "Purchased AD {{#0}}",
+      "to": "已购买的第 {{#0}} 反物质维度"
+    },
+    {
+      "from": "Time Study {{#0}}",
+      "to": "时间研究 {{#0}}"
+    },
+    {
+      "from": "{{#0}}/sec on {{#1}} {{#2}}\r\n        ➜ {{#3}}",
+      "to": "每秒 {{#0}}，作用于 {{#1}} {{#2}} ➜ {{#3}}",
+      "captureTypes": [
+        "numeric",
+        "numeric",
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": "Purchased ID {{#0}}",
+      "to": "已购买的第 {{#0}} 无限维度"
+    },
+    {
+      "from": "Purchased TD {{#0}}",
+      "to": "已购买的第 {{#0}} 时间维度"
+    },
+    {
+      "from": "{{#0}} Lai'tela, Celestial of Dimensions",
+      "to": "{{#0}} 维度之神莱特拉"
+    },
+    {
+      "from": "Start with {{#0}} EP",
+      "to": "开局拥有 {{#0}} 永恒点数",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Start with {{#0}} TP",
+      "to": "开局拥有 {{#0}} 超光速粒子",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}}/{{#1}} Time Shards",
+      "to": "{{#0}}/{{#1}} 时间碎片",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} IP Upgrade",
+      "to": "{{#0}} 无限点数升级",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "AD Player #{{#0}}{{#1}}",
+      "to": "反物质维度玩家 #{{#0}}{{#1}}"
+    },
+    {
+      "from": "Could not parse achievement id {{#0}}",
+      "to": "无法解析成就 ID {{#0}}"
+    },
+    {
+      "from": "Unrecognized achievement {{#0}}",
+      "to": "无法识别的成就 {{#0}}"
+    },
+    {
+      "from": "Unrecognized challenge ID {{#0}}",
+      "to": "无法识别的挑战 ID {{#0}}"
+    },
+    {
+      "from": "Unrecognized secret achievement {{#0}}",
+      "to": "无法识别的隐藏成就 {{#0}}"
+    },
+    {
+      "from": "Unrecognized TS requirement type: {{#0}}",
+      "to": "无法识别的时间研究需求类型：{{#0}}"
+    },
+    {
+      "from": "Boi you fukked up - {{#0}} became REACTIVE (oh shite)",
+      "to": "小子你搞砸了——{{#0}} 变成了响应式（哦糟了）"
+    },
+    {
+      "from": "Lai'tela's Reality has been destabilized after {{#0}}.",
+      "to": "莱特拉的现实在 {{#0}} 后已失去稳定。",
+      "captureTransforms": {
+        "0": "duration"
+      }
+    },
+    {
+      "from": "Node module \"{{#0}}\" is not loaded.",
+      "to": "节点模块“{{#0}}”未加载。"
+    },
+    {
+      "from": "Size changed to {{#0}}%",
+      "to": "大小已更改为 {{#0}}%"
+    },
+    {
+      "from": " This can no longer be changed once the timer starts, and there is a limit of {{#0}} characters. ",
+      "to": "计时开始后将无法再更改，且字符数上限为 {{#0}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " The next hint will cost {{#0}} of Stored Time. You currently have {{#1}}. ",
+      "to": "下一条提示将花费 {{#0}} 储存时间。你目前拥有 {{#1}}。"
+    },
+    {
+      "from": " Refining a Glyph will remove the Glyph from your inventory, and in return, you will increase your {{#0}} Alchemy resource from {{#1}} to {{#2}}. This Glyph can raise your {{#3}} resource to at most {{#4}}. ",
+      "to": "精炼符文会将其从背包中移除，作为回报，你将把你的 {{#0}} 炼金资源从 {{#1}} 提升到 {{#2}}。该符文最多可以将你的 {{#3}} 资源提升到 {{#4}}。",
+      "captureTypes": [
+        null,
+        "numeric",
+        "numeric",
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": " You cannot gain any {{#0}} alchemy resource because you have not unlocked this Glyph's resource yet. You can still refine it anyway, but nothing will happen. Consider sacrificing the Glyph instead. ",
+      "to": "你无法获得任何 {{#0}} 炼金资源，因为你尚未解锁该符文对应的资源。你仍然可以照常精炼它，但不会产生任何效果。建议改为献祭该符文。"
+    },
+    {
+      "from": " {{#0}} of your existing presets will be overwritten by imported presets! ",
+      "to": "你的 {{#0}} 个现有预设将被导入的预设覆盖！",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " {{#0}} in this list cannot be imported due to the limit on constant count. ",
+      "to": "此列表中有 {{#0}} 个预设因常量数量限制而无法导入。"
+    },
+    {
+      "from": " These backups are still stored in the same place as your game save and can still be lost if you do anything external to the game which would delete your save itself, such as {{#0}}. You can import/export all backups at once as files, using these buttons: ",
+      "to": "这些备份仍然与你的游戏存档存储在相同位置，如果你在游戏之外进行任何会删除存档本身的操作（例如 {{#0}}），它们仍然可能丢失。你可以使用这些按钮将所有备份一次性作为文件导入/导出："
+    },
+    {
+      "from": " Note: The interface is generally optimized for Scientific notation with settings of {{#0}} and {{#1}} digits. Some text may look odd or overflow out of boxes if you differ significantly from these values. Additionally, these settings might not cause any visual changes when using certain notations. ",
+      "to": "注意：界面通常针对小数位设置为 {{#0}} 和 {{#1}} 位的科学记数法进行了优化。如果你与这些数值相差很大，某些文本可能会显示异常或溢出边框。此外，在使用某些记数法时，这些设置可能不会产生任何视觉变化。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " This will place you back into a regular {{#0}} without any restrictions. ",
+      "to": "这会将你放回一个没有任何限制的普通 {{#0}} 中。"
+    },
+    {
+      "from": " You will immediately re-enter {{#0}} again after confirming this modal. ",
+      "to": "确认此弹窗后，你会立即重新进入 {{#0}}。"
+    },
+    {
+      "from": " Dilation is permanent. You will {{#0}} and reset your current Eternity. ",
+      "to": "时间膨胀是永久性的。你将 {{#0}} 并重置当前的永恒。"
+    },
+    {
+      "from": " automatically choosing another {{#0}} based on your Glyph filter settings. ",
+      "to": "并根据你的符文筛选设置自动选择另一个 {{#0}}。"
+    },
+    {
+      "from": " You do not have any free inventory space - your selected Glyph will be automatically {{#0}}! ",
+      "to": "你没有任何空闲的背包空间——你选择的符文将被自动 {{#0}}！"
+    },
+    {
+      "from": " This will reset you to the start of your {{#0}}, giving you no rewards from your progress in your current {{#1}}. ",
+      "to": "这会将你重置到 {{#0}} 的起点，你不会从当前 {{#1}} 的进度中获得任何奖励。"
+    },
+    {
+      "from": " Are you sure you want to respec your Shop Purchases? This will not cost anything and return the {{#0}} ",
+      "to": "你确定要重置你的商店购买吗？这不会花费任何东西，并会返还 {{#0}}"
+    },
+    {
+      "from": " Changing editor modes right now will cause {{#0}} of code to be irreversibly lost! ",
+      "to": "现在更改编辑器模式会导致 {{#0}} 代码被不可逆地丢失！"
+    },
+    {
+      "from": " Your script has some errors which may not get converted properly to {{#0}} mode. Continuing on will make the Automator attempt to parse these lines anyway, although some information may get lost or not be converted properly. ",
+      "to": "你的脚本存在一些错误，可能无法正确转换为 {{#0}} 模式。继续操作会让自动机仍然尝试解析这些行，但某些信息可能会丢失或无法正确转换。"
+    },
+    {
+      "from": " Are you sure you wish to {{#0}}? Doing this right now will cause you to ",
+      "to": "你确定要 {{#0}} 吗？现在这样做会导致你"
+    },
+    {
+      "from": " Since you are currently in the {{#0}} editor, this panel will {{#1}}. ",
+      "to": "由于你当前使用的是 {{#0}} 编辑器，此面板将会 {{#1}}。"
+    },
+    {
+      "from": " Inverted Black Hole divides game speed by {{#0}}. (Currently {{#1}}",
+      "to": "反转黑洞会将游戏速度除以 {{#0}}。（当前 {{#1}}",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " While charging, game speed multipliers are {{#0}}, and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to unlock certain upgrades. ",
+      "to": "储存期间，游戏速度乘数为 {{#0}}，损失的速度会转化为储存的游戏时间。释放黑洞可以让你向前跳过时间。储存的游戏时间也用于解锁某些升级。"
+    },
+    {
+      "from": " Glyph sacrifice values are multiplied by {{#0}}; Teresa was last done at {{#1}}. ",
+      "to": "符文献祭值会乘以 {{#0}}；特蕾莎上次完成时的值为 {{#1}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " You have charged {{#0}}/{{#1}} Infinity Upgrades. Charged Infinity Upgrades have their effect altered. ",
+      "to": "你已充能 {{#0}}/{{#1}} 个无限升级。已充能的无限升级效果会被改变。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " You will regain all remaining achievements after {{#0}} if Auto Achievement ",
+      "to": "如果自动成就已开启，你将在{{#0}}后重新获得所有剩余成就"
+    },
+    {
+      "from": " Every completed row of purchased upgrades increases your Glyph level by {{#0}}. ",
+      "to": "每完成一排已购买的升级，你的符文等级都会提高{{#0}}。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": " Any 8th Time Dimensions purchased above {{#0}} will not further increase the multiplier. ",
+      "to": "超过{{#0}}后购买的任意第8时间维度都不会再进一步提高倍率。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Checked {{#0}} ({{#1}}),\r\n          exiting loop at line {{#2}}\r\n          (end of {{#3}} loop)",
+      "to": "已检查 {{#0}}（{{#1}}），于第 {{#2}} 行退出循环（{{#3}} 循环的末尾）"
+    },
+    {
+      "from": "Purchased {{#0}} and stopped at\r\n            Time Study {{#1}}, waiting to attempt to purchase more Time Studies",
+      "to": "已购买 {{#0}}，并停在时间研究 {{#1}} 处，等待尝试购买更多时间研究"
+    },
+    {
+      "from": "Unlock The Nameless Ones' Reality (requires {{#0}} a level\r\n      {{#1}} Glyph and {{#2}} a {{#3}} rarity Glyph)",
+      "to": "解锁无名氏的现实（需要 {{#0}} 等级为 {{#1}} 的符文和 {{#2}} 稀有度为 {{#3}} 的符文）",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} could not be unequipped due to lack\r\n        of space. Free up some space in your {{#1}}{{#2}}\r\n        in order to unequip {{#3}}.",
+      "to": "{{#0}}因空间不足而无法卸下。请先腾出{{#1}}{{#2}}中的空间，以便卸下{{#3}}。"
+    },
+    {
+      "from": "Black Hole charging now only uses {{#0}} of your game speed and you can\r\n        automatically discharge {{#1}} of your stored game time every {{#2}} ticks.",
+      "to": "黑洞充能现在只占用你游戏速度的{{#0}}，并且每{{#2}}刻可以自动释放{{#1}}的已储存游戏时间。",
+      "captureTypes": [
+        "numeric",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Must be outside of all Challenges and Dilation, and the Eternity Autobuyer must be set to Eternity at zero EP.\r\n        This milestone's effect is capped at {{#0}}ms.",
+      "to": "必须处于所有挑战和时间膨胀之外，且永恒自动购买器必须设置为在 0 永恒点数时进行永恒。此里程碑的效果上限为{{#0}}毫秒。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "While offline, gain Eternities at {{#0}} the rate of your fastest{{#1}} Eternity ",
+      "to": "离线时，以你最快{{#1}}永恒速度的{{#0}}获得永恒次数",
+      "captureTypes": [
+        "numeric"
+      ],
+      "captureTransforms": {
+        "1": "duration"
+      }
+    },
+    {
+      "from": "Distant Galaxy cost scaling starts {{#0}} later\r\n        ({{#1}} per {{#2}} Dim Boosts)",
+      "to": "遥远星系的成本递增将推迟{{#0}}开始（每{{#2}}次维度提升{{#1}}）",
+      "captureTypes": [
+        null,
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "You gain more EP based on how fast your last ten Eternities\r\n      were{{#0}}",
+      "to": "你将根据最近十次永恒的快慢获得更多永恒点数{{#0}}"
+    },
+    {
+      "from": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}};\r\n        animation: a-text-grow 0.4s infinite;'>Disco Time!</span>",
+      "to": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}}; animation: a-text-grow 0.4s infinite;'>迪斯科时间！</span>"
+    },
+    {
+      "from": "Nothing happens when you click this text. And yet, you've clicked it {{#0}}.",
+      "to": "点击这段文字什么也不会发生。然而，你已经点了它{{#0}}。"
+    },
+    {
+      "from": "Pokemon {{#0}} and {{#1}} were just released! This new generation brings the total number ",
+      "to": "宝可梦{{#0}}和{{#1}}刚刚发布！这一新世代使总数"
+    },
+    {
+      "from": "Thank you for contacting customer support. Your satisfaction is very important to us, and a company\r\n          representative will be with you shortly. You are now at position {{#0}} in the queue. Thank you for\r\n          your patience, and please enjoy these quality selected news messages as you wait.",
+      "to": "感谢您联系客服。您的满意对我们非常重要，公司代表将尽快为您服务。您当前在队列中的位置是第{{#0}}位。感谢您的耐心等待，请在等待时欣赏这些精心挑选的优质新闻消息。"
+    },
+    {
+      "from": "Make a level {{#0}} Glyph with a single Glyph level factor weight at\r\n    {{#1}}",
+      "to": "制作一个等级为{{#0}}的符文，且将其中一个符文等级因子的权重设为{{#1}}",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Reach Glyph level {{#0}} in Ra's Reality with\r\n      at most {{#1}} Glyphs equipped",
+      "to": "在拉的现实中的符文等级达到{{#0}}，且装备的符文不超过{{#1}}个",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "This template may perform poorly without Reality Upgrade \"{{#0}}\"",
+      "to": "没有现实升级\\\"{{#0}}\\\"时，此模板的表现可能不佳"
+    },
+    {
+      "from": "You probably do not need to use this due to Reality Upgrade \"{{#0}}\"",
+      "to": "由于有现实升级\\\"{{#0}}\\\"，你可能不需要使用此模板"
+    },
+    {
+      "from": "You will not start this Reality with Achievement \"{{#0}}\" - grinding\r\n            Infinities may be less useful than expected since they cannot be Banked until later",
+      "to": "你开始本次现实时将不会持有成就\\\"{{#0}}\\\"——刷无限次数的作用可能不如预期，因为要到后期才能将无限次数储备起来"
+    },
+    {
+      "from": "<br><br>Lai'tela's Reality will now disable production from all\r\n        {{#0}}th Dimensions during future runs, but the reward will be\r\n        {{#1}} times stronger than before.",
+      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第{{#0}}维度的生产，但奖励会比之前强{{#1}}倍。",
+      "captureTypes": [
+        null,
+        "numeric"
+      ]
+    },
+    {
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during\r\n      future runs, but the reward will be {{#0}} times stronger than before. Completely destabilizing\r\n      the Reality for the final Dimension will give you an additional {{#1}} to Dark Energy gain.",
+      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第2维度的生产，但奖励会比之前强{{#0}}倍。若使现实对最终维度完全失稳，你的暗能量获取还将额外增加{{#1}}。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before.",
+      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第3维度的生产，但奖励会比之前强{{#0}}倍。",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before. This boost can be\r\n        repeated for each remaining Dimension by reaching destabilization within {{#1}} seconds again.",
+      "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第8维度的生产，但奖励会比之前强{{#0}}倍。只要在{{#1}}秒内再次达到失稳，此加成就能对每个剩余维度重复生效。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " You can spend some time looking for some more cracks in the Reality, but every hint you spend Stored Time on will increase the Stored Time needed for the next by a factor of {{#0}}. This cost bump will gradually go away over {{#1}} hours and figuring out what the hint means will immediately divide the cost by {{#2}}. The cost can't be reduced below {{#3}} years. ",
+      "to": "你可以花些时间去寻找现实中更多的裂缝，但每花费存储时间获取一条提示，下一条提示所需的存储时间就会增加为原来的 {{#0}} 倍。这部分增长的费用会在 {{#1}} 小时内逐渐消退，而弄清提示的含义会立即将费用除以 {{#2}}。费用无法降到 {{#3}} 年以下。",
+      "captureTypes": [
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": " Create a level {{#0}} Reality Glyph. Rarity will always be {{#1}} and level scales on your current Reality Resource amount (which is all consumed). All other Alchemy Resources will be unaffected. Reality Glyphs have unique effects, some of which are only available with higher level Glyphs. Reality Glyphs can also be sacrificed to increase all Memory Chunk gain. Like Effarig Glyphs, you cannot equip more than one at the same time. ",
+      "to": "创建一个等级为 {{#0}} 的现实符文。稀有度恒为 {{#1}}，等级取决于你当前的现实资源数量（该资源将被全部消耗）。其余所有炼金资源都不会受到影响。现实符文拥有独特的效果，其中一些效果只有更高等级的符文才能拥有。现实符文还可以被献祭以增加所有记忆碎片的获取量。和鹿颈长符文一样，你同时最多只能装备一个。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "The game is currently calculating all the resources you would gain from repeating the\r\n            Reality you just completed {{#0}} more times. Pressing \"Quick Glyphs\" with\r\n            more than {{#1}} Glyphs remaining will speed up the calculation by automatically\r\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\r\n            related to Glyphs and stop the simulation after giving all other resources.\r\n            ${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ? ",
+      "to": "游戏目前正在计算你把刚完成的现实再重复 {{#0}} 次所能获得的全部资源。当剩余符文超过 {{#1}} 个时，点击“快速符文”可通过自动献祭所有剩余符文来加速计算。点击“跳过符文”则会忽略所有与符文相关的资源，并在发放其余所有资源后停止模拟。${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ?",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "\r\n    : \"\"\r\n}\r\nOffline tick count can be adjusted between {{#0}} and {{#1}} ticks. Smaller counts will result\r\nin faster but less accurate simulations, while larger counts will result in more accurate simulations which take longer\r\nto complete. There is a limit of one day of time per game tick, meaning there are some rare situations (such as not\r\nplaying the game for more than a year) where you may not get all of the time you were away.\r\n<br>\r\n<br>\r\nOffline progress can be disabled entirely if desired, for example for diagnostic or timing purposes, or in order\r\nto do an \"online only\" playthrough of the game. Otherwise, offline progress is on by default from the very beginning\r\nof the game. Note that if offline progress is disabled, the statistic for total time played will also be paused while\r\nthe game closed.\r\n",
+      "to": ": \"\" } 离线刻度数可在 {{#0}} 至 {{#1}} 刻之间调整。数值越小，模拟越快但越不精确；数值越大，模拟越精确但耗时越长。每个游戏刻最多计入一天的时间，因此在某些罕见情况下（例如超过一年没有打开游戏），你可能无法获得全部的离线时间。 <br> <br> 如有需要，你可以完全禁用离线进度，例如出于诊断或计时的目的，或者想进行一次“仅在线”的游玩。除此之外，离线进度从游戏最开始就默认开启。注意：若禁用了离线进度，游戏关闭期间的总游玩时间统计也会一并暂停。",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "\r\nEffarig is the second Celestial you encounter.\r\nThey are unlocked by pouring at least {{#0}} RM into Teresa's container.\r\n<br>\r\n<br>\r\nEffarig introduces a currency called Relic Shards, which are obtained by using different kinds of Glyph effects during\r\na Reality. The number of distinct effects active during the Reality very strongly affects Relic Shard gain, and EP\r\naffects it to a much lesser degree. Relic Shards are the currency for Effarig unlocks, and will be gained from every\r\nReality from now on.\r\n<br>\r\n<br>\r\nUsing Relic Shards, you can purchase multiple upgrades (see \"Advanced Glyph Mechanics\") which improve your Glyphs and\r\nallow you to filter them based on their effects and rarity when you are doing fully automated Realities.\r\n<br>\r\n<br>\r\nEffarig's final unlock is their own Reality at {{#1}} Relic\r\nShards.\r\n{{#2}}\r\n<br>\r\n<br>\r\nCompleting Effarig's Reality unlocks\r\n${EffarigUnlock.reality.isUnlocked\r\n    ? ",
+      "to": "鹿颈长是你遇到的第二位天神。向特蕾莎的容器中倒入至少 {{#0}} 现实机器即可解锁。 <br> <br> 鹿颈长引入了一种名为遗迹碎片的货币，可以通过在现实过程中使用不同种类的符文效果来获得。现实期间生效的不同效果种类数会极大影响遗迹碎片的获取量，而永恒点数的影响则小得多。遗迹碎片是解锁鹿颈长相关内容的货币，从现在起每次现实都会产出。 <br> <br> 用遗迹碎片可以购买多项升级（见“进阶符文机制”），这些升级能强化你的符文，并让你在进行全自动现实时根据效果和稀有度筛选符文。 <br> <br> 鹿颈长的最终解锁内容是其专属现实，需要 {{#1}} 遗迹碎片。{{#2}} <br> <br> 完成鹿颈长的现实可解锁 ${EffarigUnlock.reality.isUnlocked ?",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "\r\nPelle Strikes are encountered on different events in the Doomed Reality. You have encountered the first Pelle Strike by\r\nreaching Infinity for the first time within a Doomed Reality. More Strikes eventually occur by further progression.\r\nEach Pelle Strike adds a nerf to a specific aspect of the game, which can be seen by clicking on the Strike name.\r\nEach Pelle Strike also unlocks a Rift bar.\r\n<br>\r\n<br>\r\nRift bars can be filled by clicking them to toggle between \"Idle\" and \"Filling\", although only two Rifts can be\r\n\"Filling\" at any given time. When active, Rifts consume {{#0}}% of a Rift-specific resource per second. Each\r\nRift offers a Rift-specific effect which are based on the total amount filled.\r\n${PelleStrikes.eternity.hasStrike\r\n    ? ",
+      "to": "在末日现实中，佩勒打击会随着不同事件而降临。在末日现实内首次达到无限时，你便遭遇了第一次佩勒打击。随着进一步推进，会有更多打击陆续出现。每次佩勒打击都会对游戏的某个特定方面施加削弱，点击打击名称即可查看。每次佩勒打击还会解锁一条裂隙条。 <br> <br> 裂隙条可以通过点击在“待机”和“填充中”之间切换来进行填充，但同一时间最多只能有两条裂隙处于“填充中”状态。激活时，裂隙每秒消耗 {{#0}}% 的该裂隙专属资源。每条裂隙都会提供一种基于总填充量的裂隙专属效果。${PelleStrikes.eternity.hasStrike ?",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "\r\nThe Nameless Ones are the third Celestial, unlocked by completing Effarig's Eternity.\r\n<br>\r\n<br>\r\nWhen unlocking The Nameless Ones, you immediately gain access to two new mechanics related to time. You can store\r\n\"game time\" by charging your Black Hole, and you can store \"real time\" by intentionally halting your production.\r\nStored game time is also used as a currency for purchasing unlocks from The Nameless Ones.\r\n<br>\r\n<br>\r\nCharging your Black Hole gives you stored game time, which it does at the expense of setting your game speed to\r\n{{#0}}. The game is in effect using your increased game speed in order to store game time itself. Its\r\nmain use is to discharge the Black Hole, which takes uses your stored game time to skip forward in time by a duration\r\nequal to the game time stored. This is different than regular game speed multipliers in that discharging is not subject\r\nto any modifiers to game speed when it is used, only when it is stored.\r\n<br>\r\n<br>\r\nStoring real time completely stops all production, effectively pausing your game. For every real-time second that\r\npasses, you gain stored real time (modified by some efficiency factor). You can use stored real time in order to\r\namplify a Reality in the Glyphs tab. When you complete the Reality, this uses all of your stored real time at once\r\nin order to attempt to repeat that\r\nexact Reality over and over, giving you all the rewards you would normally get from the repetitions. For example, if\r\nyou have {{#1}} minutes stored and amplify a Reality which has lasted {{#2}} minutes and would\r\ngive {{#3}} RM and {{#4}} Relic Shards, the amplified Reality will give you {{#5}} RM,\r\n{{#6}} Relic Shards, {{#7}} Glyphs (subject to your filtering settings),\r\nand {{#8}} Perk Points.\r\n<br>\r\n<br>\r\nHowever, if your Reality has lasted for less than {{#9}} second, the amplification factor is capped by the\r\namount of seconds stored. For example, if you have {{#10}} seconds stored and amplify a Reality which has\r\nlasted {{#11}} seconds, you will use {{#12}} seconds to simulate {{#13}} Realities.\r\n<br>\r\n<br>\r\nYou can toggle a setting to automatically store offline time as stored real time.\r\n<br>\r\n<br>\r\nTheir first unlock costs {{#14}}\r\nyears of stored game time. It increases the softcap to Tickspeed Upgrades gained from Time Dimensions\r\n(the point at which their cost starts increasing faster)\r\nby {{#15}} Tickspeed Upgrades.\r\n<br>\r\n<br>\r\nAt {{#16}} years of stored game time, you are able\r\nto finally unlock their Reality. The reward for completing The Nameless Ones' Reality is\r\n{{#17}}\r\n<br>\r\n<br>\r\nThe Nameless Ones will not directly unlock the next Celestial.\r\n",
+      "to": "无名氏是第三位天神，通过完成“鹿颈长的永恒”（Effarig's Eternity）解锁。 <br> <br> 解锁无名氏后，你会立即获得两个与时间相关的新机制。你可以通过给黑洞充能来储存“游戏时间”，也可以通过主动暂停生产来储存“现实时间”。储存的游戏时间还会作为货币，用于从无名氏处购买解锁内容。 <br> <br> 给黑洞充能会让你获得储存的游戏时间，代价是将游戏速度设为 {{#0}}。游戏实际上是利用你提升的游戏速度来储存游戏时间本身。它的主要用途是为黑洞放电，即消耗你储存的游戏时间，向前跳过一段与所储存游戏时间相等的时长。这与普通的游戏速度倍率不同，因为放电在使用时不受任何游戏速度修正的影响，只有储存时才会受到影响。 <br> <br> 储存现实时间会完全停止所有生产，相当于暂停你的游戏。每经过一秒现实时间，你就会获得储存的现实时间（受某些效率系数修正）。你可以使用储存的现实时间，在符文页签中放大（Amplify）一次现实。当你完成这次现实时，它会一次性使用你所有储存的现实时间，尝试将这次现实原样重复进行多次，并给予你通常从这些重复中获得的所有奖励。例如，如果你储存了 {{#1}} 分钟，并放大一次已持续 {{#2}} 分钟、原本会给予 {{#3}} 现实机器和 {{#4}} 遗迹碎片的现实，那么放大后的现实将给予你 {{#5}} 现实机器、{{#6}} 遗迹碎片、{{#7}} 个符文（取决于你的过滤设置）和 {{#8}} 天赋点。 <br> <br> 然而，如果你的现实持续了不足 {{#9}} 秒，放大倍率将受限于储存的秒数。例如，如果你储存了 {{#10}} 秒，并放大一次已持续 {{#11}} 秒的现实，你将使用 {{#12}} 秒来模拟 {{#13}} 次现实。 <br> <br> 你可以在设置中开启一个选项，自动将离线时间储存为现实时间。 <br> <br> 它们的第一个解锁需要花费 {{#14}} 年储存的游戏时间。它会使从时间维度获得的计数频率升级的软上限（即其价格开始加速上涨的时点）提高 {{#15}} 个计数频率升级。 <br> <br> 当储存的游戏时间达到 {{#16}} 年时，你终于可以解锁它们的现实。完成无名氏的现实的奖励是 {{#17}} <br> <br> 无名氏不会直接解锁下一位天神。",
+      "captureTypes": [
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        "numeric",
+        null,
+        "numeric"
+      ],
+      "captureTransforms": {
+        "14": "duration",
+        "16": "duration"
+      }
+    },
+    {
+      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}} and Dimension Boost multiplier ^{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} 且维度提升倍率 ^{{#2}}"
+    },
+    {
+      "from": "Multiply Dilated Time\n[and Replicanti speed] by\n+{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 [和复制速度] +{{#1}}"
+    },
+    {
+      "from": "Multiply Dilated Time and Replication speed by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
+    },
+    {
+      "from": "\"Buy {{#0}}\" multiplier ^{{#1}} [and\nDimension Boost multiplier ^]{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} [且\n维度提升倍率 ^]{{#2}}"
+    },
+    {
+      "from": "Increase the bonus from buying {{#0}} Antimatter Dimensions by {{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 {{#1}}"
+    },
+    {
+      "from": "Dilated Time factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "符文等级因子中膨胀时间的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
+    },
+    {
+      "from": "Multiply Dilated Time gain by\n+{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 +{{#1}}"
+    },
+    {
+      "from": "Replicanti factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "符文等级因子中复制器的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
+    },
+    {
+      "from": "Infinity Power conversion rate:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "无限之力加成效果：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
+    },
+    {
+      "from": "Buy {{#0}} mult. ^{{#1}}, Dimboost mult. ^{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率^{{#1}}，维度提升倍率^{{#2}}"
+    },
+    {
+      "from": "×DT and repl. by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
+    },
+    {
+      "from": "Antimatter production:\n{{#0}}^x ➜ {{#1}}^(x^{{#2}})",
+      "to": "反物质产量： {{#0}}^x ➜ {{#1}}^(x^{{#2}})"
+    },
+    {
+      "from": "Bonus from buying {{#0}} Dimensions ^{{#1}}",
+      "to": "购买 {{#0}}个反物质维度的加成^{{#1}}"
+    },
+    {
+      "from": "×DT by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 +{{#1}}"
+    },
+    {
+      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ^{{#1}}"
+    },
+    {
+      "from": "Multiplier from \"Buy {{#0}}\" ×{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
+    },
+    {
+      "from": "AD \"Buy {{#0}}\" mult. ×{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
+    },
+    {
+      "from": "Buy {{#0}} mult. ^{{#1}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}}"
     }
   ],
   "fragments": [

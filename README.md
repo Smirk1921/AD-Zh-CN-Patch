@@ -1,10 +1,10 @@
-# 《反物质维度》简体中文汉化补丁（0.3.13 社区热修版）
+# 《反物质维度》简体中文汉化补丁（0.3.14 社区热修版）
 
 这是适用于 Steam Windows 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
 
 本仓库在上游 0.3.2 补丁的基础上，对遗漏翻译做了一次系统性的整理与修复（详见下文[本仓库的工作](#本仓库的工作)）。补丁包含中文文本、中文字体和安装/卸载工具；无需安装 Node.js、Python 或其他软件，也不需要联网。
 
-补丁版本号（`0.3.13`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
+补丁版本号（`0.3.14`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
 
 **本仓库不包含、也不分发任何游戏本体文件**；安装器仅替换游戏目录中的 `resources/app.asar`，并会先校验游戏版本与原文件哈希。
 
@@ -42,8 +42,8 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 
 | 项 | 上游 0.3.2 | 本仓库 | 增量 |
 | --- | --- | --- | --- |
-| 精确词条 | 4,816 | 5,661 | +845 |
-| 模式规则 | 1,084 | 1,546 | +462 |
+| 精确词条 | 4,816 | 5,722 | +906 |
+| 模式规则 | 1,084 | 1,547 | +463 |
 | 碎片规则 | 17 | 32 | +15 |
 
 分轮修复内容：
@@ -73,6 +73,7 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 
 16. **第十六轮（旧占位符复活 + 若干节点形状）**：目录里 **220 条模式与 94 条精确词条使用上游遗留的 `{0}` / `{value}` 占位符**（运行时只认 `{{#N}}`，所以它们永远不会命中）——批量转成 `{{#N}}`（精确词条并入模式），修好了 `Starts at ×180 faster for 10 seconds, once per hour.`、`Start with 10 EP`、符文的 `Antimatter Dimension power +0.031`、`Thanks for your dedication…` 等一大批；另补：复兴页自动点数表里 ` - <描述>` 节点（`- {{#0}}`）、符文名 `Uncommon Glyph of Power`、现实确认弹窗的 `You will gain 1 Reality, 1 Perk Point, and 5 Reality Machines.`、现实重置说明里的 `30 minutes`（补 `duration`）。
 
+17. **第十七轮（回归修复：旧占位符规则的优先级与符文提示）**：第 16 轮复活旧 `{0}` 规则后，几条通用旧规则抢在既有精确规则前面命中：`You have {{#0}}.` 吞掉了 `You have 2 / 100 Automator Points towards unlocking the Automator.`，`You are currently in {{#0}}` 捕获的挑战名只能靠碎片翻出半中半英，另有 `Requirement: 1e140 Total Antimatter this Eternity` 缺少规则。本轮把 **220 条复活的旧占位符模式整体移到全部整理规则之后**（以 0.3.12 目录为基准对 4,037 条全目录探测回归校验，0 差异），并补：`Requirement: <n> Total Antimatter [this Eternity]` 两条规则；12 个普通挑战显示名的精确词条（`8th Antimatter Dimension Autobuyer Challenge` → `第 8 反物质维度自动购买器挑战`）；符文提示名由过宽的 `{{#0}} Glyph of {{#1}}` 改为 8 种稀有度 × 6 种类型的 48 条精确词条加 `Pure Glyph of Reality`（`Uncommon Glyph of Power` → `罕见符文：力量`）；顺带修掉现实确认弹窗译文里 `和` 前多余的空格。
 **验证方法**：将补丁运行时的匹配核心原样移植到独立验证台；每轮修改都通过占位符/标签/汉字/冲突机械校验，并运行覆盖全部历史修复的回归用例（最终 324 用例）；另对全部 33 个 `ToggleButton` 标签逐一扫描 `标签 ON/OFF` 形态。对游戏 `app.asar` 的每次重建都做 764 个文件的字节级回比对。静态全量覆盖率扫描显示已覆盖 UI 候选从 12,710 条提升至 13,579 条。
 
 **0.3.8 变更（不涉及译文）**：
