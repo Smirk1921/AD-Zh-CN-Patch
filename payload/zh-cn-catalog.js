@@ -40,9 +40,13 @@
  * Reality Machines "(Next at EP)", glyph inventory protected slots and
  * auto-sort mode, Perks tab points/layout/physics, requirement and
  * achievement-progress lines, achievements multiplier header.
+ * Local hotfix (round 14, 2026-12-17): follow-up for real text-node shapes —
+ * combined "Machines gained: ... (Next at ...)", separate "Eternities"
+ * node, Perk Point tooltip, Mouseover/Void nodes, duration transforms for
+ * the Black Hole playtime and fastest-Reality rules.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.10",
+  "patchVersion": "0.3.11",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -65,6 +69,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "runtimeEquivalentPatternsSkipped": 5
   },
   "exact": {
+    "Mouseover": "将鼠标悬停于",
+    "Void": "虚空",
     "Perk Points.": "复兴点数。",
     "Perk Point.": "复兴点数。",
     "Enter": "进入",
@@ -5827,6 +5833,36 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
   },
   "patterns": [
     {
+      "from": "Machines gained: {{#0}} (Next at {{#1}} EP)",
+      "to": "获得的现实机器数量：{{#0}}（下一台需 {{#1}} 永恒点数）",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}}/{{#1}} Eternities",
+      "to": "{{#0}}/{{#1}} 永恒次数",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} Perk Point",
+      "to": "{{#0}} 个复兴点数",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "{{#0}} Perk Points",
+      "to": "{{#0}} 个复兴点数",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
       "from": "You gain Dilated Time {{#0}} times faster",
       "to": "膨胀时间获取速度提高 {{#0}} 倍",
       "captureTypes": [
@@ -9627,7 +9663,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "{{#0}} days total play time after unlocking the Black Hole\n(Currently: {{#1}})",
-      "to": "解锁黑洞后，游戏内总时间达到 {{#0}} 天（当前：{{#1}}）"
+      "to": "解锁黑洞后，游戏内总时间达到 {{#0}} 天（当前：{{#1}}）",
+      "captureTransforms": {
+        "1": "duration"
+      }
     },
     {
       "from": "Each Reality makes it run {{#0}} faster, up to a maximum of\n{{#1}} per second.",
@@ -10167,7 +10206,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "Reality in under {{#0}} minutes of game time (Fastest: {{#1}})",
-      "to": "在 {{#0}} 分钟游戏时间内完成一次现实（最快：{{#1}}）"
+      "to": "在 {{#0}} 分钟游戏时间内完成一次现实（最快：{{#1}}）",
+      "captureTransforms": {
+        "1": "duration"
+      }
     },
     {
       "from": "After unlocking Dilation, gain {{#0}} Tachyon Particles.",

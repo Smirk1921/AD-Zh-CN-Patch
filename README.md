@@ -1,10 +1,10 @@
-# 《反物质维度》简体中文汉化补丁（0.3.10 社区热修版）
+# 《反物质维度》简体中文汉化补丁（0.3.11 社区热修版）
 
 这是适用于 Steam Windows 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
 
 本仓库在上游 0.3.2 补丁的基础上，对遗漏翻译做了一次系统性的整理与修复（详见下文[本仓库的工作](#本仓库的工作)）。补丁包含中文文本、中文字体和安装/卸载工具；无需安装 Node.js、Python 或其他软件，也不需要联网。
 
-补丁版本号（`0.3.10`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
+补丁版本号（`0.3.11`）与本仓库的 payload 修订绑定：安装器把「版本号相同」视为「payload 相同」，因此每次改动 `payload/zh-cn-catalog.js` 都会递增此版本号，这样已装旧版的用户直接双击 `Install-Chinese.cmd` 即可自动升级。
 
 **本仓库不包含、也不分发任何游戏本体文件**；安装器仅替换游戏目录中的 `resources/app.asar`，并会先校验游戏版本与原文件哈希。
 
@@ -42,8 +42,8 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 
 | 项 | 上游 0.3.2 | 本仓库 | 增量 |
 | --- | --- | --- | --- |
-| 精确词条 | 4,816 | 5,753 | +937 |
-| 模式规则 | 1,084 | 1,443 | +359 |
+| 精确词条 | 4,816 | 5,755 | +939 |
+| 模式规则 | 1,084 | 1,447 | +363 |
 | 碎片规则 | 17 | 32 | +15 |
 
 分轮修复内容：
@@ -67,7 +67,9 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 
 13. **第十三轮（现实 / 符文 / 复兴页）**：现实升级第一排的 4 条 `textTemplate`（`You gain Dilated Time {value} times faster` 等，运行时把 `{value}` 换成数字，只有 `Replicanti` 那条有规则）；现实升级价格 `Cost: <n> Reality Machine` 单数形态；现实机器行的 `(Next at <n> EP)`；符文仓库的 `Protected Slots: (N rows)` 与 `Auto-sort Mode: <x>`；现实页的 `Every completed row of purchased upgrades increases your Glyph level by <n>.`；复兴页的 `<n> Perk Point(s).`、`Perk Layout: <name>`、`Physics: <x>`（裸名称词条早已存在，但整节点带前缀，永远不会命中）；需求/成就进度里的 `Have … without purchasing the …`、`Complete your first Infinity with at most …`、`<a>/<b> Eternities (+N AP)`；成就页的 `Antimatter, Infinity, and Time Dimensions: ×…`。
 
-**验证方法**：将补丁运行时的匹配核心原样移植到独立验证台；每轮修改都通过占位符/标签/汉字/冲突机械校验，并运行覆盖全部历史修复的回归用例（最终 277 用例）；另对全部 33 个 `ToggleButton` 标签逐一扫描 `标签 ON/OFF` 形态。对游戏 `app.asar` 的每次重建都做 764 个文件的字节级回比对。静态全量覆盖率扫描显示已覆盖 UI 候选从 12,710 条提升至 13,579 条。
+14. **第十四轮（现实页实机回填）**：用 CDP 读取真实文本节点后发现：`Machines gained: … (Next at … EP)` 是**一个**节点（第 13 轮按独立节点写的规则不命中）；`1.70e6/1e7 Eternities` 与 `(+5 AP)` 是**两个**节点；`Mouseover`、`Void`、`1 Perk Point` 是独立节点；另为 `(Currently: 0 ms)` / `(Fastest: 5.700e297 years)` 两条已有规则补上 `duration` 捕获转换。
+
+**验证方法**：将补丁运行时的匹配核心原样移植到独立验证台；每轮修改都通过占位符/标签/汉字/冲突机械校验，并运行覆盖全部历史修复的回归用例（最终 296 用例）；另对全部 33 个 `ToggleButton` 标签逐一扫描 `标签 ON/OFF` 形态。对游戏 `app.asar` 的每次重建都做 764 个文件的字节级回比对。静态全量覆盖率扫描显示已覆盖 UI 候选从 12,710 条提升至 13,579 条。
 
 **0.3.8 变更（不涉及译文）**：
 
