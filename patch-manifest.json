@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "patchVersion": "0.3.12",
+  "patchVersion": "0.3.13",
   "displayName": "Antimatter Dimensions Simplified Chinese Patch",
-  "indexMarker": "AD-ZH-CN-PATCH:0.3.12",
+  "indexMarker": "AD-ZH-CN-PATCH:0.3.13",
   "game": {
     "appId": "1399720",
     "buildId": "16370635",
@@ -34,8 +34,8 @@
     {
       "source": "payload\\zh-cn-catalog.js",
       "archivePath": "AppFiles/js/zh-cn-catalog.js",
-      "size": 1566231,
-      "sha256": "96C777819BF9943434FDD5FCB51DA85E4F2EE5A918D7684C151953463BA09845"
+      "size": 1571461,
+      "sha256": "8571DF1E2E82E43F7E5BE9B48C649E50C80D65B1150FAB65EA4AE3EE6934093F"
     },
     {
       "source": "payload\\zh-cn-runtime.js",

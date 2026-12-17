@@ -46,9 +46,12 @@
  * the Black Hole playtime and fastest-Reality rules.
  * Local hotfix (round 15, 2026-12-17): add the duration capture transform to
  * the 'While you were away for ...' line.
+ * Local hotfix (round 16, 2026-12-17): revive legacy {0}/{value} placeholder
+ * rules (patterns + exacts moved to patterns), perk '- ' prefix, glyph
+ * tooltip name, Reality modal gain sentence, Reality-reset duration.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.12",
+  "patchVersion": "0.3.13",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -1846,7 +1849,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "It's been proven that not drinking water increases your risk of dying from antimatter annihilation.": "事实证明，不喝水会增加因反物质湮灭而死亡的风险。",
     "me: making news about beer pong, hevi: balancing two icebergs, *barkeeper: oh god, is he dead yet?*": "我：制作关于啤酒乒乓球的新闻，Hevi：平衡两座冰山，*酒吧老板：天哪，他死了吗？*",
     "Sacrifice autobuyer is enabled and Achievement 118 is unlocked, so Sacrifice is now fully automated": "自动献祭已开启且拥有成就 118，因此献祭将完全自动化",
-    "Thanks for your dedication for the game! You reached {value} Eternity Points on your first Reality.": "感谢你对游戏的奉献！你在第一次现实中获得了 {value} 永恒点数。",
     "That's odd, the Automatic Eternity Challenge perk seems to be having some trouble working properly.": "这就奇了怪了，自动永恒挑战似乎有点工作不正常。",
     "The biggest difference between the past and the future, is the difference between faith and reason.": "过去和未来最大的区别，就是信仰和理性的区别。",
     "The stock markets have crashed due to antimatter beings somehow knowing what they will be tomorrow.": "反物质生物不知为何能预知明日行情，导致股市崩盘。",
@@ -1953,7 +1955,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Discovery of the 9th Dimension will be discussed at the 9th Dimension Fanart Competition!": "第 9 维度的发现将在 第 9 维度同人艺术大赛上进行讨论！",
     "Eternity Upgrade to Time Dimensions based on days played is based on this Armageddon time": "最后一个永恒升级基于在被毁灭的现实中，上次末日后经过的时间为时间维度提供加成",
     "Gain a multiplier to Tachyon Particle and Dilated Time gain based on Antimatter Galaxies.": "超光速粒子和膨胀时间获得基于反物质星系的倍数加成。",
-    "Generates {value} Time Theorems/hour\n[and multiplies Time Theorem\ngeneration by] {value2}": "每小时生成 {value} 时间之理[\n且时间之理生成量] ×{value2}",
     "Help is coming! Everybody help, it's gonna be late, hevi is hiding the tachyon particles!": "帮助来了！大家帮忙，要晚了，Hevi 隐藏了超光速粒子！",
     "I thought the update was 5 hours away... -new players after more than 5 hours of gameplay": "我以为更新是5几个小时后...5游戏时间",
     "I've been using emoji notation so long that I can actually read it now, please send help.": "我用了太久的表情符号记法，现在居然已经看得懂了。快来救救我。",
@@ -2041,7 +2042,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Here's an explanation of my 'problematic mood' - it's explained in the news ticker!": "下面解释一下我的“问题情绪”——新闻滚动条里已经写得很清楚了！",
     "Is that a Bad Thing or a Good Thing? That depends on if it's a GOOD Thing or A LIE.": "这是坏事还是好事？那得看它究竟是好事，还是谎言。",
     "Letter Go Down Idle is the shortest idle game of all time, lasting only 26 seconds.": "《Letter Go Down Idle》是史上最短的放置游戏，全程只有 26 秒。",
-    "The threshold for Tickspeed Upgrades from Time Dimensions is multiplied by ×{value}": "时间维度提供的计数频率升级阈值乘以 {value}",
     "This is what happens when you OVER-RELY on your \"fake it til you make it\" attitude.": "当你过度依赖“假装成功”的态度时，就会发生这种情况。",
     "This woman got TONS of Dimension Boosts with this 1 WEIRD TRICK! Galaxies HATE her!": "这个女人只用一个怪招就获得了海量维度提升！星系都恨透她了！",
     "You got assimilated by the 9th dimension? Just call your doctor for mental illness!": "你被第 9 维度同化了？快给精神科医生打电话！",
@@ -2055,7 +2055,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Reality is coming. You can get a sneak peek by subscribing to the \"T-series\" feed.": "现实即将来临。您可以通过订阅“T-series”提要来先睹为快。",
     "reset your Antimatter and Antimatter Dimensions. Are you sure you want to do this?": "这将重置你的维度和维度提升。你确定要这么做吗？",
     "Thank you for contacting customer support, this is Jane, how may I help you today?": "感谢联系客户支持，我是 Jane。今天有什么可以帮你？",
-    "The threshold for Tickspeed Upgrades from Time Dimensions is increased by ×{value}": "时间维度提供的计数频率升级阈值增加 {value}",
     "The year is 1944, Hevipelle can't release updates for AD because he doesn't exist.": "现在是 1944 年，Hevipelle 还不存在，所以没法为 AD 发布更新。",
     "There's not enough antimatter to form new Galaxies, you need to reverse the $value": "反物质的数量不足以生成新的星系，你需要逆转$value",
     "Dimensional Sacrifice affects all other Antimatter Dimensions with reduced effect": "维度献祭以较低的效果为其他所有反物质维度提供加成",
@@ -2100,7 +2099,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Welcome to the newest version of Antimatter Dimensions. Now with less features!": "欢迎来到最新版《反物质维度》。现在功能更少了！",
     "When you are done playing, and wish to play again, you should start a new game.": "当您玩完游戏并希望再次玩时，您应该开始新游戏。",
     "\"THAT DIMENSION DOESN'T EXIST\" - (News ticker only appears at [Time Dilation])": "“那个维度不存在”-（新闻滚动条仅出现在[时间膨胀]）",
-    "Antimatter Dimension multipliers ^{value} and Antimatter Galaxy cost ×{value2}": "反物质维度倍率 ^{value} 且反物质星系价格 ×{value2}",
     "Automatically restart the active script when finishing or restarting a Reality": "在完成或重启现实时自动重新启动当前活动脚本",
     "Dilation Upgrade autobuyers buy three times as many Dilation Upgrades at once.": "膨胀升级自动购买器每次购买的膨胀升级数量变为 3 倍。",
     "Get 6 hours worth of offline production. (Autobuyers don't work at full speed)": "立即获得相当于 6 小时的离线产量。（自动购买器不会全速运行）",
@@ -2144,7 +2142,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "As all I can do is reminisce upon every possible action I could have taken.": "我能做的就是回忆我能采取的每一项行动。",
     "Click here to disassemble the news ticker for a trace amount of paperclips.": "点击这里拆解新闻滚动条，获得微量回形针。",
     "Gained Glyph level is increased by number of distinct Glyph types equipped.": "基于已装备符文类型的数量，提升符文等级。",
-    "Generating {value} Time Theorems/hour and Time Theorem generation ×{value2}": "每小时生成 {value} 时间之理且时间之理生成量 ×{value2}",
     "Good mornging. That was not a typo. The inventors of English made the typo.": "早尚好。这不是错别字，是英语的发明者写错了。",
     "Hi, my name is Max, and I would like it if people stopped trying to buy me.": "嗨，我叫 Max。要是大家不再试图“全部购买”我，我会很高兴。",
     "How about AD, made by NaN? Higher quality, obviously. But still, [REDACTED]": "那么，由 NaN 制作的 AD 呢？显然质量更高，但仍然是[已编辑]。",
@@ -2163,7 +2160,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "What if instead of creating antimatter, you're actually just losing matter?": "有没有可能，你并不是在创造反物质，而只是在失去物质？",
     "You have to go deeper than the news ticker to find the secret achievements.": "你必须比新闻更深入才能找到秘密成就。",
     "\"Imma be the first man to sit on the moon, and be the last man on the moon": "“我将成为第一个登上月球的人，也将成为最后一个登上月球的人",
-    "Antimatter Dimension power +{value}\n[and Antimatter Galaxy cost ×]{value2}": "反物质维度指数 +{value}\n[反物质星系价格 ×]{value2}",
     "Antimatter Dimensions gain a multiplier based on total antimatter produced": "根据反物质总产量，提高反物质维度倍率。",
     "Antimatter Dimensions multipliers ^x and Antimatter Galaxy cost multiplier": "反物质维度倍率 ^x 和反物质星系价格倍率",
     "Antimatter=Life. Not cobblestone, not dirt, nothing like that. Antimatter.": "反物质就是生命。不是圆石，不是泥土，也不是别的东西。就是反物质。",
@@ -2408,7 +2404,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "If the universe is expanding, does it anti-explain the distance?": "如果宇宙正在膨胀，它是否反解释了距离？",
     "If this game was made by Valve, Zero Deaths would be impossible.": "要是这游戏由 Valve 制作，“零死亡”就永远不可能实现。",
     "in order to purchase all of the studies in the first three rows.": "来购买最前三行的所有时间研究。",
-    "Increase the effective level of equipped basic Glyphs by {value}": "已装备的基础符文等级增加 {value}",
     "Introducing Antimatter Lite! Zero calories... Same great Crunch.": "隆重推出轻量版反物质！零卡路里……同样美味的坍缩。",
     "It's all fun and games till you realise the dragon ball is a lie": "这一切都很有趣和游戏，直到你意识到龙珠是一个谎言",
     "Purchase the Reality Upgrade which unlocks the Reality autobuyer": "购买对应的现实升级，解锁自动现实",
@@ -2635,7 +2630,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Achievement multiplier reduces Auto-EC completion time.": "成就倍率减少自动永恒挑战完成时间。",
     "After all, you must love the stories of the $1's glory.": "毕竟，你当然喜欢聆听那些$1的传奇故事。",
     "And then right at the end, you made up your own powers.": "终于，在这一切尽头，你编织了己身之力。",
-    "Antimatter Dimension multipliers ^{value} while Dilated": "时间膨胀时反物质维度倍率 ^{value}",
     "Antimatter Dimensions is like an ogre... it has layers.": "《反物质维度》就像洋葱……它也是一层又一层的。",
     "Automatic Infinity and Eternity Challenges are disabled": "无限挑战与永恒挑战的自动完成功能均被禁用。",
     "Automator halted - too many consecutive no-ops detected": "自动机已停止——检测到连续过多空操作。",
@@ -2798,7 +2792,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I wonder if anyone has posted about this before me?": "不知道以前有没有人发过这个？",
     "If you do not fall to me, you usually fall to them.": "若非向我俯首，你便常向其屈膝。",
     "lets get one wall thats bigger, it's gonna get ugly": "让我们建一堵更大的墙吧，它会变得丑陋",
-    "Multiplier from Reality Upgrade Amplifiers ^{value}": "现实升级中“放大器”的倍率 ^{value}",
     "Or is their fate... something we cannot understand?": "或者我们无法理解…祂们的命运？",
     "Perk choices are permanent and cannot be respecced.": "复兴树的选择是永久性的，不能重置。",
     "Power and Time Glyphs are particularly strong here.": "力量符文和时间符文在这里非常管用。",
@@ -2853,7 +2846,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "All pre-Doomed IP and EP multipliers are disabled": "毁灭现实前获得的所有无限点数与永恒点数倍率均被禁用。",
     "And how many times have you fallen before the $1?": "而你，面对$1，又失败了几次？",
     "anti-anti-kajfik is happy his girlfriend is happy": "反反卡吉菲克很高兴他的女朋友很高兴",
-    "Antimatter Dimension power +{value} while Dilated": "时间膨胀时反物质维度指数 +{value}",
     "Antimatter is honest, matter makes up everything.": "反物质诚不欺我，物质才虚构万物",
     "Apply a cube root to the Tachyon Galaxy threshold": "超光速粒子星系阈值是原来的立方根",
     "But, you never imagined that would be you, right?": "然而，你未曾设想，造物者竟是己身，不是吗？",
@@ -3036,7 +3028,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "passively generates Realities and Perk Points": "自动获得现实次数和复兴点数",
     "provides a large multiplier to all Dimensions": "为所有维度提供加成",
     "Ra's Nameless Memories have all been returned": "太阳神的无名氏记忆已完全恢复",
-    "Reality Upgrade Amplifier multiplier ^{value}": "现实升级中“放大器”的倍率 ^{value}",
     "The next update is now only 300 minutes away.": "下一次更新现在只剩 300 分钟了。",
     "This was my last chance. last chance salutes.": "这是我最后的机会。最后一次机会致敬。",
     "Time Dimension multiplier based on Infinities": "时间维度基于无限次数获得加成",
@@ -3066,7 +3057,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Dilated Time+Replicanti mult from replicanti": "复制器提供的膨胀时间和复制速度加成",
     "Dilation Upgrade - IP multiplier based on DT": "膨胀升级——基于膨胀时间的加成",
     "Don't anti-jokes. they make the game funnier": "不要反笑话。他们让游戏变得更有趣",
-    "Eternity Point gain\n×{value} [and ^]{value2}": "永恒点数获取量\n×{value} [且 ^]{value2}",
     "Except for the $1 that formed over eternity.": "独有那些在无垠宇宙中凝成的$1之物。",
     "From your own fragmented memories, mind you-": "源于你自己的破碎记忆，务必铭记。",
     "Game is Dead 1/5 the moderation is terrible.": "游戏已死，1/5，管理糟透了。",
@@ -3078,7 +3068,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I collect them for the bounty of this realm.": "我为了丰富这个领域而收集它们。",
     "I wish I didn't have so many 9th Dimensions.": "我希望我没有那么多 第 9 维度。",
     "i wonder what happens when you click this...": "我想知道当你点击这个时会发生什么......",
-    "Infinity Point gain\n×{value} [and ^]{value2}": "无限点数获取量\n×{value} [且 ^]{value2}",
     "item has gone missing for 7 days and 1 night": "项已丢失7天数和1夜间",
     "Max the intervals for all normal autobuyers.": "所有自动购买器工作的时间间隔达到最小值。",
     "Moves all Glyphs to the earliest empty slots": "将所有符文转移至最早可用槽位",
@@ -3092,7 +3081,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Reinstalled the game and rejoined the server": "重装游戏并重新加入服务器",
     "Set a custom name (up to 4 ASCII characters)": "设置自定义名称（最多 4 个 ASCII 字符）",
     "Shoutouts to Simpleflips for the simple tip.": "感谢 Simpleflips 的简单提示。",
-    "Tachyon Galaxy threshold multiplier ×{value}": "超光速粒子星系阈值 ×{value}",
     "The haters will be pissed when they see this": "讨厌的人看到这个一定会生气",
     "The secrets hidden beneath existence itself.": "隐藏在存在本身之下的秘密。",
     "This is what I have to do to get rid of you.": "这是我为了摆脱你必须做的事。",
@@ -3152,7 +3140,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Dark Matter Dimension upgrades are cheaper": "暗物质维度升级更便宜",
     "Dilated Time boosts Dark Matter production": "膨胀时间提升暗物质产量",
     "Does the news show at Infinite Antimatter?": "反物质达到无限时，新闻还会显示吗？",
-    "Eternity Point gain ×{value} and ^{value2}": "永恒点数获取量 ×{value} 且 ^{value2}",
     "Every time you rushed to the $1, you lost.": "你每次急于对付$1时，都会失败。",
     "Freedom from torture... is torture itself.": "从苦难中解脱…也是一种苦难。",
     "Gain a multiplier to Antimatter Dimensions": "提高反物质维度倍率",
@@ -3160,7 +3147,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Galaxies no longer reset Dimension Boosts.": "购买星系不再重置维度提升。",
     "Hey Max, wanna come watch the sun go down?": "嘿麦克斯，想来看日落吗？",
     "How many plans have you, the $1, operated?": "你，$1，策划了多少图谋？",
-    "Infinity Point gain ×{value} and ^{value2}": "无限点数获取量 ×{value} 且 ^{value2}",
     "Insert the appropriate comparison operator": "确保有比较运算符",
     "makes each Reality simulate more Realities": "使每次现实模拟更多次现实",
     "Missing comparison operator (<, >, <=, >=)": "缺少比较运算符（<、>、<=、>=）",
@@ -3184,8 +3170,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "<i class=\"fas fa-infinity\"></i> Permanent": "<i class=\"fas fa-infinity\"></i> 永久启动",
     "A crowd-sourced list of the top ten memes": "十大模因的众包列表",
     "All this importing is making me Confused.": "这些进口操作把我弄糊涂了。",
-    "Antimatter Dimension multipliers ^{value}": "反物质维度倍率 ^{value}",
-    "Antimatter Dimension multipliers ×{value}": "反物质维度倍率 ×{value}",
     "Arranges by decreasing Glyph filter score": "按符文筛选评分降序排序",
     "Behavior for deleted and filtered Glyphs:": "清除和筛选符文的方式：",
     "But, utterly meaningless in the long run.": "然而，从长远来看，全无意义。",
@@ -3202,8 +3186,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Force local save before cloud saving: OFF": "保存到云端前强制保存到本地：关",
     "Fortunately, it also serves as a warning.": "幸运的是，这亦是杀鸡儆猴。",
     "Galaxies no longer reset Dimension Boosts": "购买星系不再重置维度提升",
-    "Generating {value} Time Theorems per hour": "每小时生成 {value} 时间之理",
-    "Glyph Instability starting level +{value}": "符文不稳定性的起始等级 +{value}",
     "Have all equipped Glyphs be Music Glyphs.": "已装备的所有符文都是音乐符文",
     "Importing Time Study Presets as Constants": "将时间研究预设导入为常量",
     "Increase the Glyph level allowed in Pelle": "提高佩勒内符文的等级上限",
@@ -3245,7 +3227,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Eternity Point gain multiplier and power": "永恒点数倍数和指数加成",
     "Force cloud saving despite conflicts: ON": "即使存在冲突也强制保存到云端：开",
     "Force local save before cloud saving: ON": "保存到云端前强制保存到本地：开",
-    "Generates {value} Time Theorems per hour": "每小时生成 {value} 时间之理",
     "Hevi? Are you sure you want to buy that?": "Hevi？你确定要买那个吗？",
     "How many times have we been here before?": "在这无终的循环之前，我们已相遇几许？",
     "I cannot remember this one completely...": "我完全记不起祂了……",
@@ -3281,7 +3262,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "You cannot increase the cap any further!": "你不能再进一步增加上限！",
     "A new power has arisen: the antimatter.": "一种新的力量出现了：反物质。",
     "A visitor? We have not had one... eons.": "一个访客？我们已经有…整个亘古…没见过外人了…",
-    "AD power +{value} and AG cost ×{value2}": "反物质维度指数 +{value} 且反物质星系价格 ×{value2}",
     "All you ever see there is exasperation.": "你所感受到的，无非是怒火。",
     "And you gave me plenty of time to plan.": "你却无意中给予了我筹划的充裕时机。",
     "Annihilate your Dark Matter Dimensions.": "进行一次暗物质湮灭",
@@ -3297,10 +3277,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I can only copy the ones of my friends.": "我只能复制朋友们的现实。",
     "I thought the nerf was too damn strong.": "我觉得这次削弱实在太狠了。",
     "Increase Infinity Power conversion rate": "提高无限之力提升反物质维度的指数",
-    "Infinity Dimension multipliers ^{value}": "无限维度倍率 ^{value}",
     "Meeseeks and nerds clash in epic GG war": "米塞克人和书呆子在史诗类的卵型战争中发生冲突",
-    "Multiply Eternity Point gain by {value}": "永恒点数获取量 ×{value}",
-    "Multiply Infinity Point gain by {value}": "无限点数获取量 ×{value}",
     "Not enough stored real time to amplify.": "储存的现实时间不足，无法进行现实扩增。",
     "Oh, god, there's replicanti in my peas.": "哦,上帝,我的豌豆里还有复制器",
     "One, two, skip a few, ninety-nine, NaN!": "一，二...跳过一些数...九十九，NaN！",
@@ -3370,12 +3347,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "You... seem to be having too much fun.": "你…看起来有点太欢乐了。",
     "Your absolute control of Antimatter...": "你对反物质的绝对掌控…",
     "\"BOO!\" (news ticker moves 90 degrees)": "\"boo!\" (新闻提示器移动)90学位)",
-    "Achievement multiplier power +{value}": "成就加成的指数 +{value}",
     "Adjustable Glyph level factor weights": "可调节符文等级因子的权重",
     "All rewards from Effarig are disabled": "禁用鹿颈长的所有奖励",
     "Bamboo shoots grow on bamboos. Aloha.": "竹笋是长在竹子上的。阿罗哈。",
     "Did you create all the $1 around you?": "这就是你创造的$1吗？",
-    "Divide Eternity Point gain by {value}": "永恒点数除以 {value}",
     "Does not reference any study presets.": "未引用任何研究预设。",
     "Don't tell Hevi it's not a real thing": "别告诉Hevi不是真实的",
     "I think you know where this is going.": "我想你知道这是怎么回事。",
@@ -3383,8 +3358,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "If you're reading this, you can read.": "如果你能读到这句话，就说明你识字。",
     "In contrast, you usually ignore them.": "相反地，你通常会忽略祂们。",
     "Lai'tela's Reality has been destroyed": "莱特拉的现实已被摧毁",
-    "Multiply Dilated Time gain by {value}": "获得 ×{value} 倍膨胀时间",
-    "Multiply Replication speed by {value}": "复制速度 ×{value}",
     "No matter the other $1 that you face.": "无论是你所对峙的其他$1，",
     "Number of effects in Specified Effect": "指定效果数量",
     "Pelle Upgrade - Repeatable Game speed": "佩勒升级——可重复购买的游戏速度升级",
@@ -3454,7 +3427,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Press alt+f4 to unlock 9th dimension": "按 alt+f4 解锁九维",
     "Purchased all specified Time Studies": "已购买所有指定的时间研究",
     "Reality Upgrade - Temporal Amplifier": "现实升级——时间放大器",
-    "Replicanti multiplier power +{value}": "复制器效果指数 +{value}",
     "Reset all individual Glyph cosmetics": "重置所有个人修改的符文皮肤",
     "Respec Time Studies on next Eternity": "下次永恒后重置时间研究树",
     "Should we tell them about buy max...": "该不该告诉他们“购买最大”……",
@@ -3484,7 +3456,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "A new hand touches your antimatter!": "又有一只手碰到了你的反物质！",
     "AD has anti-parts, you'll hate them": "AD有反部分,你会讨厌的",
     "Antimatter Dimension multipliers ^x": "反物质维度倍率 ^x",
-    "Antimatter Dimension power +{value}": "反物质维度指数 +{value}",
     "Arranges by decreasing level×rarity": "按等级×稀有度降序排序",
     "Automatic cloud saving/loading: OFF": "自动保存及读取云存档：关",
     "Automatically retry challenges: OFF": "自动重试挑战：关",
@@ -3493,12 +3464,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Chapter 9 will be added in 5 hours.": "9章节将在5小时内添加。",
     "Complete The Nameless Ones' Reality": "完成无名氏的现实",
     "Dilated Time factor for Glyph level": "符文等级因子中膨胀时间的指数",
-    "Dimension Boost multiplier ×{value}": "维度提升倍率 ×{value}",
     "DMD Interval cost scaling is better": "暗物质维度间隔的价格增长减缓",
     "Do you feel lucky? Well do ya punk?": "你觉得自己走运吗？是吗，小子？",
     "Do you like destroying their pride?": "摧毁祂们的自大，难道不是你的乐趣？",
     "Drag the Perks around for a minute.": "拖动复兴节点一分钟。",
-    "Equipped basic Glyph level +{value}": "已装备的基础符文等级 +{value}",
     "Eternity Points and/or Dilated Time": "膨胀时间和永恒点数",
     "Examine the Reality more closely...": "仔细检查现实…",
     "Filter settings copied to clipboard": "筛选设置已导出到剪贴板",
@@ -3519,12 +3488,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Provide a Time Study ID to purchase": "输入时间研究的序号或字符串",
     "provides a power to Time Dimensions": "为时间维度提供加成",
     "Ra Upgrade - Multiplier based on TT": "太阳神升级——基于时间之理的加成",
-    "Reality Machine multiplier ×{value}": "现实机器获取量 ×{value}",
     "Reality Upgrade - Eternal Amplifier": "现实升级 - 永恒放大器",
     "The key is how their pride differs.": "然而，关键在于祂们的自负有何分别。",
     "The next update will be in 2 hours.": "下次更新将在 2 小时内进行。",
     "Time Dilation is permanently active": "时间膨胀永久生效",
-    "Time Dimension multipliers ^{value}": "时间维度倍率 ^{value}",
     "Unlock \"Undo\" of equipping a Glyph.": "解锁“撤销”已装备符文的功能",
     "Unlocking Dilation only requires TT": "只需要消耗时间之理，即可解锁时间膨胀",
     "We always get to the $1 before you.": "我们总是先你一步达到$1之境。",
@@ -3538,7 +3505,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "\"You ate for too long.\" -Hevipelle": "\"你吃太久了\"-Hevipelle",
     "5 more eternities until the update": "再来 5 次永恒就更新",
     "all Dark Energy into a Singularity": "凝聚所有暗能量以得到一个奇点",
-    "All Dimension multipliers ^{value}": "所有维度倍率 ^{value}",
     "Arranges by decreasing Glyph level": "按符文等级排序",
     "Automatic cloud saving/loading: ON": "自动保存及读取云存档：开",
     "Automatically retry challenges: ON": "自动重试挑战：开",
@@ -3558,7 +3524,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I have no nose, and I must sneeze!": "我没有鼻子，却非打喷嚏不可！",
     "I remember Effarig being friendly.": "我记得鹿颈长很友好。",
     "Infinity autobuyer is not unlocked": "未解锁自动无限",
-    "Infinity Power conversion +{value}": "无限之力加成效果 +{value}",
     "Is this an Interstellar reference?": "这是《星际穿越》的梗吗？",
     "It's a good time to be a dog owner": "现在是当狗主人的好时机",
     "Lai'tela's Reality is still intact": "莱特拉的现实依旧完好无损",
@@ -3574,7 +3539,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Purchase took too long to resolve!": "购买处理超时！",
     "reach Infinity for the first time.": "首次达到无限。",
     "Replicanti is permanently unlocked": "复制器永久解锁",
-    "Replicanti pow. for level +{value}": "符文等级因子中复制器的指数 +{value}",
     "Reward: Dimension Boosts Autobuyer": "奖励：解锁维度提升自动购买器。",
     "Run suspended time as offline: OFF": "将暂停期间计作离线时间：关",
     "Segmented Speedrun (imported save)": "分段速通（导出和导入存档）",
@@ -3601,10 +3565,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "... you need... to look harder...": "…你需要…仔细搜索…",
     "(Details hidden, click to unhide)": "（已隐藏详情，点击以打开）",
     "(No prestige layers reached yet.)": "（尚未到达任何重置层级。）",
-    "{value} TT/hr and TTgen ×{value2}": "{value} 时间之理/小时 且 时间之理生成量 ×{value2}",
     "A fading sense of accomplishment.": "成就感逐渐消失。",
     "AD will be implemented in 5 hours": "AD将在5小时",
-    "All Galaxies are {value} stronger": "所有星系增强 {value}",
     "And yet, your arrival baffles me.": "然而，你的到来令我感到困惑。",
     "As the $1 I always set the rules.": "作为$1，最终挑战的规则由我来定。",
     "Back to watching the $1 flounder.": "当重返正途，细观那$1的徒劳挣扎。",
@@ -3624,15 +3586,12 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I don't think, therefore I'm not.": "我不思，故我不在。",
     "I have a bad feeling reading this": "读到这里我有一种不好的预感",
     "increases Dilated Time production": "增加膨胀时间的产量",
-    "Infinity Dimension power +{value}": "无限维度指数 +{value}",
     "Infinity Dimensions are disabled.": "无限维度已禁用。",
     "Is that the $1 trying every time.": "便是对$1每次循环的尝试。",
     "Lai'tela, Celestial of Dimensions": "维度之神莱特拉",
     "Like all those traces before you.": "正如你之前所留下的一切痕迹。",
     "Missing Eternity Challenge number": "永恒挑战序号缺失",
     "Modifying Single Glyph Appearance": "修改单个符文外观",
-    "Multiply Eternity gain by {value}": "获得 {value} 倍永恒次数",
-    "Multiply Infinity gain by {value}": "获得 {value} 倍无限次数",
     "No one is anti-Margaret any more.": "没有人再反对玛格丽特了。",
     "No, mom, I can't pause this game.": "妈！这游戏真的不能暂停啊！",
     "Please update to a newer browser.": "请更新到较新的浏览器版本。",
@@ -3661,7 +3620,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "- <b>RM</b>: Reality Machine<br>": "- <b>RM</b>：现实机器<br>",
     ".\n(left-to-right, top-to-bottom)": "当自动获得成就的功能开启后，按从左到右、从上到下的顺序，立刻获得下一个被重置的成就。",
     "(Will immediately auto-condense)": "（将立即自动凝聚）",
-    "Achievement mult. power +{value}": "成就加成的指数 +{value}",
     "All Galaxies are twice as strong": "反物质星系的效果加倍",
     "All Infinity Challenges unlocked": "所有无限挑战已解锁。",
     "All Memories have been returned.": "已重获所有记忆。",
@@ -3715,11 +3673,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "- <b>TG</b>: Tachyon Galaxy<br>": "- <b>TG</b>：超光速粒子星系<br>",
     "'Tis the season to collect RGs!": "现在是收集 RG 的季节！",
     "<b>#</b> text<br><b>//</b> text": "<b>#</b> 文本<br><b>//</b> 文本",
-    "Achievement multiplier ^{value}": "成就加成 ^{value}",
-    "All Galaxies are {value} weaker": "所有星系强度 -{value}",
     "All rewards from V are disabled": "禁用薇的所有奖励",
     "All to try and fulfill your $1?": "所有这一切，不过是为了成就你所谓的$1？",
-    "AM production exponent ^{value}": "反物质产量指数 ^{value}",
     "And now, for the shopping list!": "接下来播报购物清单！",
     "Arguably the $1 worst moment...": "可以说$1最悲哀的时刻…",
     "Automatically retry challenges:": "自动重试挑战：",
@@ -3750,10 +3705,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Overwrite Local with Cloud Save": "用云存档覆盖本地存档",
     "Purchase the secret Time Study.": "购买隐藏的时间研究。",
     "Repeat this Celestial's Reality": "进行现实后重新进入该天神的挑战",
-    "Replicanti mult. power +{value}": "复制器效果指数 +{value}",
     "RSS feeds should be working now": "RSS feed 现在应该可以工作了",
     "Stop right there criminal scum!": "站住，你这罪犯！",
-    "TD Tickspeed threshold ×{value}": "时间维度提供的计数频率升级阈值增加 {value}",
     "that's where you're wrong kiddo": "孩子，这你就错了",
     "They are forgotten, but not $1.": "祂们并非真正被遗忘，也未曾沦为$1。",
     "This darkness that banished me.": "这使我灭亡的黑暗。",
@@ -3805,7 +3758,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "load a save with less playtime": "读取一个游戏时间更短的存档",
     "Max all Dark Matter Dimensions": "最大化暗物质维度",
     "Multiplier from Infinity Power": "无限之力加成",
-    "Multiply game speed by {value}": "游戏速度 ×{value}",
     "Not a luck related achievement": "与运气无关的成就",
     "Open Exponent Notation Options": "打开指数记数法选项",
     "Pelle - EP Formula Improvement": "佩勒——改善永恒点数公式",
@@ -3813,7 +3765,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Percentage to Galaxy Generator": "星系生成器解锁进度",
     "Press alt+f4 to get -1 gravity": "按alt+f4获得-1重力",
     "Ra, Celestial of the Forgotten": "遗忘之神太阳神",
-    "Replicanti multiplier ^{value}": "复制器效果 ^{value}",
     "Reward: Big Crunches Autobuyer": "奖励：解锁大坍缩自动购买器。",
     "Run suspended time as offline:": "将游戏挂起期间计为离线时间：",
     "Show effects in Doomed Reality": "显示被毁灭的现实中的效果",
@@ -3846,7 +3797,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "(code generated from scratch)": "（从头开始生成的代码）",
     "👨‍💻Devengers, compile!👩‍💻": "👨‍💻开发者联盟，编译！👩‍💻",
     "All meta-memes are bad memes.": "所有元模因都是坏模因。",
-    "Amplifier Multiplier ^{value}": "现实升级中“放大器”的倍率 ^{value}",
     "Antimatter Dimensions Eternal": "永恒的反物质维度",
     "Antimatter Galaxies Autobuyer": "反物质星系自动购买器",
     "Automatic Antimatter Galaxies": "自动购买反物质星系",
@@ -3861,7 +3811,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Dilated Time, gained total of": "膨胀时间时获得，你已获得",
     "Dimboost, ignoring the limit:": "（达到后忽略上限）：",
     "Don't show this message again": "不再显示此消息",
-    "Eternity Point gain / {value}": "永恒点数除以 {value}",
     "Glyphs are becoming unstable.": "符文变得不稳定。\\n\\n",
     "Go study in real life instead": "还是去现实里学习吧",
     "Hello, how is your day going?": "你好，今天过得还顺利吗？",
@@ -3889,7 +3838,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "They were right to banish me.": "祂们把我灭亡是对的。",
     "This error's cause is unclear": "此错误原因不明",
     "This is my realm after all...": "这毕竟是吾之地盘。",
-    "Time Dimension power +{value}": "时间维度指数 +{value}",
     "Time Dimensions are disabled.": "时间维度已禁用。",
     "To the point where you cannot": "达到你不能使用",
     "Unlock Dilation while Doomed.": "在被毁灭的现实中，解锁时间膨胀。",
@@ -3910,9 +3858,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "a Doomed Reality. Good luck.": "被毁灭的现实中。祝你好运",
     "age 8-12: play elder puzzles": "年龄8-12: 玩长者谜题",
     "All Dimension multipliers ^x": "所有维度 ^x",
-    "All Dimension power +{value}": "所有维度指数 +{value}",
-    "All Galaxy strength -{value}": "所有星系削弱 {value}",
-    "All Galaxy strength +{value}": "所有星系强度 +{value}",
     "ALL YOUR IP ARE BELONG TO US": "你的无限点数都是我们的",
     "And either way, you $1 time.": "无论如何，你都试图$1时光。",
     "And in doing so, you... won?": "如此行事，你…胜利了？",
@@ -3931,7 +3876,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Do I really need to infinity": "真的需要达到无限吗",
     "Don't anti-quote me on this.": "这话可别反过来引用我。",
     "Effarig was very particular?": "鹿颈长很挑剔吗？",
-    "Eternity Point gain ×{value}": "永恒点数获取量 ×{value}",
     "Faster Replicanti Autobuyers": "加速自动购买复制器升级",
     "Faster than a squared potato": "比土豆的平方还快",
     "Get all Eternity milestones.": "获得所有的永恒里程碑。",
@@ -3940,7 +3884,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Import Automator Script Data": "导入自动机脚本数据",
     "Import Glyph filter settings": "导入符文筛选设置",
     "Infinities gained per Crunch": "每次大坍缩获得的无限次数",
-    "Infinity Point gain ×{value}": "无限点数获取量 ×{value}",
     "It has always been 2 stages.": "总是循环往复于，两个不变的阶段。",
     "It loves you very, very much": "它非常、非常爱你",
     "Keep Achievements on Reality": "现实时保留成就",
@@ -4068,7 +4011,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Automatic Dimension Boosts": "自动进行维度提升",
     "Average Black Hole Speedup": "平均黑洞加速",
     "Back to square one, again.": "再一次回到了原点。",
-    "Basic Glyph Level +{value}": "基础符文等级 +{value}",
     "Bid your antimatter today!": "今天就来竞拍反物质吧！",
     "But I realised that, well?": "但我意识到，",
     "but lose a Dimension Boost": "失去一个维度提升，再进行一次维度提升重置",
@@ -4076,12 +4018,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Click on this Achievement.": "点击这个成就。",
     "Commands with inner blocks": "内部块的指令",
     "Current Black Hole Speedup": "当前黑洞加速",
-    "Dilated Time gain ×{value}": "获得 ×{value} 倍膨胀时间",
     "Dimension Boost multiplier": "维度提升倍率",
     "Dimension Boosts Autobuyer": "维度提升自动购买器",
     "Dimension Split Preference": "优先维度路径",
     "Do you even bend time bro?": "你连时间都能弯曲吗，兄弟？",
-    "DT pow. for level +{value}": "符文等级因子中膨胀时间的指数 +{value}",
     "Eighth Infinity Dimensions": "第八无限维度",
     "enter Eternity Challenge 7": "进入永恒挑战7",
     "Exponent Notation Settings": "指数记数法设置",
@@ -4094,7 +4034,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "In-app Purchases: Disabled": "应用内购买：已禁用",
     "increases Relic Shard gain": "增加遗迹碎片的获取",
     "Infinity Challenge Records": "无限挑战记录",
-    "Instability delay +{value}": "符文不稳定性的起始等级 +{value}",
     "It was about... suffering?": "那是关于…受难的？",
     "Just to avoid becoming $1.": "仅仅是为了逃避成为另一个$1。",
     "Limit Dimension Boosts to:": "维度提升上限：",
@@ -4113,7 +4052,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Ra's Nameless Memory level": "太阳神的无名氏等级",
     "Reality Machine multiplier": "现实机器获取量",
     "Remote Antimatter Galaxies": "极远星系",
-    "Replication speed ×{value}": "复制速度 ×{value}",
     "Resume Automator execution": "恢复自动机执行",
     "Return to the Command List": "返回到指令列表",
     "Seconds between Eternities": "每 X 秒自动永恒",
@@ -4157,19 +4095,15 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Consequences of Illusions": "幻象之果",
     "Current interval: Instant": "当前间隔：立即",
     "Current time this Reality": "本次现实的当前时间",
-    "Dilated AD power +{value}": "膨胀时反物质维度指数 +{value}",
     "Dimension Reset Mechanics": "维度重置机制",
     "Disable in-app-purchases:": "禁用应用内购买：",
     "discharge your Black Hole": "释放黑洞",
     "Disconnect Google Account": "断开 Google 账号",
-    "EP ×{value} and ^{value2}": "永恒点数 ×{value} 且 ^{value2}",
     "Eternity Point Multiplier": "永恒点数倍增",
     "Exit this Celestial early": "退出天神挑战",
     "from previous multiplier)": "（上次湮灭后的加成倍率",
     "Gain a power to Tickspeed": "增强计数频率",
     "Game Design Is My Passion": "游戏设计是我的热爱",
-    "Game runs ×{value} faster": "游戏速度 ×{value}",
-    "Game speed power +{value}": "游戏速度指数 +{value}",
     "Glyphs must have at least": "选择至少拥有",
     "Hello, how'd your day go?": "你好，今天过得怎么样？",
     "I made news, you read it.": "我新闻,你读它。",
@@ -4181,7 +4115,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Infinity Point Multiplier": "无限点数倍增",
     "Infinity Power Conversion": "无限之力转换",
     "Infinity Power Production": "无限之力产量",
-    "IP ×{value} and ^{value2}": "无限点数 ×{value} 且 ^{value2}",
     "Is this a jojo reference?": "这是 JOJO 梗吗？",
     "LET ME OUT OF THIS PHONE!": "让我离开这个电话！",
     "Like feasting on a behind": "饕餮盛宴",
@@ -4214,7 +4147,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "The Landfall of Slabdrill": "板钻的登陆",
     "The One with Dilated Time": "时间膨胀之人",
     "They steal, they corrupt.": "已被腐化的祂们窃取。",
-    "Time Shard power +{value}": "时间碎片指数 +{value}",
     "Transience of Information": "信息之瞬",
     "Unequip Glyphs on Reality": "在现实时卸下符文",
     "Unexpected end of command": "意外的指令结尾",
@@ -4261,8 +4193,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Eternity gain multiplier": "永恒次数倍率",
     "First Eternity Challenge": "第一个永恒挑战",
     "gain a Replicanti Galaxy": "获得一个复制器星系",
-    "Galaxy Strength -{value}": "星系削弱 {value}",
-    "Galaxy Strength +{value}": "星系增强 {value}",
     "Hide completed rows: OFF": "隐藏已完成的行：关",
     "Hide every possible tab.": "隐藏所有允许隐藏的标签页。",
     "I give you a choice, $1.": "我在此给予你一项抉择，$1。",
@@ -4288,7 +4218,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Teresa's Perk Point Shop": "特蕾莎的复兴点商店",
     "That the $1 has arrived.": "表明$1已然来临。",
     "Time elapsed since event": "自事件起的耗时",
-    "Time Shard gain ^{value}": "时间碎片获取 ^{value}",
     "to open the hotkey list.": "键以打开快捷键列表。",
     "to save Time Study Trees": "保存研究树",
     "Toggle Time Study respec": "切换时间研究重置状态",
@@ -4302,7 +4231,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "0 degrees from Infinity": "距无限 0 度",
     "100 antimatter is a lot": "100 个反物质可真不少",
     "9th Dimension is a lie.": "第九届维度是一个谎言。",
-    "All Dimensions ^{value}": "所有维度 ^{value}",
     "All Eternity Milestones": "所有的永恒里程碑",
     "Are you statisfied now?": "现在你对统计满意了吗？",
     "Auto Glyph Arrangement:": "自动符文排序：",
@@ -4318,7 +4246,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Deterministic Radiation": "辐射之命",
     "Dilated Time Multiplier": "膨胀时间倍增",
     "Dilation Autobuyer bulk": "批量购买膨胀升级",
-    "Dimboost mult. ×{value}": "维度提升倍率 ×{value}",
     "Disco Time! (click me!)": "迪斯科时间！（点我！）",
     "Effarig (2nd Celestial)": "鹿颈长（第二天神）",
     "Existential Elimination": "消解存在",
@@ -4397,7 +4324,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Disable all autobuyers": "禁用全部自动购买器",
     "Entering Speedrun Mode": "进入速通模式",
     "Error parsing duration": "解析持续时间时出错",
-    "Eternity gain ×{value}": "获得 ×{value} 倍永恒次数",
     "Export filter settings": "导出筛选设置",
     "Faster than comparison": "快于对比",
     "First Dilated Eternity": "第一次时间膨胀",
@@ -4410,7 +4336,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "idk if this makes news": "如果这成为新闻 。",
     "Import filter settings": "导入筛选设置",
     "Infinitely Challenging": "无限挑战者",
-    "Infinity gain ×{value}": "获得 {value} 倍无限次数",
     "Input the konami code.": "输入 konami 代码。",
     "It is being created...": "它正在被创建...",
     "L4D: Left 4 Dimensions": "4 维求生",
@@ -4510,7 +4435,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Start/Pause Automator": "启动/暂停自动机",
     "Step forward one line": "向前执行一行",
     "Stored game time used": "已使用储存的游戏内时间",
-    "TG threshold ×{value}": "超光速粒子星系阈值 ×{value}",
     "The Knowing Existence": "先验存在",
     "Time Shard Production": "时间碎片产量",
     "Toggle all autobuyers": "开关所有自动购买器",
@@ -4638,14 +4562,11 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Enter/Exit Dilation": "进入/退出 时间膨胀",
     "Entropic Condensing": "凝聚之熵",
     "Eternal Intensifier": "永恒强化器",
-    "Eternities ×{value}": "永恒次数 ×{value}",
     "Eternity Challenges": "永恒挑战",
     "Eternity Milestones": "永恒里程碑",
     "Export save as file": "以文件形式导出",
     "Final Singularities": "最终奇点数量",
     "Formula Improvement": "公式改善",
-    "Game speed ^{value}": "游戏速度 ^{value}",
-    "Game speed ×{value}": "游戏速度 ×{value}",
     "Glyph Level Factors": "符文等级因子",
     "Had I met this one?": "我见过祂吗？",
     "How does this work?": "这是怎么运作的？",
@@ -4653,7 +4574,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "I have already won.": "我之胜利，早已注定。",
     "I think I remember.": "我好像想起来了。",
     "IAPs have been used": "已使用应用内购",
-    "Infinities ×{value}": "无限次数 ×{value}",
     "Infinity Challenges": "无限挑战",
     "Infinity Dimensions": "无限维度",
     "INTERVAL FORMATTING": "间隔格式",
@@ -4693,7 +4613,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "You have a total of": "你总共拥有",
     "Your Machine cap is": "你的机器上限为",
     "\"Alright\" -Alright": "\"没事\"-Alright",
-    "+{value} happiness": "+{value} 幸福度",
     "<i>Manual Skip</i>": "<i>手动跳过</i>",
     "1 Million is a lot": "一百万可真不少",
     "Absolute Annulment": "绝对废止",
@@ -4768,7 +4687,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "You are logged in.": "你已登录。",
     "You lost the game.": "你输了",
     "<i>comparison</i>": "<i>比较</i>",
-    "AD power +{value}": "反物质维度指数 +{value}",
     "Adjust Autobuyers": "调整自动购买器",
     "Age of Automation": "自动化时代",
     "allows you to use": "能让你通过",
@@ -4802,7 +4720,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Help, I'm trapped": "救命，我被困住了",
     "Hotkeys: Disabled": "快捷键：已禁用",
     "I feel... afraid?": "我…害怕了？",
-    "ID power +{value}": "无限维度指数 +{value}",
     "Imaginary Upgrade": "虚幻升级",
     "Infinity Upgrades": "无限升级",
     "Library Developer": "库开发者",
@@ -4845,7 +4762,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Singularity Count": "剩余奇点数",
     "Speedrun Status (": "速通状态（",
     "Tachyon Particles": "超光速粒子",
-    "TD power +{value}": "时间维度指数 +{value}",
     "Te... re... sa...": "特…蕾…莎…",
     "The Nameless Ones": "无名氏",
     "This cannot be...": "这不可能…",
@@ -5106,7 +5022,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Visual Changes": "显示调整",
     "Yes. Yes I am.": "是的。我是。",
     "(name hidden)": "（名称已隐藏）",
-    "{value} TT/hr": "{value} 时间之理/小时",
     "#dank-maymays": "#今日沙雕图精选",
     "A... visitor?": "一…一个访客？",
     "advertisement": "广告",
@@ -5200,7 +5115,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Do not pause": "禁用",
     "Double Pipes": "双层制表符",
     "Effect Score": "词条分数",
-    "EP / {value}": "永恒点数除以 {value}",
     "Exit Reality": "退出现实",
     "Final amount": "最终数量",
     "First Galaxy": "第一个星系",
@@ -5249,7 +5163,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "wine bottles": "瓶酒",
     "(Completed)": "（已完成）",
     "(No change)": "（无变化）",
-    "AD ×{value}": "反物质维度倍率 ×{value}",
     "Alternation": "交变",
     "antimatter.": "反物质。",
     "AntiStellar": "反星穿越",
@@ -5261,8 +5174,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Decoherence": "退相干",
     "DESCRIPTION": "描述",
     "Dilate Time": "膨胀时间",
-    "DT ×{value}": "膨胀时间 ×{value}",
-    "EP ×{value}": "永恒点数 ×{value}",
     "Eternities:": "永恒次数：",
     "exponential": "指数",
     "Exponential": "增幅秘术",
@@ -5285,7 +5196,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Infinities:": "无限次数：",
     "Information": "信息",
     "Integration": "积分",
-    "IP ×{value}": "无限点数 ×{value}",
     "Lai'tela...": "莱特拉…",
     "Limit Break": "突破极限",
     "lockTooltip": "（购买第一组现实升级的这一效果仅应用一次）",
@@ -5307,7 +5217,6 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Replication": "复制",
     "Requirement": "要求",
     "Respec Shop": "重置商店购买",
-    "RM ×{value}": "现实机器 ×{value}",
     "RM OR Level": "现实机器或符文等级",
     "Royal flush": "皇家同花顺",
     "Royal Flush": "皇家同花顺",
@@ -5834,6 +5743,438 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "V": "薇"
   },
   "patterns": [
+    {
+      "from": "Thanks for your dedication for the game! You reached {{#0}} Eternity Points on your first Reality.",
+      "to": "感谢你对游戏的奉献！你在第一次现实中获得了 {{#0}} 永恒点数。"
+    },
+    {
+      "from": "Generates {{#0}} Time Theorems/hour\n[and multiplies Time Theorem\ngeneration by] {{#1}}",
+      "to": "每小时生成 {{#0}} 时间之理[\n且时间之理生成量] ×{{#1}}"
+    },
+    {
+      "from": "The threshold for Tickspeed Upgrades from Time Dimensions is multiplied by ×{{#0}}",
+      "to": "时间维度提供的计数频率升级阈值乘以 {{#0}}"
+    },
+    {
+      "from": "The threshold for Tickspeed Upgrades from Time Dimensions is increased by ×{{#0}}",
+      "to": "时间维度提供的计数频率升级阈值增加 {{#0}}"
+    },
+    {
+      "from": "Antimatter Dimension multipliers ^{{#0}} and Antimatter Galaxy cost ×{{#1}}",
+      "to": "反物质维度倍率 ^{{#0}} 且反物质星系价格 ×{{#1}}"
+    },
+    {
+      "from": "Generating {{#0}} Time Theorems/hour and Time Theorem generation ×{{#1}}",
+      "to": "每小时生成 {{#0}} 时间之理且时间之理生成量 ×{{#1}}"
+    },
+    {
+      "from": "Antimatter Dimension power +{{#0}}\n[and Antimatter Galaxy cost ×]{{#1}}",
+      "to": "反物质维度指数 +{{#0}}\n[反物质星系价格 ×]{{#1}}"
+    },
+    {
+      "from": "Increase the effective level of equipped basic Glyphs by {{#0}}",
+      "to": "已装备的基础符文等级增加 {{#0}}"
+    },
+    {
+      "from": "Antimatter Dimension multipliers ^{{#0}} while Dilated",
+      "to": "时间膨胀时反物质维度倍率 ^{{#0}}"
+    },
+    {
+      "from": "Multiplier from Reality Upgrade Amplifiers ^{{#0}}",
+      "to": "现实升级中“放大器”的倍率 ^{{#0}}"
+    },
+    {
+      "from": "Antimatter Dimension power +{{#0}} while Dilated",
+      "to": "时间膨胀时反物质维度指数 +{{#0}}"
+    },
+    {
+      "from": "Reality Upgrade Amplifier multiplier ^{{#0}}",
+      "to": "现实升级中“放大器”的倍率 ^{{#0}}"
+    },
+    {
+      "from": "Eternity Point gain\n×{{#0}} [and ^]{{#1}}",
+      "to": "永恒点数获取量\n×{{#0}} [且 ^]{{#1}}"
+    },
+    {
+      "from": "Infinity Point gain\n×{{#0}} [and ^]{{#1}}",
+      "to": "无限点数获取量\n×{{#0}} [且 ^]{{#1}}"
+    },
+    {
+      "from": "Tachyon Galaxy threshold multiplier ×{{#0}}",
+      "to": "超光速粒子星系阈值 ×{{#0}}"
+    },
+    {
+      "from": "Eternity Point gain ×{{#0}} and ^{{#1}}",
+      "to": "永恒点数获取量 ×{{#0}} 且 ^{{#1}}"
+    },
+    {
+      "from": "Infinity Point gain ×{{#0}} and ^{{#1}}",
+      "to": "无限点数获取量 ×{{#0}} 且 ^{{#1}}"
+    },
+    {
+      "from": "Antimatter Dimension multipliers ^{{#0}}",
+      "to": "反物质维度倍率 ^{{#0}}"
+    },
+    {
+      "from": "Antimatter Dimension multipliers ×{{#0}}",
+      "to": "反物质维度倍率 ×{{#0}}"
+    },
+    {
+      "from": "Generating {{#0}} Time Theorems per hour",
+      "to": "每小时生成 {{#0}} 时间之理"
+    },
+    {
+      "from": "Glyph Instability starting level +{{#0}}",
+      "to": "符文不稳定性的起始等级 +{{#0}}"
+    },
+    {
+      "from": "Generates {{#0}} Time Theorems per hour",
+      "to": "每小时生成 {{#0}} 时间之理"
+    },
+    {
+      "from": "AD power +{{#0}} and AG cost ×{{#1}}",
+      "to": "反物质维度指数 +{{#0}} 且反物质星系价格 ×{{#1}}"
+    },
+    {
+      "from": "Infinity Dimension multipliers ^{{#0}}",
+      "to": "无限维度倍率 ^{{#0}}"
+    },
+    {
+      "from": "Multiply Eternity Point gain by {{#0}}",
+      "to": "永恒点数获取量 ×{{#0}}"
+    },
+    {
+      "from": "Multiply Infinity Point gain by {{#0}}",
+      "to": "无限点数获取量 ×{{#0}}"
+    },
+    {
+      "from": "Achievement multiplier power +{{#0}}",
+      "to": "成就加成的指数 +{{#0}}"
+    },
+    {
+      "from": "Divide Eternity Point gain by {{#0}}",
+      "to": "永恒点数除以 {{#0}}"
+    },
+    {
+      "from": "Multiply Dilated Time gain by {{#0}}",
+      "to": "获得 ×{{#0}} 倍膨胀时间"
+    },
+    {
+      "from": "Multiply Replication speed by {{#0}}",
+      "to": "复制速度 ×{{#0}}"
+    },
+    {
+      "from": "Replicanti multiplier power +{{#0}}",
+      "to": "复制器效果指数 +{{#0}}"
+    },
+    {
+      "from": "Antimatter Dimension power +{{#0}}",
+      "to": "反物质维度指数 +{{#0}}"
+    },
+    {
+      "from": "Dimension Boost multiplier ×{{#0}}",
+      "to": "维度提升倍率 ×{{#0}}"
+    },
+    {
+      "from": "Equipped basic Glyph level +{{#0}}",
+      "to": "已装备的基础符文等级 +{{#0}}"
+    },
+    {
+      "from": "Reality Machine multiplier ×{{#0}}",
+      "to": "现实机器获取量 ×{{#0}}"
+    },
+    {
+      "from": "Time Dimension multipliers ^{{#0}}",
+      "to": "时间维度倍率 ^{{#0}}"
+    },
+    {
+      "from": "Infinity Power conversion +{{#0}}",
+      "to": "无限之力加成效果 +{{#0}}"
+    },
+    {
+      "from": "Replicanti pow. for level +{{#0}}",
+      "to": "符文等级因子中复制器的指数 +{{#0}}"
+    },
+    {
+      "from": "{{#0}} TT/hr and TTgen ×{{#1}}",
+      "to": "{{#0}} 时间之理/小时 且 时间之理生成量 ×{{#1}}"
+    },
+    {
+      "from": "Infinity Dimension power +{{#0}}",
+      "to": "无限维度指数 +{{#0}}"
+    },
+    {
+      "from": "Multiply Eternity gain by {{#0}}",
+      "to": "获得 {{#0}} 倍永恒次数"
+    },
+    {
+      "from": "Multiply Infinity gain by {{#0}}",
+      "to": "获得 {{#0}} 倍无限次数"
+    },
+    {
+      "from": "Achievement mult. power +{{#0}}",
+      "to": "成就加成的指数 +{{#0}}"
+    },
+    {
+      "from": "Achievement multiplier ^{{#0}}",
+      "to": "成就加成 ^{{#0}}"
+    },
+    {
+      "from": "All Galaxies are {{#0}} weaker",
+      "to": "所有星系强度 -{{#0}}"
+    },
+    {
+      "from": "AM production exponent ^{{#0}}",
+      "to": "反物质产量指数 ^{{#0}}"
+    },
+    {
+      "from": "Replicanti mult. power +{{#0}}",
+      "to": "复制器效果指数 +{{#0}}"
+    },
+    {
+      "from": "TD Tickspeed threshold ×{{#0}}",
+      "to": "时间维度提供的计数频率升级阈值增加 {{#0}}"
+    },
+    {
+      "from": "Multiply game speed by {{#0}}",
+      "to": "游戏速度 ×{{#0}}"
+    },
+    {
+      "from": "Replicanti multiplier ^{{#0}}",
+      "to": "复制器效果 ^{{#0}}"
+    },
+    {
+      "from": "Amplifier Multiplier ^{{#0}}",
+      "to": "现实升级中“放大器”的倍率 ^{{#0}}"
+    },
+    {
+      "from": "Eternity Point gain / {{#0}}",
+      "to": "永恒点数除以 {{#0}}"
+    },
+    {
+      "from": "Time Dimension power +{{#0}}",
+      "to": "时间维度指数 +{{#0}}"
+    },
+    {
+      "from": "All Dimension power +{{#0}}",
+      "to": "所有维度指数 +{{#0}}"
+    },
+    {
+      "from": "All Galaxy strength -{{#0}}",
+      "to": "所有星系削弱 {{#0}}"
+    },
+    {
+      "from": "All Galaxy strength +{{#0}}",
+      "to": "所有星系强度 +{{#0}}"
+    },
+    {
+      "from": "Eternity Point gain ×{{#0}}",
+      "to": "永恒点数获取量 ×{{#0}}"
+    },
+    {
+      "from": "Infinity Point gain ×{{#0}}",
+      "to": "无限点数获取量 ×{{#0}}"
+    },
+    {
+      "from": "Basic Glyph Level +{{#0}}",
+      "to": "基础符文等级 +{{#0}}"
+    },
+    {
+      "from": "Dilated Time gain ×{{#0}}",
+      "to": "获得 ×{{#0}} 倍膨胀时间"
+    },
+    {
+      "from": "DT pow. for level +{{#0}}",
+      "to": "符文等级因子中膨胀时间的指数 +{{#0}}"
+    },
+    {
+      "from": "Instability delay +{{#0}}",
+      "to": "符文不稳定性的起始等级 +{{#0}}"
+    },
+    {
+      "from": "Replication speed ×{{#0}}",
+      "to": "复制速度 ×{{#0}}"
+    },
+    {
+      "from": "Dilated AD power +{{#0}}",
+      "to": "膨胀时反物质维度指数 +{{#0}}"
+    },
+    {
+      "from": "EP ×{{#0}} and ^{{#1}}",
+      "to": "永恒点数 ×{{#0}} 且 ^{{#1}}"
+    },
+    {
+      "from": "Game runs ×{{#0}} faster",
+      "to": "游戏速度 ×{{#0}}"
+    },
+    {
+      "from": "Game speed power +{{#0}}",
+      "to": "游戏速度指数 +{{#0}}"
+    },
+    {
+      "from": "IP ×{{#0}} and ^{{#1}}",
+      "to": "无限点数 ×{{#0}} 且 ^{{#1}}"
+    },
+    {
+      "from": "Time Shard power +{{#0}}",
+      "to": "时间碎片指数 +{{#0}}"
+    },
+    {
+      "from": "Galaxy Strength -{{#0}}",
+      "to": "星系削弱 {{#0}}"
+    },
+    {
+      "from": "Galaxy Strength +{{#0}}",
+      "to": "星系增强 {{#0}}"
+    },
+    {
+      "from": "Time Shard gain ^{{#0}}",
+      "to": "时间碎片获取 ^{{#0}}"
+    },
+    {
+      "from": "All Dimensions ^{{#0}}",
+      "to": "所有维度 ^{{#0}}"
+    },
+    {
+      "from": "Dimboost mult. ×{{#0}}",
+      "to": "维度提升倍率 ×{{#0}}"
+    },
+    {
+      "from": "Eternity gain ×{{#0}}",
+      "to": "获得 ×{{#0}} 倍永恒次数"
+    },
+    {
+      "from": "Infinity gain ×{{#0}}",
+      "to": "获得 {{#0}} 倍无限次数"
+    },
+    {
+      "from": "TG threshold ×{{#0}}",
+      "to": "超光速粒子星系阈值 ×{{#0}}"
+    },
+    {
+      "from": "Eternities ×{{#0}}",
+      "to": "永恒次数 ×{{#0}}"
+    },
+    {
+      "from": "Game speed ^{{#0}}",
+      "to": "游戏速度 ^{{#0}}"
+    },
+    {
+      "from": "Game speed ×{{#0}}",
+      "to": "游戏速度 ×{{#0}}"
+    },
+    {
+      "from": "Infinities ×{{#0}}",
+      "to": "无限次数 ×{{#0}}"
+    },
+    {
+      "from": "+{{#0}} happiness",
+      "to": "+{{#0}} 幸福度"
+    },
+    {
+      "from": "AD power +{{#0}}",
+      "to": "反物质维度指数 +{{#0}}"
+    },
+    {
+      "from": "ID power +{{#0}}",
+      "to": "无限维度指数 +{{#0}}"
+    },
+    {
+      "from": "TD power +{{#0}}",
+      "to": "时间维度指数 +{{#0}}"
+    },
+    {
+      "from": "{{#0}} TT/hr",
+      "to": "{{#0}} 时间之理/小时"
+    },
+    {
+      "from": "EP / {{#0}}",
+      "to": "永恒点数除以 {{#0}}"
+    },
+    {
+      "from": "AD ×{{#0}}",
+      "to": "反物质维度倍率 ×{{#0}}"
+    },
+    {
+      "from": "DT ×{{#0}}",
+      "to": "膨胀时间 ×{{#0}}"
+    },
+    {
+      "from": "EP ×{{#0}}",
+      "to": "永恒点数 ×{{#0}}"
+    },
+    {
+      "from": "IP ×{{#0}}",
+      "to": "无限点数 ×{{#0}}"
+    },
+    {
+      "from": "RM ×{{#0}}",
+      "to": "现实机器 ×{{#0}}"
+    },
+    {
+      "from": "- {{#0}}",
+      "to": "- {{#0}}",
+      "captureTypes": [
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate"
+      }
+    },
+    {
+      "from": "{{#0}} Glyph of {{#1}}",
+      "to": "{{#0}}符文：{{#1}}",
+      "captureTypes": [
+        "text",
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate",
+        "1": "translate"
+      }
+    },
+    {
+      "from": "You will gain {{#0}}, {{#1}}, and {{#2}}.",
+      "to": "你将获得 {{#0}}、{{#1}} 和 {{#2}}。",
+      "captureTypes": [
+        "text",
+        "text",
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate",
+        "1": "translate",
+        "2": "translate"
+      }
+    },
+    {
+      "from": "{{#0}} Reality",
+      "to": "{{#0}} 次现实",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "{{#0}} Realities",
+      "to": "{{#0}} 次现实",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "{{#0}} Reality Machines",
+      "to": "{{#0}} 台现实机器",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "{{#0}} Reality Machine",
+      "to": "{{#0}} 台现实机器",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
     {
       "from": "Machines gained: {{#0}} (Next at {{#1}} EP)",
       "to": "获得的现实机器数量：{{#0}}（下一台需 {{#1}} 永恒点数）",
@@ -6672,187 +7013,187 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       }
     },
     {
-      "from": " {0} and close this modal ",
+      "from": " {{#0}} and close this modal ",
       "to": "{{#0}} 并关闭此弹窗"
     },
     {
-      "from": " Cannot generate template (You have {0}) ",
+      "from": " Cannot generate template (You have {{#0}}) ",
       "to": "无法生成模板（你当前有 {{#0}}）"
     },
     {
-      "from": " Your new name will be {0} ",
+      "from": " Your new name will be {{#0}} ",
       "to": "你的新名字将为 {{#0}}"
     },
     {
-      "from": " This will irreversibly delete {0}! ",
+      "from": " This will irreversibly delete {{#0}}! ",
       "to": "这将不可逆地删除 {{#0}}！"
     },
     {
-      "from": " Get a hint about the Reality itself ({0} left) ",
+      "from": " Get a hint about the Reality itself ({{#0}} left) ",
       "to": "获取一条关于现实本身的提示（剩余 {{#0}} 条）",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Get a hint on what Glyphs to use ({0} left) ",
+      "from": " Get a hint on what Glyphs to use ({{#0}} left) ",
       "to": "获取一条关于该使用哪些符文的提示（剩余 {{#0}} 条）",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You will reach this if you charge your Black Hole for {0}. ",
+      "from": " You will reach this if you charge your Black Hole for {{#0}}. ",
       "to": "为黑洞充能 {{#0}} 即可达到此目标。",
       "captureTransforms": {
         "0": "duration"
       }
     },
     {
-      "from": " Projected Glyph Level: {0} ",
+      "from": " Projected Glyph Level: {{#0}} ",
       "to": "预计符文等级：{{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " {0} will not be imported due to the {1} constant limit. ",
+      "from": " {{#0}} will not be imported due to the {{#1}} constant limit. ",
       "to": "由于 {{#1}} 常量上限，{{#0}} 将不会被导入。"
     },
     {
-      "from": "Preset slot #{0}",
+      "from": "Preset slot #{{#0}}",
       "to": "预设槽位 #{{#0}}"
     },
     {
-      "from": " Full game completions: {0} ",
+      "from": " Full game completions: {{#0}} ",
       "to": "完全通关次数：{{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Your current input {0} ",
+      "from": " Your current input {{#0}} ",
       "to": "你当前的输入{{#0}} "
     },
     {
-      "from": " Your current input will be {0} the number ",
+      "from": " Your current input will be {{#0}} the number ",
       "to": "你当前的输入将{{#0}}数字 "
     },
     {
-      "from": " The \"{0}\" Set contains the following {1}: ",
+      "from": " The \"{{#0}}\" Set contains the following {{#1}}: ",
       "to": "“{{#0}}”配置包含以下{{#1}}："
     },
     {
-      "from": " You have no custom options for changing Glyph {0}s. ",
+      "from": " You have no custom options for changing Glyph {{#0}}s. ",
       "to": "你没有用于更改符文{{#0}}的自定义选项。"
     },
     {
-      "from": " Glyph BG color: {0} ",
+      "from": " Glyph BG color: {{#0}} ",
       "to": "符文背景颜色：{{#0}}"
     },
     {
-      "from": "{0} AI messages",
+      "from": "{{#0}} AI messages",
       "to": "{{#0}} AI 消息",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "{0} message repeat buffer",
+      "from": "{{#0}} message repeat buffer",
       "to": "{{#0}} 条消息重复缓冲",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "{0} scroll speed",
+      "from": "{{#0}} scroll speed",
       "to": "{{#0}} 滚动速度",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Minimum for commas in exponent: {0} digits",
+      "from": "Minimum for commas in exponent: {{#0}} digits",
       "to": "指数中使用逗号的最小值：{{#0}} 位",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Minimum for notation in exponent: {0} digits",
+      "from": "Minimum for notation in exponent: {{#0}} digits",
       "to": "指数中使用计数法的最小值：{{#0}} 位",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You are about to {0} {1} ",
+      "from": " You are about to {{#0}} {{#1}} ",
       "to": "你即将{{#0}}{{#1}}"
     },
     {
-      "from": " If you exit Dilation now, you will {0}. ",
+      "from": " If you exit Dilation now, you will {{#0}}. ",
       "to": "如果你现在退出时间膨胀，你将{{#0}}。"
     },
     {
-      "from": " Reality Glyph level must be higher than {0} ",
+      "from": " Reality Glyph level must be higher than {{#0}} ",
       "to": "现实符文等级必须高于 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Replacing a Glyph will restart this {0}. ",
+      "from": " Replacing a Glyph will restart this {{#0}}. ",
       "to": "替换符文将重启当前的{{#0}}。"
     },
     {
-      "from": "Importing this {0} will not purchase any new Time Studies.",
+      "from": "Importing this {{#0}} will not purchase any new Time Studies.",
       "to": "导入此{{#0}}不会购买任何新的时间研究。"
     },
     {
-      "from": " Are you sure you want to change to the {0} editor? ",
+      "from": " Are you sure you want to change to the {{#0}} editor? ",
       "to": "你确定要切换到{{#0}}编辑器吗？"
     },
     {
-      "from": " {0} Condition Lock ",
+      "from": " {{#0}} Condition Lock ",
       "to": "{{#0}}条件锁"
     },
     {
-      "from": " fail the requirement for the {0} \"{1}\" ",
+      "from": " fail the requirement for the {{#0}} \"{{#1}}\" ",
       "to": "无法满足{{#0}}“{{#1}}”的条件"
     },
     {
-      "from": " {0} all reactions ",
+      "from": " {{#0}} all reactions ",
       "to": "{{#0}}所有反应"
     },
     {
-      "from": " {0} all autobuyers ",
+      "from": " {{#0}} all autobuyers ",
       "to": "{{#0}}所有自动购买器"
     },
     {
-      "from": " Autobuyer will trigger at the Glyph level cap of {0}. ",
+      "from": " Autobuyer will trigger at the Glyph level cap of {{#0}}. ",
       "to": "自动购买器将在符文等级上限为 {{#0}} 时触发。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Your script has the following {0}:",
+      "from": "Your script has the following {{#0}}:",
       "to": "你的脚本存在以下{{#0}}："
     },
     {
-      "from": " Charged (Activates with Black Hole 1, {0} remaining) ",
+      "from": " Charged (Activates with Black Hole 1, {{#0}} remaining) ",
       "to": "已充能（与黑洞 1 同时激活，剩余 {{#0}}）"
     },
     {
-      "from": " Inactive (Activation in {0}) ",
+      "from": " Inactive (Activation in {{#0}}) ",
       "to": "未激活（{{#0}} 后激活）"
     },
     {
-      "from": " {0} Black Hole ",
+      "from": " {{#0}} Black Hole ",
       "to": "{{#0}} 黑洞"
     },
     {
-      "from": " Starts at {0} faster for {1} seconds, once per hour. ",
+      "from": " Starts at {{#0}} faster for {{#1}} seconds, once per hour. ",
       "to": "初始为 {{#0}} 的速度，持续 {{#1}} 秒，每小时一次。",
       "captureTypes": [
         "numeric",
@@ -6860,7 +7201,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " by a random value between +{0} and +{1}. ",
+      "from": " by a random value between +{{#0}} and +{{#1}}. ",
       "to": "，随机幅度介于 +{{#0}} 到 +{{#1}} 之间。",
       "captureTypes": [
         "numeric",
@@ -6868,11 +7209,11 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " You have {0}. ",
+      "from": " You have {{#0}}. ",
       "to": "你拥有 {{#0}}。"
     },
     {
-      "from": " you will actually gain a total of {0} ({1}/min). ",
+      "from": " you will actually gain a total of {{#0}} ({{#1}}/min). ",
       "to": "你实际将总共获得 {{#0}}（{{#1}}/分钟）。",
       "captureTypes": [
         null,
@@ -6880,7 +7221,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " You will gain {0} next Reality ({1}/min). ",
+      "from": " You will gain {{#0}} next Reality ({{#1}}/min). ",
       "to": "你将在下次现实时获得 {{#0}}（{{#1}}/分钟）。",
       "captureTypes": [
         null,
@@ -6888,40 +7229,40 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " Time to obtain: {0} ",
+      "from": " Time to obtain: {{#0}} ",
       "to": "获得所需时间：{{#0}}"
     },
     {
-      "from": " {0} ticks / sec ",
+      "from": " {{#0}} ticks / sec ",
       "to": "{{#0}} 次/秒",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " but also increases gained Singularities by {0}. ",
+      "from": " but also increases gained Singularities by {{#0}}. ",
       "to": "但同时也会使奇点获取量增加 {{#0}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Each step increases the required Dark Energy by {0}, ",
+      "from": " Each step increases the required Dark Energy by {{#0}}, ",
       "to": "每调整一档，所需暗能量增加 {{#0}}，",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You have {0} ",
+      "from": " You have {{#0}} ",
       "to": "你拥有 {{#0}}"
     },
     {
-      "from": " Gaining {0}/sec ",
+      "from": " Gaining {{#0}}/sec ",
       "to": "获取 {{#0}}/秒"
     },
     {
-      "from": " Level {0} to {1} ",
+      "from": " Level {{#0}} to {{#1}} ",
       "to": "等级 {{#0}} 到 {{#1}}",
       "captureTypes": [
         null,
@@ -6929,55 +7270,55 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": ", which has been increased to {0} per second",
+      "from": ", which has been increased to {{#0}} per second",
       "to": "，其已被提升至每秒 {{#0}}"
     },
     {
-      "from": " {0} RM gain ",
+      "from": " {{#0}} RM gain ",
       "to": "{{#0}} RM 获取量",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Goal Span: {0} IP - {1} IP ",
+      "from": " Goal Span: {{#0}} IP - {{#1}} IP ",
       "to": "目标范围：{{#0}} IP - {{#1}} IP"
     },
     {
-      "from": " All rewards ×{0} ",
+      "from": " All rewards ×{{#0}} ",
       "to": "所有奖励 ×{{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You have {0} you may want to do before Reality. {1} ",
+      "from": " You have {{#0}} you may want to do before Reality. {{#1}} ",
       "to": "你还有 {{#0}} 或许想在进入现实前完成。 {{#1}}"
     },
     {
-      "from": "Costs: {0} IP",
+      "from": "Costs: {{#0}} IP",
       "to": "费用：{{#0}} IP",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Automatically gain the next missing Achievement in {0}",
+      "from": " Automatically gain the next missing Achievement in {{#0}}",
       "to": "自动获得下一个缺失成就还需 {{#0}}"
     },
     {
-      "from": " An average cannot be calculated with no {0}. ",
+      "from": " An average cannot be calculated with no {{#0}}. ",
       "to": "没有任何 {{#0}} 时无法计算平均值。"
     },
     {
-      "from": " You have not done {0} {1} yet. ",
+      "from": " You have not done {{#0}} {{#1}} yet. ",
       "to": "你尚未进行过 {{#0}} {{#1}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " {0} (Next Replicanti Galaxy at {1} cap) ",
+      "from": " {{#0}} (Next Replicanti Galaxy at {{#1}} cap) ",
       "to": "{{#0}}（下一个复制器星系将在 {{#1}} 上限时获得）",
       "captureTypes": [
         null,
@@ -6985,42 +7326,42 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " Will unlock {0} ",
+      "from": " Will unlock {{#0}} ",
       "to": "将解锁 {{#0}}"
     },
     {
-      "from": "You have completed {0} prior to this playthrough.",
+      "from": "You have completed {{#0}} prior to this playthrough.",
       "to": "你在本次游玩之前已完成过 {{#0}}。"
     },
     {
-      "from": " You have {0} {1}. ",
+      "from": " You have {{#0}} {{#1}}. ",
       "to": "你拥有 {{#0}} {{#1}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You have completed the entire game {0}. ",
+      "from": " You have completed the entire game {{#0}}. ",
       "to": "你已完成整个游戏 {{#0}}。"
     },
     {
-      "from": " You have seen {0} in total. ",
+      "from": " You have seen {{#0}} in total. ",
       "to": "你总共见过 {{#0}}。"
     },
     {
-      "from": " You have seen {0}. ",
+      "from": " You have seen {{#0}}. ",
       "to": "你见过 {{#0}}。"
     },
     {
-      "from": " You have spent {0} in this {1}. ({2} real time) ",
+      "from": " You have spent {{#0}} in this {{#1}}. ({{#2}} real time) ",
       "to": "你在本次 {{#1}} 中已花费 {{#0}}。（现实时间 {{#2}}）"
     },
     {
-      "from": " You have unlocked {0}. ",
+      "from": " You have unlocked {{#0}}. ",
       "to": "你已解锁了 {{#0}}。"
     },
     {
-      "from": " You will gain {0} {1} on Eternity ({2} per minute). ",
+      "from": " You will gain {{#0}} {{#1}} on Eternity ({{#2}} per minute). ",
       "to": "你将在永恒时获得 {{#0}} {{#1}}（{{#2}}/分钟）。",
       "captureTypes": [
         "numeric",
@@ -7029,30 +7370,30 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " Gain {0}. ",
+      "from": " Gain {{#0}}. ",
       "to": "获得 {{#0}}。"
     },
     {
-      "from": " Reach {0} to Eternity and gain Tachyon Particles. ",
+      "from": " Reach {{#0}} to Eternity and gain Tachyon Particles. ",
       "to": "达到 {{#0}} 即可进入永恒并获得超光速粒子。"
     },
     {
-      "from": " You are gaining {0}. ",
+      "from": " You are gaining {{#0}}. ",
       "to": "你正在获得 {{#0}}。"
     },
     {
-      "from": " {0} on Eternity ",
+      "from": " {{#0}} on Eternity ",
       "to": "永恒时获得：{{#0}}"
     },
     {
-      "from": " Next goal at {0} IP ",
+      "from": " Next goal at {{#0}} IP ",
       "to": "下一目标：{{#0}} IP",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Peak: {0}/min at {1} RS ",
+      "from": " Peak: {{#0}}/min at {{#1}} RS ",
       "to": "峰值：{{#0}}/分钟（{{#1}} RS 时）",
       "captureTypes": [
         "numeric",
@@ -7060,79 +7401,79 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Automatic {0}\r\n          turned {1} {2}",
+      "from": "Automatic {{#0}}\r\n          turned {{#1}} {{#2}}",
       "to": "自动{{#0}}已切换为 {{#1}} {{#2}}"
     },
     {
-      "from": "Black Holes toggled {0}",
+      "from": "Black Holes toggled {{#0}}",
       "to": "黑洞已切换为 {{#0}}"
     },
     {
-      "from": "Checked {0} ({1}),\r\n        moving to line {2}\r\n        (start of {3} loop)",
+      "from": "Checked {{#0}} ({{#1}}),\r\n        moving to line {{#2}}\r\n        (start of {{#3}} loop)",
       "to": "已检查 {{#0}}（{{#1}}），转至第 {{#2}} 行（{{#3}} 循环开始）"
     },
     {
-      "from": "Continuing after WAIT ({0} occurred for\r\n            {1}, after {2})",
+      "from": "Continuing after WAIT ({{#0}} occurred for\r\n            {{#1}}, after {{#2}})",
       "to": "已执行 WAIT 指令，继续运行（{{#0}} 已发生于 {{#1}}，用时 {{#2}}）"
     },
     {
-      "from": "EC {0} unlocked",
+      "from": "EC {{#0}} unlocked",
       "to": "已解锁永恒挑战 {{#0}}"
     },
     {
-      "from": "Partially loaded study preset {0}\r\n            (missing {1})",
+      "from": "Partially loaded study preset {{#0}}\r\n            (missing {{#1}})",
       "to": "部分加载研究预设 {{#0}}（缺少 {{#1}}）"
     },
     {
-      "from": "Reach {0}\r\n            to use this command",
+      "from": "Reach {{#0}}\r\n            to use this command",
       "to": "达到 {{#0}} 后才能使用该指令"
     },
     {
-      "from": "Storing game time toggled {0}",
+      "from": "Storing game time toggled {{#0}}",
       "to": "储存游戏时间已切换为 {{#0}}"
     },
     {
-      "from": "ECs cannot be completed more than {0} times",
+      "from": "ECs cannot be completed more than {{#0}} times",
       "to": "永恒挑战最多只能完成 {{#0}} 次",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "notify \"Running Template Climb EP (to {0})\"",
+      "from": "notify \"Running Template Climb EP (to {{#0}})\"",
       "to": "notify \"正在运行模板：攀登 EP（至 {{#0}}）\"",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "notify \"Running Template Grind Eternities (to {0})\"",
+      "from": "notify \"Running Template Grind Eternities (to {{#0}})\"",
       "to": "notify \"正在运行模板：刷永恒次数（至 {{#0}}）\"",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "notify \"Running Template Grind Infinities (to {0})\"",
+      "from": "notify \"Running Template Grind Infinities (to {{#0}})\"",
       "to": "notify \"正在运行模板：刷无限次数（至 {{#0}}）\"",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Black Hole {0}",
+      "from": "Black Hole {{#0}}",
       "to": "黑洞已{{#0}}"
     },
     {
-      "from": "{0}th and higher Dimensions",
+      "from": "{{#0}}th and higher Dimensions",
       "to": "第 {{#0}} 维及更高维度"
     },
     {
-      "from": "Get {0} to level {1}",
+      "from": "Get {{#0}} to level {{#1}}",
       "to": "将 {{#0}} 升至 {{#1}} 级"
     },
     {
-      "from": "You have unlocked V-Achievement\r\n        '{0}' tier {1}",
+      "from": "You have unlocked V-Achievement\r\n        '{{#0}}' tier {{#1}}",
       "to": "你已解锁薇成就“{{#0}}”第 {{#1}} 层",
       "captureTypes": [
         null,
@@ -7140,69 +7481,69 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "give a {0} multiplier ",
+      "from": "give a {{#0}} multiplier ",
       "to": "提供 {{#0}} 倍率，作用于",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "to Dimensions 1-{0}",
+      "from": "to Dimensions 1-{{#0}}",
       "to": "第 1-{{#0}} 维度"
     },
     {
-      "from": "unlock the {0}th Dimension",
+      "from": "unlock the {{#0}}th Dimension",
       "to": "解锁第 {{#0}} 维度"
     },
     {
-      "from": "having more than {0}",
+      "from": "having more than {{#0}}",
       "to": "无限次数超过 {{#0}}"
     },
     {
-      "from": "require having less Infinities ({0} ",
+      "from": "require having less Infinities ({{#0}} ",
       "to": "要求的无限次数少于你已有数量（{{#0}}"
     },
     {
-      "from": "require spending less time in it ({0} ",
+      "from": "require spending less time in it ({{#0}} ",
       "to": "在其中花费的时间需少于你已花费的时间（{{#0}}"
     },
     {
-      "from": "spending more than {0} in it",
+      "from": "spending more than {{#0}} in it",
       "to": "在其中花费的时间超过 {{#0}}"
     },
     {
-      "from": "You may only have one {0} Glyph equipped!",
+      "from": "You may only have one {{#0}} Glyph equipped!",
       "to": "至多只能装备一个 {{#0}} 符文！"
     },
     {
-      "from": "{0} Autobuyer set to buy {1}",
+      "from": "{{#0}} Autobuyer set to buy {{#1}}",
       "to": "{{#0}} 自动购买器设为购买 {{#1}}"
     },
     {
-      "from": "{0} Autobuyer toggled {1}",
+      "from": "{{#0}} Autobuyer toggled {{#1}}",
       "to": "{{#0}} 自动购买器已切换为 {{#1}}"
     },
     {
-      "from": "Glyph respec is now {0}",
+      "from": "Glyph respec is now {{#0}}",
       "to": "符文重置状态现为 {{#0}}"
     },
     {
-      "from": "Time Study respec is now {0}",
+      "from": "Time Study respec is now {{#0}}",
       "to": "时间研究重置状态现为 {{#0}}"
     },
     {
-      "from": "Be offline for a period of over {0} hours (real time).",
+      "from": "Be offline for a period of over {{#0}} hours (real time).",
       "to": "离线时间超过 {{#0}} 小时（现实时间）。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Play for {0} billion years.",
+      "from": "Play for {{#0}} billion years.",
       "to": "累计游玩 {{#0}} 十亿年。"
     },
     {
-      "from": "Alchemy Reaction efficiency {0} ➜ {1}\r\n        {2}",
+      "from": "Alchemy Reaction efficiency {{#0}} ➜ {{#1}}\r\n        {{#2}}",
       "to": "炼金反应效率 {{#0}} ➜ {{#1}} {{#2}}",
       "captureTypes": [
         "numeric",
@@ -7210,7 +7551,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Tachyon Galaxies are {0} stronger\r\n      per {1} Replicanti",
+      "from": "Tachyon Galaxies are {{#0}} stronger\r\n      per {{#1}} Replicanti",
       "to": "超光速星系强度每 {{#1}} 复制器提高 {{#0}}",
       "captureTypes": [
         "numeric",
@@ -7218,7 +7559,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Dark Matter {0} / {1}",
+      "from": "Dark Matter {{#0}} / {{#1}}",
       "to": "暗物质 {{#0}} / {{#1}}",
       "captureTypes": [
         "numeric",
@@ -7226,14 +7567,14 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Have {0} total Galaxies",
+      "from": "Have {{#0}} total Galaxies",
       "to": "所有种类的星系总数达到 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Pour {0} / {1} RM",
+      "from": "Pour {{#0}} / {{#1}} RM",
       "to": "注入 {{#0}} / {{#1}} RM",
       "captureTypes": [
         "numeric",
@@ -7241,7 +7582,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Reach {0} / {1} {2}.",
+      "from": "Reach {{#0}} / {{#1}} {{#2}}.",
       "to": "达到 {{#0}} / {{#1}} {{#2}}。",
       "captureTypes": [
         "numeric",
@@ -7249,7 +7590,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Reach {0} / {1} completions in {2}.",
+      "from": "Reach {{#0}} / {{#1}} completions in {{#2}}.",
       "to": "在 {{#2}} 中达到 {{#0}} / {{#1}} 次完成。",
       "captureTypes": [
         "numeric",
@@ -7257,90 +7598,90 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "EP gain {0}",
+      "from": "EP gain {{#0}}",
       "to": "EP 获取 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "IP gain {0}",
+      "from": "IP gain {{#0}}",
       "to": "IP 获取 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Max RG count +{0}",
+      "from": "Max RG count +{{#0}}",
       "to": "复制器星系上限 +{{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Ascend up to the {0} DMD",
+      "from": "Ascend up to the {{#0}} DMD",
       "to": "至多自动飞升 {{#0}} 暗物质维度"
     },
     {
-      "from": "Autobuy up to the {0} DMD",
+      "from": "Autobuy up to the {{#0}} DMD",
       "to": "至多自动购买 {{#0}} 暗物质维度"
     },
     {
-      "from": "Unlock Reality with at most {0} equipped.",
+      "from": "Unlock Reality with at most {{#0}} equipped.",
       "to": "在至多装备 {{#0}} 个符文的情况下解锁现实。"
     },
     {
-      "from": "{0} AG later",
+      "from": "{{#0}} AG later",
       "to": "延后 {{#0}} 个反物质星系",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "{0} per second",
+      "from": "{{#0}} per second",
       "to": "每秒 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "in {0} or less",
+      "from": "in {{#0}} or less",
       "to": "在不超过 {{#0}} 内"
     },
     {
-      "from": "in {0} or less.",
+      "from": "in {{#0}} or less.",
       "to": "在不超过 {{#0}} 内。"
     },
     {
-      "from": "Production gradually returns to normal over {0} minutes.",
+      "from": "Production gradually returns to normal over {{#0}} minutes.",
       "to": "产出会在 {{#0}} 分钟内逐渐恢复正常。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "{0} Dilated Time gain",
+      "from": "{{#0}} Dilated Time gain",
       "to": "{{#0}} 膨胀时间获取量",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Reduce the Dilation penalty ({0} after reduction)",
+      "from": "Reduce the Dilation penalty ({{#0}} after reduction)",
       "to": "降低时间膨胀惩罚（降低后为 {{#0}}）",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": ", but Replicanti Galaxies are {0} stronger",
+      "from": ", but Replicanti Galaxies are {{#0}} stronger",
       "to": "，但复制器星系的效果提高 {{#0}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Replicanti are {0} slower until {1}",
+      "from": "Replicanti are {{#0}} slower until {{#1}}",
       "to": "复制器变慢 {{#0}}，直到 {{#1}}",
       "captureTypes": [
         "numeric",
@@ -7348,23 +7689,23 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "{0} of your best IP/min from your last 10 Infinities",
+      "from": "{{#0}} of your best IP/min from your last 10 Infinities",
       "to": "你最近 10 次无限中最佳无限点数/分钟的 {{#0}}"
     },
     {
-      "from": "Base AD Production from {0} Dimensions",
+      "from": "Base AD Production from {{#0}} Dimensions",
       "to": "来自 {{#0}} 维度的反物质维度基础产量"
     },
     {
-      "from": "Purchased AD {0}",
+      "from": "Purchased AD {{#0}}",
       "to": "已购买的第 {{#0}} 反物质维度"
     },
     {
-      "from": "Time Study {0}",
+      "from": "Time Study {{#0}}",
       "to": "时间研究 {{#0}}"
     },
     {
-      "from": "{0}/sec on {1} {2}\r\n        ➜ {3}",
+      "from": "{{#0}}/sec on {{#1}} {{#2}}\r\n        ➜ {{#3}}",
       "to": "每秒 {{#0}}，作用于 {{#1}} {{#2}} ➜ {{#3}}",
       "captureTypes": [
         "numeric",
@@ -7374,33 +7715,33 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Purchased ID {0}",
+      "from": "Purchased ID {{#0}}",
       "to": "已购买的第 {{#0}} 无限维度"
     },
     {
-      "from": "Purchased TD {0}",
+      "from": "Purchased TD {{#0}}",
       "to": "已购买的第 {{#0}} 时间维度"
     },
     {
-      "from": "{0} Lai'tela, Celestial of Dimensions",
+      "from": "{{#0}} Lai'tela, Celestial of Dimensions",
       "to": "{{#0}} 维度之神莱特拉"
     },
     {
-      "from": "Start with {0} EP",
+      "from": "Start with {{#0}} EP",
       "to": "开局拥有 {{#0}} 永恒点数",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Start with {0} TP",
+      "from": "Start with {{#0}} TP",
       "to": "开局拥有 {{#0}} 超光速粒子",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "{0}/{1} Time Shards",
+      "from": "{{#0}}/{{#1}} Time Shards",
       "to": "{{#0}}/{{#1}} 时间碎片",
       "captureTypes": [
         "numeric",
@@ -7408,68 +7749,68 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "{0} IP Upgrade",
+      "from": "{{#0}} IP Upgrade",
       "to": "{{#0}} 无限点数升级",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "AD Player #{0}{1}",
+      "from": "AD Player #{{#0}}{{#1}}",
       "to": "反物质维度玩家 #{{#0}}{{#1}}"
     },
     {
-      "from": "Could not parse achievement id {0}",
+      "from": "Could not parse achievement id {{#0}}",
       "to": "无法解析成就 ID {{#0}}"
     },
     {
-      "from": "Unrecognized achievement {0}",
+      "from": "Unrecognized achievement {{#0}}",
       "to": "无法识别的成就 {{#0}}"
     },
     {
-      "from": "Unrecognized challenge ID {0}",
+      "from": "Unrecognized challenge ID {{#0}}",
       "to": "无法识别的挑战 ID {{#0}}"
     },
     {
-      "from": "Unrecognized secret achievement {0}",
+      "from": "Unrecognized secret achievement {{#0}}",
       "to": "无法识别的隐藏成就 {{#0}}"
     },
     {
-      "from": "Unrecognized TS requirement type: {0}",
+      "from": "Unrecognized TS requirement type: {{#0}}",
       "to": "无法识别的时间研究需求类型：{{#0}}"
     },
     {
-      "from": "Boi you fukked up - {0} became REACTIVE (oh shite)",
+      "from": "Boi you fukked up - {{#0}} became REACTIVE (oh shite)",
       "to": "小子你搞砸了——{{#0}} 变成了响应式（哦糟了）"
     },
     {
-      "from": "Lai'tela's Reality has been destabilized after {0}.",
+      "from": "Lai'tela's Reality has been destabilized after {{#0}}.",
       "to": "莱特拉的现实在 {{#0}} 后已失去稳定。",
       "captureTransforms": {
         "0": "duration"
       }
     },
     {
-      "from": "Node module \"{0}\" is not loaded.",
+      "from": "Node module \"{{#0}}\" is not loaded.",
       "to": "节点模块“{{#0}}”未加载。"
     },
     {
-      "from": "Size changed to {0}%",
+      "from": "Size changed to {{#0}}%",
       "to": "大小已更改为 {{#0}}%"
     },
     {
-      "from": " This can no longer be changed once the timer starts, and there is a limit of {0} characters. ",
+      "from": " This can no longer be changed once the timer starts, and there is a limit of {{#0}} characters. ",
       "to": "计时开始后将无法再更改，且字符数上限为 {{#0}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " The next hint will cost {0} of Stored Time. You currently have {1}. ",
+      "from": " The next hint will cost {{#0}} of Stored Time. You currently have {{#1}}. ",
       "to": "下一条提示将花费 {{#0}} 储存时间。你目前拥有 {{#1}}。"
     },
     {
-      "from": " Refining a Glyph will remove the Glyph from your inventory, and in return, you will increase your {0} Alchemy resource from {1} to {2}. This Glyph can raise your {3} resource to at most {4}. ",
+      "from": " Refining a Glyph will remove the Glyph from your inventory, and in return, you will increase your {{#0}} Alchemy resource from {{#1}} to {{#2}}. This Glyph can raise your {{#3}} resource to at most {{#4}}. ",
       "to": "精炼符文会将其从背包中移除，作为回报，你将把你的 {{#0}} 炼金资源从 {{#1}} 提升到 {{#2}}。该符文最多可以将你的 {{#3}} 资源提升到 {{#4}}。",
       "captureTypes": [
         null,
@@ -7480,26 +7821,26 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " You cannot gain any {0} alchemy resource because you have not unlocked this Glyph's resource yet. You can still refine it anyway, but nothing will happen. Consider sacrificing the Glyph instead. ",
+      "from": " You cannot gain any {{#0}} alchemy resource because you have not unlocked this Glyph's resource yet. You can still refine it anyway, but nothing will happen. Consider sacrificing the Glyph instead. ",
       "to": "你无法获得任何 {{#0}} 炼金资源，因为你尚未解锁该符文对应的资源。你仍然可以照常精炼它，但不会产生任何效果。建议改为献祭该符文。"
     },
     {
-      "from": " {0} of your existing presets will be overwritten by imported presets! ",
+      "from": " {{#0}} of your existing presets will be overwritten by imported presets! ",
       "to": "你的 {{#0}} 个现有预设将被导入的预设覆盖！",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " {0} in this list cannot be imported due to the limit on constant count. ",
+      "from": " {{#0}} in this list cannot be imported due to the limit on constant count. ",
       "to": "此列表中有 {{#0}} 个预设因常量数量限制而无法导入。"
     },
     {
-      "from": " These backups are still stored in the same place as your game save and can still be lost if you do anything external to the game which would delete your save itself, such as {0}. You can import/export all backups at once as files, using these buttons: ",
+      "from": " These backups are still stored in the same place as your game save and can still be lost if you do anything external to the game which would delete your save itself, such as {{#0}}. You can import/export all backups at once as files, using these buttons: ",
       "to": "这些备份仍然与你的游戏存档存储在相同位置，如果你在游戏之外进行任何会删除存档本身的操作（例如 {{#0}}），它们仍然可能丢失。你可以使用这些按钮将所有备份一次性作为文件导入/导出："
     },
     {
-      "from": " Note: The interface is generally optimized for Scientific notation with settings of {0} and {1} digits. Some text may look odd or overflow out of boxes if you differ significantly from these values. Additionally, these settings might not cause any visual changes when using certain notations. ",
+      "from": " Note: The interface is generally optimized for Scientific notation with settings of {{#0}} and {{#1}} digits. Some text may look odd or overflow out of boxes if you differ significantly from these values. Additionally, these settings might not cause any visual changes when using certain notations. ",
       "to": "注意：界面通常针对小数位设置为 {{#0}} 和 {{#1}} 位的科学记数法进行了优化。如果你与这些数值相差很大，某些文本可能会显示异常或溢出边框。此外，在使用某些记数法时，这些设置可能不会产生任何视觉变化。",
       "captureTypes": [
         "numeric",
@@ -7507,69 +7848,69 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " This will place you back into a regular {0} without any restrictions. ",
+      "from": " This will place you back into a regular {{#0}} without any restrictions. ",
       "to": "这会将你放回一个没有任何限制的普通 {{#0}} 中。"
     },
     {
-      "from": " You will immediately re-enter {0} again after confirming this modal. ",
+      "from": " You will immediately re-enter {{#0}} again after confirming this modal. ",
       "to": "确认此弹窗后，你会立即重新进入 {{#0}}。"
     },
     {
-      "from": " Dilation is permanent. You will {0} and reset your current Eternity. ",
+      "from": " Dilation is permanent. You will {{#0}} and reset your current Eternity. ",
       "to": "时间膨胀是永久性的。你将 {{#0}} 并重置当前的永恒。"
     },
     {
-      "from": " automatically choosing another {0} based on your Glyph filter settings. ",
+      "from": " automatically choosing another {{#0}} based on your Glyph filter settings. ",
       "to": "并根据你的符文筛选设置自动选择另一个 {{#0}}。"
     },
     {
-      "from": " You do not have any free inventory space - your selected Glyph will be automatically {0}! ",
+      "from": " You do not have any free inventory space - your selected Glyph will be automatically {{#0}}! ",
       "to": "你没有任何空闲的背包空间——你选择的符文将被自动 {{#0}}！"
     },
     {
-      "from": " This will reset you to the start of your {0}, giving you no rewards from your progress in your current {1}. ",
+      "from": " This will reset you to the start of your {{#0}}, giving you no rewards from your progress in your current {{#1}}. ",
       "to": "这会将你重置到 {{#0}} 的起点，你不会从当前 {{#1}} 的进度中获得任何奖励。"
     },
     {
-      "from": " Are you sure you want to respec your Shop Purchases? This will not cost anything and return the {0} ",
+      "from": " Are you sure you want to respec your Shop Purchases? This will not cost anything and return the {{#0}} ",
       "to": "你确定要重置你的商店购买吗？这不会花费任何东西，并会返还 {{#0}}"
     },
     {
-      "from": " Changing editor modes right now will cause {0} of code to be irreversibly lost! ",
+      "from": " Changing editor modes right now will cause {{#0}} of code to be irreversibly lost! ",
       "to": "现在更改编辑器模式会导致 {{#0}} 代码被不可逆地丢失！"
     },
     {
-      "from": " Your script has some errors which may not get converted properly to {0} mode. Continuing on will make the Automator attempt to parse these lines anyway, although some information may get lost or not be converted properly. ",
+      "from": " Your script has some errors which may not get converted properly to {{#0}} mode. Continuing on will make the Automator attempt to parse these lines anyway, although some information may get lost or not be converted properly. ",
       "to": "你的脚本存在一些错误，可能无法正确转换为 {{#0}} 模式。继续操作会让自动机仍然尝试解析这些行，但某些信息可能会丢失或无法正确转换。"
     },
     {
-      "from": " Are you sure you wish to {0}? Doing this right now will cause you to ",
+      "from": " Are you sure you wish to {{#0}}? Doing this right now will cause you to ",
       "to": "你确定要 {{#0}} 吗？现在这样做会导致你"
     },
     {
-      "from": " Since you are currently in the {0} editor, this panel will {1}. ",
+      "from": " Since you are currently in the {{#0}} editor, this panel will {{#1}}. ",
       "to": "由于你当前使用的是 {{#0}} 编辑器，此面板将会 {{#1}}。"
     },
     {
-      "from": " Inverted Black Hole divides game speed by {0}. (Currently {1}",
+      "from": " Inverted Black Hole divides game speed by {{#0}}. (Currently {{#1}}",
       "to": "反转黑洞会将游戏速度除以 {{#0}}。（当前 {{#1}}",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " While charging, game speed multipliers are {0}, and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to unlock certain upgrades. ",
+      "from": " While charging, game speed multipliers are {{#0}}, and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to unlock certain upgrades. ",
       "to": "储存期间，游戏速度乘数为 {{#0}}，损失的速度会转化为储存的游戏时间。释放黑洞可以让你向前跳过时间。储存的游戏时间也用于解锁某些升级。"
     },
     {
-      "from": " Glyph sacrifice values are multiplied by {0}; Teresa was last done at {1}. ",
+      "from": " Glyph sacrifice values are multiplied by {{#0}}; Teresa was last done at {{#1}}. ",
       "to": "符文献祭值会乘以 {{#0}}；特蕾莎上次完成时的值为 {{#1}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " You have charged {0}/{1} Infinity Upgrades. Charged Infinity Upgrades have their effect altered. ",
+      "from": " You have charged {{#0}}/{{#1}} Infinity Upgrades. Charged Infinity Upgrades have their effect altered. ",
       "to": "你已充能 {{#0}}/{{#1}} 个无限升级。已充能的无限升级效果会被改变。",
       "captureTypes": [
         "numeric",
@@ -7577,33 +7918,33 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " You will regain all remaining achievements after {0} if Auto Achievement ",
+      "from": " You will regain all remaining achievements after {{#0}} if Auto Achievement ",
       "to": "如果自动成就已开启，你将在{{#0}}后重新获得所有剩余成就"
     },
     {
-      "from": " Every completed row of purchased upgrades increases your Glyph level by {0}. ",
+      "from": " Every completed row of purchased upgrades increases your Glyph level by {{#0}}. ",
       "to": "每完成一排已购买的升级，你的符文等级都会提高{{#0}}。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": " Any 8th Time Dimensions purchased above {0} will not further increase the multiplier. ",
+      "from": " Any 8th Time Dimensions purchased above {{#0}} will not further increase the multiplier. ",
       "to": "超过{{#0}}后购买的任意第8时间维度都不会再进一步提高倍率。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "Checked {0} ({1}),\r\n          exiting loop at line {2}\r\n          (end of {3} loop)",
+      "from": "Checked {{#0}} ({{#1}}),\r\n          exiting loop at line {{#2}}\r\n          (end of {{#3}} loop)",
       "to": "已检查 {{#0}}（{{#1}}），于第 {{#2}} 行退出循环（{{#3}} 循环的末尾）"
     },
     {
-      "from": "Purchased {0} and stopped at\r\n            Time Study {1}, waiting to attempt to purchase more Time Studies",
+      "from": "Purchased {{#0}} and stopped at\r\n            Time Study {{#1}}, waiting to attempt to purchase more Time Studies",
       "to": "已购买 {{#0}}，并停在时间研究 {{#1}} 处，等待尝试购买更多时间研究"
     },
     {
-      "from": "Unlock The Nameless Ones' Reality (requires {0} a level\r\n      {1} Glyph and {2} a {3} rarity Glyph)",
+      "from": "Unlock The Nameless Ones' Reality (requires {{#0}} a level\r\n      {{#1}} Glyph and {{#2}} a {{#3}} rarity Glyph)",
       "to": "解锁无名氏的现实（需要 {{#0}} 等级为 {{#1}} 的符文和 {{#2}} 稀有度为 {{#3}} 的符文）",
       "captureTypes": [
         null,
@@ -7611,11 +7952,11 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "{0} could not be unequipped due to lack\r\n        of space. Free up some space in your {1}{2}\r\n        in order to unequip {3}.",
+      "from": "{{#0}} could not be unequipped due to lack\r\n        of space. Free up some space in your {{#1}}{{#2}}\r\n        in order to unequip {{#3}}.",
       "to": "{{#0}}因空间不足而无法卸下。请先腾出{{#1}}{{#2}}中的空间，以便卸下{{#3}}。"
     },
     {
-      "from": "Black Hole charging now only uses {0} of your game speed and you can\r\n        automatically discharge {1} of your stored game time every {2} ticks.",
+      "from": "Black Hole charging now only uses {{#0}} of your game speed and you can\r\n        automatically discharge {{#1}} of your stored game time every {{#2}} ticks.",
       "to": "黑洞充能现在只占用你游戏速度的{{#0}}，并且每{{#2}}刻可以自动释放{{#1}}的已储存游戏时间。",
       "captureTypes": [
         "numeric",
@@ -7624,14 +7965,14 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Must be outside of all Challenges and Dilation, and the Eternity Autobuyer must be set to Eternity at zero EP.\r\n        This milestone's effect is capped at {0}ms.",
+      "from": "Must be outside of all Challenges and Dilation, and the Eternity Autobuyer must be set to Eternity at zero EP.\r\n        This milestone's effect is capped at {{#0}}ms.",
       "to": "必须处于所有挑战和时间膨胀之外，且永恒自动购买器必须设置为在 0 永恒点数时进行永恒。此里程碑的效果上限为{{#0}}毫秒。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "While offline, gain Eternities at {0} the rate of your fastest{1} Eternity ",
+      "from": "While offline, gain Eternities at {{#0}} the rate of your fastest{{#1}} Eternity ",
       "to": "离线时，以你最快{{#1}}永恒速度的{{#0}}获得永恒次数",
       "captureTypes": [
         "numeric"
@@ -7641,7 +7982,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       }
     },
     {
-      "from": "Distant Galaxy cost scaling starts {0} later\r\n        ({1} per {2} Dim Boosts)",
+      "from": "Distant Galaxy cost scaling starts {{#0}} later\r\n        ({{#1}} per {{#2}} Dim Boosts)",
       "to": "遥远星系的成本递增将推迟{{#0}}开始（每{{#2}}次维度提升{{#1}}）",
       "captureTypes": [
         null,
@@ -7650,27 +7991,27 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "You gain more EP based on how fast your last ten Eternities\r\n      were{0}",
+      "from": "You gain more EP based on how fast your last ten Eternities\r\n      were{{#0}}",
       "to": "你将根据最近十次永恒的快慢获得更多永恒点数{{#0}}"
     },
     {
-      "from": "<span style='color: {0}; text-shadow: 0 0 0.5rem {1};\r\n        animation: a-text-grow 0.4s infinite;'>Disco Time!</span>",
+      "from": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}};\r\n        animation: a-text-grow 0.4s infinite;'>Disco Time!</span>",
       "to": "<span style='color: {{#0}}; text-shadow: 0 0 0.5rem {{#1}}; animation: a-text-grow 0.4s infinite;'>迪斯科时间！</span>"
     },
     {
-      "from": "Nothing happens when you click this text. And yet, you've clicked it {0}.",
+      "from": "Nothing happens when you click this text. And yet, you've clicked it {{#0}}.",
       "to": "点击这段文字什么也不会发生。然而，你已经点了它{{#0}}。"
     },
     {
-      "from": "Pokemon {0} and {1} were just released! This new generation brings the total number ",
+      "from": "Pokemon {{#0}} and {{#1}} were just released! This new generation brings the total number ",
       "to": "宝可梦{{#0}}和{{#1}}刚刚发布！这一新世代使总数"
     },
     {
-      "from": "Thank you for contacting customer support. Your satisfaction is very important to us, and a company\r\n          representative will be with you shortly. You are now at position {0} in the queue. Thank you for\r\n          your patience, and please enjoy these quality selected news messages as you wait.",
+      "from": "Thank you for contacting customer support. Your satisfaction is very important to us, and a company\r\n          representative will be with you shortly. You are now at position {{#0}} in the queue. Thank you for\r\n          your patience, and please enjoy these quality selected news messages as you wait.",
       "to": "感谢您联系客服。您的满意对我们非常重要，公司代表将尽快为您服务。您当前在队列中的位置是第{{#0}}位。感谢您的耐心等待，请在等待时欣赏这些精心挑选的优质新闻消息。"
     },
     {
-      "from": "Make a level {0} Glyph with a single Glyph level factor weight at\r\n    {1}",
+      "from": "Make a level {{#0}} Glyph with a single Glyph level factor weight at\r\n    {{#1}}",
       "to": "制作一个等级为{{#0}}的符文，且将其中一个符文等级因子的权重设为{{#1}}",
       "captureTypes": [
         "numeric",
@@ -7678,7 +8019,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Reach Glyph level {0} in Ra's Reality with\r\n      at most {1} Glyphs equipped",
+      "from": "Reach Glyph level {{#0}} in Ra's Reality with\r\n      at most {{#1}} Glyphs equipped",
       "to": "在拉的现实中的符文等级达到{{#0}}，且装备的符文不超过{{#1}}个",
       "captureTypes": [
         "numeric",
@@ -7686,19 +8027,19 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "This template may perform poorly without Reality Upgrade \"{0}\"",
+      "from": "This template may perform poorly without Reality Upgrade \"{{#0}}\"",
       "to": "没有现实升级\\\"{{#0}}\\\"时，此模板的表现可能不佳"
     },
     {
-      "from": "You probably do not need to use this due to Reality Upgrade \"{0}\"",
+      "from": "You probably do not need to use this due to Reality Upgrade \"{{#0}}\"",
       "to": "由于有现实升级\\\"{{#0}}\\\"，你可能不需要使用此模板"
     },
     {
-      "from": "You will not start this Reality with Achievement \"{0}\" - grinding\r\n            Infinities may be less useful than expected since they cannot be Banked until later",
+      "from": "You will not start this Reality with Achievement \"{{#0}}\" - grinding\r\n            Infinities may be less useful than expected since they cannot be Banked until later",
       "to": "你开始本次现实时将不会持有成就\\\"{{#0}}\\\"——刷无限次数的作用可能不如预期，因为要到后期才能将无限次数储备起来"
     },
     {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all\r\n        {0}th Dimensions during future runs, but the reward will be\r\n        {1} times stronger than before.",
+      "from": "<br><br>Lai'tela's Reality will now disable production from all\r\n        {{#0}}th Dimensions during future runs, but the reward will be\r\n        {{#1}} times stronger than before.",
       "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第{{#0}}维度的生产，但奖励会比之前强{{#1}}倍。",
       "captureTypes": [
         null,
@@ -7706,7 +8047,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during\r\n      future runs, but the reward will be {0} times stronger than before. Completely destabilizing\r\n      the Reality for the final Dimension will give you an additional {1} to Dark Energy gain.",
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 2nd Dimensions during\r\n      future runs, but the reward will be {{#0}} times stronger than before. Completely destabilizing\r\n      the Reality for the final Dimension will give you an additional {{#1}} to Dark Energy gain.",
       "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第2维度的生产，但奖励会比之前强{{#0}}倍。若使现实对最终维度完全失稳，你的暗能量获取还将额外增加{{#1}}。",
       "captureTypes": [
         "numeric",
@@ -7714,14 +8055,14 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during\r\n        future runs, but the reward will be {0} times stronger than before.",
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 3rd Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before.",
       "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第3维度的生产，但奖励会比之前强{{#0}}倍。",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during\r\n        future runs, but the reward will be {0} times stronger than before. This boost can be\r\n        repeated for each remaining Dimension by reaching destabilization within {1} seconds again.",
+      "from": "<br><br>Lai'tela's Reality will now disable production from all 8th Dimensions during\r\n        future runs, but the reward will be {{#0}} times stronger than before. This boost can be\r\n        repeated for each remaining Dimension by reaching destabilization within {{#1}} seconds again.",
       "to": "<br><br>莱特拉的现实今后会在之后的运行中禁用所有第8维度的生产，但奖励会比之前强{{#0}}倍。只要在{{#1}}秒内再次达到失稳，此加成就能对每个剩余维度重复生效。",
       "captureTypes": [
         "numeric",
@@ -7729,7 +8070,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " You can spend some time looking for some more cracks in the Reality, but every hint you spend Stored Time on will increase the Stored Time needed for the next by a factor of {0}. This cost bump will gradually go away over {1} hours and figuring out what the hint means will immediately divide the cost by {2}. The cost can't be reduced below {3} years. ",
+      "from": " You can spend some time looking for some more cracks in the Reality, but every hint you spend Stored Time on will increase the Stored Time needed for the next by a factor of {{#0}}. This cost bump will gradually go away over {{#1}} hours and figuring out what the hint means will immediately divide the cost by {{#2}}. The cost can't be reduced below {{#3}} years. ",
       "to": "你可以花些时间去寻找现实中更多的裂缝，但每花费存储时间获取一条提示，下一条提示所需的存储时间就会增加为原来的 {{#0}} 倍。这部分增长的费用会在 {{#1}} 小时内逐渐消退，而弄清提示的含义会立即将费用除以 {{#2}}。费用无法降到 {{#3}} 年以下。",
       "captureTypes": [
         "numeric",
@@ -7739,7 +8080,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": " Create a level {0} Reality Glyph. Rarity will always be {1} and level scales on your current Reality Resource amount (which is all consumed). All other Alchemy Resources will be unaffected. Reality Glyphs have unique effects, some of which are only available with higher level Glyphs. Reality Glyphs can also be sacrificed to increase all Memory Chunk gain. Like Effarig Glyphs, you cannot equip more than one at the same time. ",
+      "from": " Create a level {{#0}} Reality Glyph. Rarity will always be {{#1}} and level scales on your current Reality Resource amount (which is all consumed). All other Alchemy Resources will be unaffected. Reality Glyphs have unique effects, some of which are only available with higher level Glyphs. Reality Glyphs can also be sacrificed to increase all Memory Chunk gain. Like Effarig Glyphs, you cannot equip more than one at the same time. ",
       "to": "创建一个等级为 {{#0}} 的现实符文。稀有度恒为 {{#1}}，等级取决于你当前的现实资源数量（该资源将被全部消耗）。其余所有炼金资源都不会受到影响。现实符文拥有独特的效果，其中一些效果只有更高等级的符文才能拥有。现实符文还可以被献祭以增加所有记忆碎片的获取量。和鹿颈长符文一样，你同时最多只能装备一个。",
       "captureTypes": [
         "numeric",
@@ -7747,7 +8088,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "The game is currently calculating all the resources you would gain from repeating the\r\n            Reality you just completed {0} more times. Pressing \"Quick Glyphs\" with\r\n            more than {1} Glyphs remaining will speed up the calculation by automatically\r\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\r\n            related to Glyphs and stop the simulation after giving all other resources.\r\n            ${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ? ",
+      "from": "The game is currently calculating all the resources you would gain from repeating the\r\n            Reality you just completed {{#0}} more times. Pressing \"Quick Glyphs\" with\r\n            more than {{#1}} Glyphs remaining will speed up the calculation by automatically\r\n            sacrificing all the remaining Glyphs you would get. Pressing \"Skip Glyphs\" will ignore all resources\r\n            related to Glyphs and stop the simulation after giving all other resources.\r\n            ${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ? ",
       "to": "游戏目前正在计算你把刚完成的现实再重复 {{#0}} 次所能获得的全部资源。当剩余符文超过 {{#1}} 个时，点击“快速符文”可通过自动献祭所有剩余符文来加速计算。点击“跳过符文”则会忽略所有与符文相关的资源，并在发放其余所有资源后停止模拟。${Ra.unlocks.unlockGlyphAlchemy.canBeApplied ?",
       "captureTypes": [
         "numeric",
@@ -7755,7 +8096,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "\r\n    : \"\"\r\n}\r\nOffline tick count can be adjusted between {0} and {1} ticks. Smaller counts will result\r\nin faster but less accurate simulations, while larger counts will result in more accurate simulations which take longer\r\nto complete. There is a limit of one day of time per game tick, meaning there are some rare situations (such as not\r\nplaying the game for more than a year) where you may not get all of the time you were away.\r\n<br>\r\n<br>\r\nOffline progress can be disabled entirely if desired, for example for diagnostic or timing purposes, or in order\r\nto do an \"online only\" playthrough of the game. Otherwise, offline progress is on by default from the very beginning\r\nof the game. Note that if offline progress is disabled, the statistic for total time played will also be paused while\r\nthe game closed.\r\n",
+      "from": "\r\n    : \"\"\r\n}\r\nOffline tick count can be adjusted between {{#0}} and {{#1}} ticks. Smaller counts will result\r\nin faster but less accurate simulations, while larger counts will result in more accurate simulations which take longer\r\nto complete. There is a limit of one day of time per game tick, meaning there are some rare situations (such as not\r\nplaying the game for more than a year) where you may not get all of the time you were away.\r\n<br>\r\n<br>\r\nOffline progress can be disabled entirely if desired, for example for diagnostic or timing purposes, or in order\r\nto do an \"online only\" playthrough of the game. Otherwise, offline progress is on by default from the very beginning\r\nof the game. Note that if offline progress is disabled, the statistic for total time played will also be paused while\r\nthe game closed.\r\n",
       "to": ": \"\" } 离线刻度数可在 {{#0}} 至 {{#1}} 刻之间调整。数值越小，模拟越快但越不精确；数值越大，模拟越精确但耗时越长。每个游戏刻最多计入一天的时间，因此在某些罕见情况下（例如超过一年没有打开游戏），你可能无法获得全部的离线时间。 <br> <br> 如有需要，你可以完全禁用离线进度，例如出于诊断或计时的目的，或者想进行一次“仅在线”的游玩。除此之外，离线进度从游戏最开始就默认开启。注意：若禁用了离线进度，游戏关闭期间的总游玩时间统计也会一并暂停。",
       "captureTypes": [
         "numeric",
@@ -7763,7 +8104,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "\r\nEffarig is the second Celestial you encounter.\r\nThey are unlocked by pouring at least {0} RM into Teresa's container.\r\n<br>\r\n<br>\r\nEffarig introduces a currency called Relic Shards, which are obtained by using different kinds of Glyph effects during\r\na Reality. The number of distinct effects active during the Reality very strongly affects Relic Shard gain, and EP\r\naffects it to a much lesser degree. Relic Shards are the currency for Effarig unlocks, and will be gained from every\r\nReality from now on.\r\n<br>\r\n<br>\r\nUsing Relic Shards, you can purchase multiple upgrades (see \"Advanced Glyph Mechanics\") which improve your Glyphs and\r\nallow you to filter them based on their effects and rarity when you are doing fully automated Realities.\r\n<br>\r\n<br>\r\nEffarig's final unlock is their own Reality at {1} Relic\r\nShards.\r\n{2}\r\n<br>\r\n<br>\r\nCompleting Effarig's Reality unlocks\r\n${EffarigUnlock.reality.isUnlocked\r\n    ? ",
+      "from": "\r\nEffarig is the second Celestial you encounter.\r\nThey are unlocked by pouring at least {{#0}} RM into Teresa's container.\r\n<br>\r\n<br>\r\nEffarig introduces a currency called Relic Shards, which are obtained by using different kinds of Glyph effects during\r\na Reality. The number of distinct effects active during the Reality very strongly affects Relic Shard gain, and EP\r\naffects it to a much lesser degree. Relic Shards are the currency for Effarig unlocks, and will be gained from every\r\nReality from now on.\r\n<br>\r\n<br>\r\nUsing Relic Shards, you can purchase multiple upgrades (see \"Advanced Glyph Mechanics\") which improve your Glyphs and\r\nallow you to filter them based on their effects and rarity when you are doing fully automated Realities.\r\n<br>\r\n<br>\r\nEffarig's final unlock is their own Reality at {{#1}} Relic\r\nShards.\r\n{{#2}}\r\n<br>\r\n<br>\r\nCompleting Effarig's Reality unlocks\r\n${EffarigUnlock.reality.isUnlocked\r\n    ? ",
       "to": "鹿颈长是你遇到的第二位天神。向特蕾莎的容器中倒入至少 {{#0}} 现实机器即可解锁。 <br> <br> 鹿颈长引入了一种名为遗迹碎片的货币，可以通过在现实过程中使用不同种类的符文效果来获得。现实期间生效的不同效果种类数会极大影响遗迹碎片的获取量，而永恒点数的影响则小得多。遗迹碎片是解锁鹿颈长相关内容的货币，从现在起每次现实都会产出。 <br> <br> 用遗迹碎片可以购买多项升级（见“进阶符文机制”），这些升级能强化你的符文，并让你在进行全自动现实时根据效果和稀有度筛选符文。 <br> <br> 鹿颈长的最终解锁内容是其专属现实，需要 {{#1}} 遗迹碎片。{{#2}} <br> <br> 完成鹿颈长的现实可解锁 ${EffarigUnlock.reality.isUnlocked ?",
       "captureTypes": [
         "numeric",
@@ -7771,14 +8112,14 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "\r\nPelle Strikes are encountered on different events in the Doomed Reality. You have encountered the first Pelle Strike by\r\nreaching Infinity for the first time within a Doomed Reality. More Strikes eventually occur by further progression.\r\nEach Pelle Strike adds a nerf to a specific aspect of the game, which can be seen by clicking on the Strike name.\r\nEach Pelle Strike also unlocks a Rift bar.\r\n<br>\r\n<br>\r\nRift bars can be filled by clicking them to toggle between \"Idle\" and \"Filling\", although only two Rifts can be\r\n\"Filling\" at any given time. When active, Rifts consume {0}% of a Rift-specific resource per second. Each\r\nRift offers a Rift-specific effect which are based on the total amount filled.\r\n${PelleStrikes.eternity.hasStrike\r\n    ? ",
+      "from": "\r\nPelle Strikes are encountered on different events in the Doomed Reality. You have encountered the first Pelle Strike by\r\nreaching Infinity for the first time within a Doomed Reality. More Strikes eventually occur by further progression.\r\nEach Pelle Strike adds a nerf to a specific aspect of the game, which can be seen by clicking on the Strike name.\r\nEach Pelle Strike also unlocks a Rift bar.\r\n<br>\r\n<br>\r\nRift bars can be filled by clicking them to toggle between \"Idle\" and \"Filling\", although only two Rifts can be\r\n\"Filling\" at any given time. When active, Rifts consume {{#0}}% of a Rift-specific resource per second. Each\r\nRift offers a Rift-specific effect which are based on the total amount filled.\r\n${PelleStrikes.eternity.hasStrike\r\n    ? ",
       "to": "在末日现实中，佩勒打击会随着不同事件而降临。在末日现实内首次达到无限时，你便遭遇了第一次佩勒打击。随着进一步推进，会有更多打击陆续出现。每次佩勒打击都会对游戏的某个特定方面施加削弱，点击打击名称即可查看。每次佩勒打击还会解锁一条裂隙条。 <br> <br> 裂隙条可以通过点击在“待机”和“填充中”之间切换来进行填充，但同一时间最多只能有两条裂隙处于“填充中”状态。激活时，裂隙每秒消耗 {{#0}}% 的该裂隙专属资源。每条裂隙都会提供一种基于总填充量的裂隙专属效果。${PelleStrikes.eternity.hasStrike ?",
       "captureTypes": [
         "numeric"
       ]
     },
     {
-      "from": "\r\nThe Nameless Ones are the third Celestial, unlocked by completing Effarig's Eternity.\r\n<br>\r\n<br>\r\nWhen unlocking The Nameless Ones, you immediately gain access to two new mechanics related to time. You can store\r\n\"game time\" by charging your Black Hole, and you can store \"real time\" by intentionally halting your production.\r\nStored game time is also used as a currency for purchasing unlocks from The Nameless Ones.\r\n<br>\r\n<br>\r\nCharging your Black Hole gives you stored game time, which it does at the expense of setting your game speed to\r\n{0}. The game is in effect using your increased game speed in order to store game time itself. Its\r\nmain use is to discharge the Black Hole, which takes uses your stored game time to skip forward in time by a duration\r\nequal to the game time stored. This is different than regular game speed multipliers in that discharging is not subject\r\nto any modifiers to game speed when it is used, only when it is stored.\r\n<br>\r\n<br>\r\nStoring real time completely stops all production, effectively pausing your game. For every real-time second that\r\npasses, you gain stored real time (modified by some efficiency factor). You can use stored real time in order to\r\namplify a Reality in the Glyphs tab. When you complete the Reality, this uses all of your stored real time at once\r\nin order to attempt to repeat that\r\nexact Reality over and over, giving you all the rewards you would normally get from the repetitions. For example, if\r\nyou have {1} minutes stored and amplify a Reality which has lasted {2} minutes and would\r\ngive {3} RM and {4} Relic Shards, the amplified Reality will give you {5} RM,\r\n{6} Relic Shards, {7} Glyphs (subject to your filtering settings),\r\nand {8} Perk Points.\r\n<br>\r\n<br>\r\nHowever, if your Reality has lasted for less than {9} second, the amplification factor is capped by the\r\namount of seconds stored. For example, if you have {10} seconds stored and amplify a Reality which has\r\nlasted {11} seconds, you will use {12} seconds to simulate {13} Realities.\r\n<br>\r\n<br>\r\nYou can toggle a setting to automatically store offline time as stored real time.\r\n<br>\r\n<br>\r\nTheir first unlock costs {14}\r\nyears of stored game time. It increases the softcap to Tickspeed Upgrades gained from Time Dimensions\r\n(the point at which their cost starts increasing faster)\r\nby {15} Tickspeed Upgrades.\r\n<br>\r\n<br>\r\nAt {16} years of stored game time, you are able\r\nto finally unlock their Reality. The reward for completing The Nameless Ones' Reality is\r\n{17}\r\n<br>\r\n<br>\r\nThe Nameless Ones will not directly unlock the next Celestial.\r\n",
+      "from": "\r\nThe Nameless Ones are the third Celestial, unlocked by completing Effarig's Eternity.\r\n<br>\r\n<br>\r\nWhen unlocking The Nameless Ones, you immediately gain access to two new mechanics related to time. You can store\r\n\"game time\" by charging your Black Hole, and you can store \"real time\" by intentionally halting your production.\r\nStored game time is also used as a currency for purchasing unlocks from The Nameless Ones.\r\n<br>\r\n<br>\r\nCharging your Black Hole gives you stored game time, which it does at the expense of setting your game speed to\r\n{{#0}}. The game is in effect using your increased game speed in order to store game time itself. Its\r\nmain use is to discharge the Black Hole, which takes uses your stored game time to skip forward in time by a duration\r\nequal to the game time stored. This is different than regular game speed multipliers in that discharging is not subject\r\nto any modifiers to game speed when it is used, only when it is stored.\r\n<br>\r\n<br>\r\nStoring real time completely stops all production, effectively pausing your game. For every real-time second that\r\npasses, you gain stored real time (modified by some efficiency factor). You can use stored real time in order to\r\namplify a Reality in the Glyphs tab. When you complete the Reality, this uses all of your stored real time at once\r\nin order to attempt to repeat that\r\nexact Reality over and over, giving you all the rewards you would normally get from the repetitions. For example, if\r\nyou have {{#1}} minutes stored and amplify a Reality which has lasted {{#2}} minutes and would\r\ngive {{#3}} RM and {{#4}} Relic Shards, the amplified Reality will give you {{#5}} RM,\r\n{{#6}} Relic Shards, {{#7}} Glyphs (subject to your filtering settings),\r\nand {{#8}} Perk Points.\r\n<br>\r\n<br>\r\nHowever, if your Reality has lasted for less than {{#9}} second, the amplification factor is capped by the\r\namount of seconds stored. For example, if you have {{#10}} seconds stored and amplify a Reality which has\r\nlasted {{#11}} seconds, you will use {{#12}} seconds to simulate {{#13}} Realities.\r\n<br>\r\n<br>\r\nYou can toggle a setting to automatically store offline time as stored real time.\r\n<br>\r\n<br>\r\nTheir first unlock costs {{#14}}\r\nyears of stored game time. It increases the softcap to Tickspeed Upgrades gained from Time Dimensions\r\n(the point at which their cost starts increasing faster)\r\nby {{#15}} Tickspeed Upgrades.\r\n<br>\r\n<br>\r\nAt {{#16}} years of stored game time, you are able\r\nto finally unlock their Reality. The reward for completing The Nameless Ones' Reality is\r\n{{#17}}\r\n<br>\r\n<br>\r\nThe Nameless Ones will not directly unlock the next Celestial.\r\n",
       "to": "无名氏是第三位天神，通过完成“鹿颈长的永恒”（Effarig's Eternity）解锁。 <br> <br> 解锁无名氏后，你会立即获得两个与时间相关的新机制。你可以通过给黑洞充能来储存“游戏时间”，也可以通过主动暂停生产来储存“现实时间”。储存的游戏时间还会作为货币，用于从无名氏处购买解锁内容。 <br> <br> 给黑洞充能会让你获得储存的游戏时间，代价是将游戏速度设为 {{#0}}。游戏实际上是利用你提升的游戏速度来储存游戏时间本身。它的主要用途是为黑洞放电，即消耗你储存的游戏时间，向前跳过一段与所储存游戏时间相等的时长。这与普通的游戏速度倍率不同，因为放电在使用时不受任何游戏速度修正的影响，只有储存时才会受到影响。 <br> <br> 储存现实时间会完全停止所有生产，相当于暂停你的游戏。每经过一秒现实时间，你就会获得储存的现实时间（受某些效率系数修正）。你可以使用储存的现实时间，在符文页签中放大（Amplify）一次现实。当你完成这次现实时，它会一次性使用你所有储存的现实时间，尝试将这次现实原样重复进行多次，并给予你通常从这些重复中获得的所有奖励。例如，如果你储存了 {{#1}} 分钟，并放大一次已持续 {{#2}} 分钟、原本会给予 {{#3}} 现实机器和 {{#4}} 遗迹碎片的现实，那么放大后的现实将给予你 {{#5}} 现实机器、{{#6}} 遗迹碎片、{{#7}} 个符文（取决于你的过滤设置）和 {{#8}} 天赋点。 <br> <br> 然而，如果你的现实持续了不足 {{#9}} 秒，放大倍率将受限于储存的秒数。例如，如果你储存了 {{#10}} 秒，并放大一次已持续 {{#11}} 秒的现实，你将使用 {{#12}} 秒来模拟 {{#13}} 次现实。 <br> <br> 你可以在设置中开启一个选项，自动将离线时间储存为现实时间。 <br> <br> 它们的第一个解锁需要花费 {{#14}} 年储存的游戏时间。它会使从时间维度获得的计数频率升级的软上限（即其价格开始加速上涨的时点）提高 {{#15}} 个计数频率升级。 <br> <br> 当储存的游戏时间达到 {{#16}} 年时，你终于可以解锁它们的现实。完成无名氏的现实的奖励是 {{#17}} <br> <br> 无名氏不会直接解锁下一位天神。",
       "captureTypes": [
         "numeric",
@@ -8490,7 +8831,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "Reality will reset everything except Challenge records and anything under the General header on the\nStatistics tab. The first {{#0}} rows of Achievements are also reset,\nbut you will automatically get one Achievement back every\n{{#1}}. You will also gain Reality Machines based on your Eternity Points, a\nGlyph with a level based on your Eternity Points, Replicanti, and Dilated Time, a Perk Point to spend\non quality of life upgrades, and unlock various upgrades.",
-      "to": "进行现实将重置所有的游戏内容，以下除外：挑战纪录和统计页面中“概况”条目下的内容。\n\n进行现实将重置前 {{#0}} 行的所有成就，但你将每隔 {{#1}} 自动获得一个成就。\n\n现实之后将基于永恒点数获得现实机器，同时获得一个符文。符文的等级基于永恒点数、复制器和膨胀时间计算。你还能获得一个可用于提升游戏体验的复兴点数，并在第一次现实之后解锁大量的现实升级。"
+      "to": "进行现实将重置所有的游戏内容，以下除外：挑战纪录和统计页面中“概况”条目下的内容。\n\n进行现实将重置前 {{#0}} 行的所有成就，但你将每隔 {{#1}} 自动获得一个成就。\n\n现实之后将基于永恒点数获得现实机器，同时获得一个符文。符文的等级基于永恒点数、复制器和膨胀时间计算。你还能获得一个可用于提升游戏体验的复兴点数，并在第一次现实之后解锁大量的现实升级。",
+      "captureTransforms": {
+        "1": "duration"
+      }
     },
     {
       "from": "This panel allows you to define case-sensitive constant values which can be used in place of numbers or Time Study\nimport strings. These definitions are shared across all of your scripts and are limited to a maximum of\n{{#0}} defined constants. Additionally, constant names and values are limited to lengths of\n{{#1}} and {{#2}} characters respectively. Changes made to constants will not apply\nuntil any currently running scripts are restarted.",
@@ -8892,7 +9236,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Whichever Celestial has Remembrance will get {{#0}} Memory Chunk gain. The other\nCelestials will get {{#1}} Memory Chunk gain.",
       "to": "正在追思的天神获得的记忆块 {{#0}}. 其他天神获得的记忆块 {{#1}}."
     },
-{
+    {
       "from": "a <span class=\"c-replicanti-description__accent\">{{#0}}</span>\nmultiplier on all Time Dimensions from a Dilation Upgrade",
       "to": "来自时间膨胀升级的所有时间维度提升 <span class=\"c-replicanti-description__accent\">{{#0}}</span> 倍"
     },
@@ -9073,7 +9417,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Machines gained in excess of {{#0}} will raise the maximum amount of Imaginary Machines\nyou can have.",
       "to": "超过 {{#0}} 的机器将提高你可以拥有的虚幻机器的上限。"
     },
-{
+    {
       "from": "a <span class=\"c-replicanti-description__accent\">{{#0}}</span>\nmultiplier on all Infinity Dimensions",
       "to": "所有无限维度提升 <span class=\"c-replicanti-description__accent\">{{#0}}</span> 倍"
     },
@@ -9503,12 +9847,12 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "除膨胀时间 {{#0}} 外，禁用所有毁灭现实之前的膨胀时间倍增"
     },
     {
-      "from": "Multiplier from \"Buy {{#0}}\" ^{value} and Dimension Boost multiplier ^{value2}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{value} 且维度提升倍率 ^{value2}"
+      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}} and Dimension Boost multiplier ^{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} 且维度提升倍率 ^{{#2}}"
     },
     {
-      "from": "Multiply Dilated Time\n[and Replicanti speed] by\n+{value} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 [和复制速度] +{value}"
+      "from": "Multiply Dilated Time\n[and Replicanti speed] by\n+{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 [和复制速度] +{{#1}}"
     },
     {
       "from": "Use a \"painful\" notation for {{#0}} real-time minutes\nafter doing an Eternity.",
@@ -9533,8 +9877,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Multiply Dilated Time and Replication speed by +{value} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{value}"
+      "from": "Multiply Dilated Time and Replication speed by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
     },
     {
       "from": "The Automator is running at max speed ({{#0}} commands per real-time second).",
@@ -9575,8 +9919,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "未进行{{#0}}，跳转至第 {{#1}} 行（until 循环的开始）"
     },
     {
-      "from": "\"Buy {{#0}}\" multiplier ^{value} [and\nDimension Boost multiplier ^]{value2}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{value} [且\n维度提升倍率 ^]{value2}"
+      "from": "\"Buy {{#0}}\" multiplier ^{{#1}} [and\nDimension Boost multiplier ^]{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}} [且\n维度提升倍率 ^]{{#2}}"
     },
     {
       "from": "Eternity for {{#0}} Eternity Points without completing Eternity Challenge 1",
@@ -9780,8 +10124,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "同时，时间研究 132 使复制速度 {{#0}}"
     },
     {
-      "from": "Increase the bonus from buying {{#0}} Antimatter Dimensions by {value}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 {value}"
+      "from": "Increase the bonus from buying {{#0}} Antimatter Dimensions by {{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 {{#1}}"
     },
     {
       "from": "Nameless prevents the purchase of more than {{#0}} Infinity Dimensions",
@@ -10047,8 +10391,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "每个永恒/现实均从 {{#0}} 无限点数开始"
     },
     {
-      "from": "Dilated Time factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {value})",
-      "to": "符文等级因子中膨胀时间的指数：\n^{{#0}} ➜ ^({{#1}} + {value})"
+      "from": "Dilated Time factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "符文等级因子中膨胀时间的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
     },
     {
       "from": "All Antimatter Dimension multipliers become multiplier{{#0}}",
@@ -10079,8 +10423,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "所有与 {{#0}} 脚本有关的数据已导出到剪贴板"
     },
     {
-      "from": "Multiply Dilated Time gain by\n+{value} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 +{value}"
+      "from": "Multiply Dilated Time gain by\n+{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，\n膨胀时间获取速度 +{{#1}}"
     },
     {
       "from": "Remote Antimatter Galaxy scaling is moved to {{#0}} galaxies",
@@ -10134,8 +10478,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "复制器加成无限维度的倍数计算公式变得更好\n(log2(x){{#0}})+x{{#1}}"
     },
     {
-      "from": "Replicanti factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {value})",
-      "to": "符文等级因子中复制器的指数：\n^{{#0}} ➜ ^({{#1}} + {value})"
+      "from": "Replicanti factor for Glyph level:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "符文等级因子中复制器的指数：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
     },
     {
       "from": "You gain Replicanti {{#0}} times faster under {{#1}} Replicanti.",
@@ -10217,7 +10561,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "After unlocking Dilation, gain {{#0}} Tachyon Particles.",
       "to": "解锁时间膨胀后，立刻获得 {{#0}} 超光速粒子"
     },
-{
+    {
       "from": "Approximately {{#0}} remaining until Infinite Replicanti",
       "to": "距离复制器达到无限还需约 {{#0}}",
       "captureTransforms": {
@@ -10265,8 +10609,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "Infinity Power conversion rate:\n^{{#0}}\n➜ ^({{#1}} + {value})",
-      "to": "无限之力加成效果：\n^{{#0}} ➜ ^({{#1}} + {value})"
+      "from": "Infinity Power conversion rate:\n^{{#0}}\n➜ ^({{#1}} + {{#2}})",
+      "to": "无限之力加成效果：\n^{{#0}} ➜ ^({{#1}} + {{#2}})"
     },
     {
       "from": "{{#0}} bigger multiplier when buying 8th Time Dimension",
@@ -10483,8 +10827,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "在 {{#0}} 秒内完成莱特拉的现实"
     },
     {
-      "from": "Buy {{#0}} mult. ^{value}, Dimboost mult. ^{value2}",
-      "to": "购买 {{#0}} 个维度的倍率^{value}，维度提升倍率^{value2}"
+      "from": "Buy {{#0}} mult. ^{{#1}}, Dimboost mult. ^{{#2}}",
+      "to": "购买 {{#0}} 个维度的倍率^{{#1}}，维度提升倍率^{{#2}}"
     },
     {
       "from": "Get {{#0}} Infinity Points in Eternity Challenge 7.",
@@ -10637,7 +10981,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "You are about to enter Infinity Challenge {{#0}}",
       "to": "你将要进入无限挑战 {{#0}}"
     },
-{
+    {
       "from": "You are gaining a Replicanti Galaxy every {{#0}}",
       "to": "你每隔 {{#0}} 获得一个复制器星系",
       "captureTransforms": {
@@ -10672,8 +11016,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "{{#0}} 不能作为指令的一部分，请移除它们"
     },
     {
-      "from": "×DT and repl. by +{value} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{value}"
+      "from": "×DT and repl. by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 [和复制速度] +{{#1}}"
     },
     {
       "from": "ADs produce {{#0}} faster per Tickspeed upgrade",
@@ -10721,8 +11065,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "完成此层级的最快用时为 {{#0}}."
     },
     {
-      "from": "Antimatter production:\n{{#0}}^x ➜ {{#1}}^(x^{value})",
-      "to": "反物质产量： {{#0}}^x ➜ {{#1}}^(x^{value})"
+      "from": "Antimatter production:\n{{#0}}^x ➜ {{#1}}^(x^{{#2}})",
+      "to": "反物质产量： {{#0}}^x ➜ {{#1}}^(x^{{#2}})"
     },
     {
       "from": "Continuing after WAIT\n({{#0}} is true, after {{#1}})",
@@ -10765,7 +11109,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
         "numeric"
       ]
     },
-{
+    {
       "from": "At Infinite Replicanti (normally takes\n{{#0}})",
       "to": "达到无限复制器（通常需要 {{#0}}）",
       "captureTransforms": {
@@ -10927,8 +11271,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "{{#0}}<br>检查控制台以查看更多详情"
     },
     {
-      "from": "Bonus from buying {{#0}} Dimensions ^{value}",
-      "to": "购买 {{#0}}个反物质维度的加成^{value}"
+      "from": "Bonus from buying {{#0}} Dimensions ^{{#1}}",
+      "to": "购买 {{#0}}个反物质维度的加成^{{#1}}"
     },
     {
       "from": "Buy 10 Dimension purchase multiplier: {{#0}}",
@@ -11077,7 +11421,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Game saved (slot {{#0}}) to cloud as user {{#1}}",
       "to": "已将存档槽 {{#0}} 以用户 {{#1}} 的身份保存至云端"
     },
-{
+    {
       "from": "{{#0}} remaining until Infinite Replicanti",
       "to": "距离复制器达到无限还有 {{#0}}",
       "captureTransforms": {
@@ -11479,14 +11823,14 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Get more than {{#0}} ticks per second.",
       "to": "计数频率超过 {{#0}} 每秒。"
     },
-{
+    {
       "from": "Inside this Eternity Challenge, {{#0}}",
       "to": "进入这个挑战后，{{#0}}",
       "captureTransforms": {
         "0": "translate"
       }
     },
-{
+    {
       "from": "Inside this Infinity Challenge, {{#0}}",
       "to": "进入这个挑战后，{{#0}}",
       "captureTransforms": {
@@ -11574,8 +11918,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       ]
     },
     {
-      "from": "×DT by +{value} per {{#0}} replicanti",
-      "to": "每 {{#0}} 复制器，膨胀时间获取速度 +{value}"
+      "from": "×DT by +{{#1}} per {{#0}} replicanti",
+      "to": "每 {{#0}} 复制器，膨胀时间获取速度 +{{#1}}"
     },
     {
       "from": "Black Hole power increased by {{#0}}.",
@@ -11594,12 +11938,12 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "无限维度的加成 {{#0}}"
     },
     {
-      "from": "Multiplier from \"Buy {{#0}}\" ^{value}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ^{value}"
+      "from": "Multiplier from \"Buy {{#0}}\" ^{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ^{{#1}}"
     },
     {
-      "from": "Multiplier from \"Buy {{#0}}\" ×{value}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ×{value}"
+      "from": "Multiplier from \"Buy {{#0}}\" ×{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
     },
     {
       "from": "Relic Shard gain is multiplied {{#0}}",
@@ -11709,7 +12053,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Requirement: {{#0}} Eternity Points{{#1}}",
       "to": "解锁条件：{{#0}} 永恒点数{{#1}}"
     },
-{
+    {
       "from": "You are getting {{#0}} {{#1}} per second.",
       "to": "你每秒获得 {{#0}} 个{{#1}}。",
       "captureTransforms": {
@@ -12130,8 +12474,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "<b {{#0}}>通常是安全的</b>"
     },
     {
-      "from": "AD \"Buy {{#0}}\" mult. ×{value}",
-      "to": "购买 {{#0}} 个反物质维度的倍率 ×{value}"
+      "from": "AD \"Buy {{#0}}\" mult. ×{{#1}}",
+      "to": "购买 {{#0}} 个反物质维度的倍率 ×{{#1}}"
     },
     {
       "from": "Antimatter_Dimensions.mp{{#0}}",
@@ -12233,7 +12577,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Infinity Upgrades (AD {{#0}})",
       "to": "无限升级（第 {{#0}} 维）"
     },
-{
+    {
       "from": "Inside this Challenge, {{#0}}",
       "to": "进入这个挑战后，{{#0}}",
       "captureTransforms": {
@@ -12594,7 +12938,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Unlock requirement: {{#0}}",
       "to": "解锁要求：{{#0}}"
     },
-{
+    {
       "from": "You can hold Shift {{#0}}.",
       "to": "你可以按住 Shift 键{{#0}}.",
       "captureTransforms": {
@@ -12661,8 +13005,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "to": "自动机日志上限：{{#0}}"
     },
     {
-      "from": "Buy {{#0}} mult. ^{value}",
-      "to": "购买 {{#0}} 个维度的倍率 ^{value}"
+      "from": "Buy {{#0}} mult. ^{{#1}}",
+      "to": "购买 {{#0}} 个维度的倍率 ^{{#1}}"
     },
     {
       "from": "Eternity Challenge {{#0}}",
@@ -12998,7 +13342,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
       "from": "Update rate: {{#0}} ms",
       "to": "刷新率：{{#0}} 毫秒"
     },
-{
+    {
       "from": "Will trigger in {{#0}}",
       "to": "将在 {{#0}} 后触发",
       "captureTransforms": {
