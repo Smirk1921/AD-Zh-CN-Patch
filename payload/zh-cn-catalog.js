@@ -44,9 +44,11 @@
  * combined "Machines gained: ... (Next at ...)", separate "Eternities"
  * node, Perk Point tooltip, Mouseover/Void nodes, duration transforms for
  * the Black Hole playtime and fastest-Reality rules.
+ * Local hotfix (round 15, 2026-12-17): add the duration capture transform to
+ * the 'While you were away for ...' line.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.11",
+  "patchVersion": "0.3.12",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -12094,7 +12096,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "While you were away for {{#0}}:",
-      "to": "在你离开的 {{#0}} 里："
+      "to": "在你离开的 {{#0}} 里：",
+      "captureTransforms": {
+        "0": "duration"
+      }
     },
     {
       "from": "Glyph level: {{#0}} ({{#1}} to next)",
