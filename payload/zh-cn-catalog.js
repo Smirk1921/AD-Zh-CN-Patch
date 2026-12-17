@@ -36,9 +36,13 @@
  * <n> Dilated Time" lines, EnterDilation/ExitDilation modals, tachyon
  * panel + galaxy countdown, tachyon gain hints, galaxyThreshold arrow and
  * dilationPenalty description, and the bare "Next" wording.
+ * Local hotfix (round 13, 2026-12-17): Reality upgrade templates + cost,
+ * Reality Machines "(Next at EP)", glyph inventory protected slots and
+ * auto-sort mode, Perks tab points/layout/physics, requirement and
+ * achievement-progress lines, achievements multiplier header.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.9",
+  "patchVersion": "0.3.10",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -61,6 +65,8 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "runtimeEquivalentPatternsSkipped": 5
   },
   "exact": {
+    "Perk Points.": "复兴点数。",
+    "Perk Point.": "复兴点数。",
     "Enter": "进入",
     "Tachyon Particles.": "超光速粒子。",
     "Tachyon Particle.": "超光速粒子。",
@@ -5820,6 +5826,115 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "V": "薇"
   },
   "patterns": [
+    {
+      "from": "You gain Dilated Time {{#0}} times faster",
+      "to": "膨胀时间获取速度提高 {{#0}} 倍",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "You gain {{#0}} times more Eternities",
+      "to": "获得的永恒次数提高 {{#0}} 倍",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "You gain {{#0}} times more Tachyon Particles",
+      "to": "获得的超光速粒子提高 {{#0}} 倍",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "You gain {{#0}} times more Infinities",
+      "to": "获得的无限次数提高 {{#0}} 倍",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "Cost: {{#0}} Reality Machine",
+      "to": "费用：{{#0}} 现实机器",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "(Next at {{#0}} EP)",
+      "to": "（下一台需 {{#0}} 永恒点数）",
+      "captureTypes": [
+        "numeric"
+      ]
+    },
+    {
+      "from": "Protected Slots: ({{#0}} rows)",
+      "to": "保护槽位：（{{#0}} 行）",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "Protected Slots: ({{#0}} row)",
+      "to": "保护槽位：（{{#0}} 行）",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "Auto-sort Mode: {{#0}}",
+      "to": "自动排序模式：{{#0}}",
+      "captureTypes": [
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate"
+      }
+    },
+    {
+      "from": "Every completed row of purchased upgrades increases your Glyph level by {{#0}}.",
+      "to": "每完成一整行已购买的升级，你的符文等级提高 {{#0}}。",
+      "captureTypes": [
+        "integer"
+      ]
+    },
+    {
+      "from": "Perk Layout: {{#0}}",
+      "to": "复兴布局：{{#0}}",
+      "captureTypes": [
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate"
+      }
+    },
+    {
+      "from": "Physics: {{#0}}",
+      "to": "物理效果：{{#0}}",
+      "captureTypes": [
+        "text"
+      ],
+      "captureTransforms": {
+        "0": "translate"
+      }
+    },
+    {
+      "from": "Have {{#0}} Eternity Points without purchasing the {{#1}} Eternity Point upgrade",
+      "to": "在不购买 {{#1}} 永恒点数升级的情况下拥有 {{#0}} 永恒点数"
+    },
+    {
+      "from": "Complete your first Infinity with at most {{#0}} Antimatter Galaxy",
+      "to": "在至多 {{#0}} 个反物质星系下完成第一次无限"
+    },
+    {
+      "from": "{{#0}}/{{#1}} Eternities (+{{#2}} AP)",
+      "to": "{{#0}}/{{#1}} 永恒次数（+{{#2}} AP）"
+    },
+    {
+      "from": "Antimatter, Infinity, and Time Dimensions: {{#0}}",
+      "to": "反物质、无限与时间维度：{{#0}}"
+    },
     {
       "from": "Cost: {{#0}} Dilated Time",
       "to": "费用：{{#0}} 膨胀时间",
