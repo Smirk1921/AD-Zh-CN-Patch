@@ -53,9 +53,11 @@
  * rules behind curated rules (stop them shadowing specific sentences),
  * exact glyph tooltip names, Total Antimatter requirement rules, and
  * Normal Challenge display-name exacts.
+ * Local hotfix (round 18, 2026-12-20): EC5 time study 42 description and
+ * the 2-/1-dimension achievement multiplier header variants.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.14",
+  "patchVersion": "0.3.15",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -5808,6 +5810,26 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "V": "薇"
   },
   "patterns": [
+    {
+      "from": "Antimatter Galaxy requirement increases by {{#0}} 8th Dimensions instead of {{#1}}",
+      "to": "反物质星系的需求增加 {{#0}} 个第八维度，而不是 {{#1}} 个",
+      "captureTypes": [
+        "numeric",
+        "numeric"
+      ]
+    },
+    {
+      "from": "Antimatter and Infinity Dimensions: {{#0}}",
+      "to": "反物质与无限维度：{{#0}}"
+    },
+    {
+      "from": "Antimatter and Time Dimensions: {{#0}}",
+      "to": "反物质与时间维度：{{#0}}"
+    },
+    {
+      "from": "Antimatter Dimensions: {{#0}}",
+      "to": "反物质维度：{{#0}}"
+    },
     {
       "from": "Requirement: {{#0}} Total Antimatter this Eternity",
       "to": "解锁条件：本永恒内总反物质达到 {{#0}}",
