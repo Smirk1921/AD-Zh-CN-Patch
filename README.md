@@ -1,6 +1,6 @@
 # 《反物质维度》简体中文汉化补丁（0.3.15 社区热修版）
 
-这是适用于 Steam Windows 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
+这是适用于 Steam 版《Antimatter Dimensions》（游戏版本 11.5，Build 16370635）的便携简体中文汉化补丁。
 
 本仓库在上游 0.3.2 补丁的基础上，对遗漏翻译做了一次系统性的整理与修复（详见下文[本仓库的工作](#本仓库的工作)）。补丁包含中文文本、中文字体和安装/卸载工具；无需安装 Node.js、Python 或其他软件，也不需要联网。
 
@@ -69,40 +69,48 @@ Steam 版的汉化并不只有本仓库，按谱系区分：
 ## 安装
 
 1. 完全退出游戏。
-2. 可先用 PowerShell 运行 `Get-FileHash .\AD-Zh-CN-Patch.zip -Algorithm SHA256`，并与 Release 页面提供的 SHA-256 值比较。
+2. 可先核对压缩包 SHA-256（Windows：`Get-FileHash .\AD-Zh-CN-Patch.zip -Algorithm SHA256`；Linux：`sha256sum AD-Zh-CN-Patch.zip`），并与 Release 页面提供的值比较。
 3. 解压整个汉化包，不能直接在压缩包内运行。
-4. 双击 `Install-Chinese.cmd`。
+4. Windows 双击 `Install-Chinese.cmd`；Linux / SteamOS 运行 `./Patch.sh`。
 5. 看到安装成功提示后，从 Steam 启动游戏。
 
-安装器会读取 Steam 的库配置，因此游戏安装在默认目录、其他磁盘或自定义 Steam 库时都无需修改脚本。只找到一份受支持的游戏时，安装器会直接显示该目录并请你确认；未找到或找到多份时，会打开目录选择窗口，请选择包含 `Antimatter Dimensions.exe` 的游戏目录。游戏目录没有写入权限时，Windows 才会弹出管理员授权窗口。
+安装器会读取 Steam 的库配置，因此游戏安装在默认目录、其他磁盘或自定义 Steam 库时都无需修改脚本。只找到一份受支持的游戏时，安装器会直接显示该目录并请你确认；未找到或找到多份时，会提示选择包含 `Antimatter Dimensions.exe` 的游戏目录。游戏目录没有写入权限时，才会请求管理员权限（Windows 管理员授权窗口 / Linux `sudo`）。
 
-便携版 Steam 未登记在 Windows 中时，可以把 Steam 根目录（其下应有 `steamapps` 文件夹）拖到 `Install-Chinese.cmd` 上。也可以拖入下列任一位置：
+便携版或非常规路径的 Steam 未被自动发现时，Windows 可将 Steam 根目录（其下应有 `steamapps` 文件夹）拖到 `Install-Chinese.cmd` 上，Linux 可作为参数传给 `./Patch.sh`。也支持传入下列任一位置：
 
 - 《反物质维度》游戏目录；
 - `Antimatter Dimensions.exe`；
-- 游戏目录下的 `resources` 文件夹或 `resources\app.asar`；
-- Steam 库根目录、其 `steamapps` 文件夹或 `steamapps\common` 文件夹。
+- 游戏目录下的 `resources` 文件夹或 `resources/app.asar`；
+- Steam 库根目录、其 `steamapps` 文件夹或 `steamapps/common` 文件夹。
 
-一次只能拖入一个位置。安装器仍会校验 Steam App ID、Build ID、游戏版本和 `app.asar` 哈希；路径正确但版本不受支持时，不会强行安装。
+一次只能指定一个位置。安装器仍会校验 Steam App ID、Build ID、游戏版本和 `app.asar` 哈希；路径正确但版本不受支持时，不会强行安装。
 
-如果希望通过命令行指定位置，可在汉化包目录打开 PowerShell：
+如果希望通过命令行指定位置，可在汉化包目录打开 PowerShell (Windows) / Bash (Linux / SteamOS)：
 
 ```powershell
+# Windows (PowerShell)
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Patch.ps1 -Action Install -GameRoot "D:\SteamLibrary\steamapps\common\Antimatter Dimensions"
 ```
 
-同一 Windows 用户一次只管理一份游戏副本。电脑中有多份《反物质维度》时，请在目录选择窗口中明确选择目标。
+```bash
+# Linux / SteamOS
+./Patch.sh install "/path/to/SteamLibrary/steamapps/common/Antimatter Dimensions"
+./Patch.sh install --steam-root "/path/to/Steam"
+```
+
+同一用户一次只管理一份游戏副本。电脑中有多份《反物质维度》时，请在提示中明确选择目标。
 
 ## 检查与卸载
 
-- 双击 `Check-Patch.cmd`：只读检查当前状态，不修改游戏文件。
-- 双击 `Uninstall-Chinese.cmd`：校验备份后恢复原版文件。
-- 检查或卸载时，也可将游戏目录、游戏 EXE、`resources\app.asar` 或 Steam 库根目录拖到对应的 `.cmd` 文件上。
+- 只读检查当前状态：Windows 双击 `Check-Patch.cmd`；Linux 运行 `./Patch.sh check`。
+- 校验备份并恢复原版：Windows 双击 `Uninstall-Chinese.cmd`；Linux 运行 `./Patch.sh uninstall`。
+- 检查或卸载时，同样支持将游戏目录、游戏 EXE、`resources/app.asar` 或 Steam 库根目录拖到对应 `.cmd` 文件上，或作为参数传给 `./Patch.sh`。
 
 原版备份和安装状态保存在：
 
 ```text
-%LOCALAPPDATA%\AntimatterDimensionsZhPatch
+Windows: %LOCALAPPDATA%\AntimatterDimensionsZhPatch
+Linux:   ${XDG_DATA_HOME:-~/.local/share}/AntimatterDimensionsZhPatch
 ```
 
 备份不放在游戏目录内，因此 Steam 验证文件、覆盖安装或删除汉化包后仍可用于卸载。卸载器只会恢复它亲自安装且哈希完全匹配的文件，不会覆盖未知版本。
