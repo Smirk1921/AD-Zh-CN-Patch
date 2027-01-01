@@ -57,7 +57,7 @@
  * the 2-/1-dimension achievement multiplier header variants.
 */
 globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
-  "patchVersion": "0.3.15",
+  "patchVersion": "0.3.16",
   "locale": "zh-CN",
   "stats": {
     "matchedFiles": 674,
@@ -65,9 +65,9 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "parseErrors": 0,
     "alignedScriptPairs": 4283,
     "alignedTemplatePairs": 932,
-    "exactEntries": 4816,
-    "patternEntries": 1084,
-    "fragmentEntries": 17,
+    "exactEntries": 5722,
+    "patternEntries": 1558,
+    "fragmentEntries": 32,
     "newsOnlyExactEntries": 1412,
     "newsOnlyPatternEntries": 57,
     "conflictsSkipped": 75,
@@ -5481,7 +5481,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     "Huggable": "拥抱",
     "Impurity": "杂质",
     "inactive": "不激活",
-    "Inactive": "已禁用",
+    "Inactive": "未激活",
     "Infinite": "无限",
     "Infinity": "无限",
     "Interval": "间隔",
@@ -7070,12 +7070,49 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "Active as long as neither of the other offline milestones ({{#0}} or {{#1}}) are also active",
-      "to": "只要另外两个离线里程碑（{{#0}} 或 {{#1}}）未同时生效，本里程碑即可生效",
+      "to": "仅当另外两个离线里程碑（{{#0}} 和 {{#1}}）均未生效时，本里程碑才会生效",
       "captureTypes": [
         "integer",
         "integer"
       ]
     },
+    {
+      "from": "You have unlocked {{#0}} Alchemy Resource.",
+      "to": "你已解锁 {{#0}} 种炼金资源。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "You have unlocked {{#0}} Alchemy Resources.",
+      "to": "你已解锁 {{#0}} 种炼金资源。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "You have unlocked {{#0}} Triad Study.",
+      "to": "你已解锁 {{#0}} 项三元研究。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "You have unlocked {{#0}} Triad Studies.",
+      "to": "你已解锁 {{#0}} 项三元研究。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "You have completed {{#0}} speedrun prior to this playthrough.",
+      "to": "在本次游玩之前，你已经完成了 {{#0}} 次速通。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "You have completed {{#0}} speedruns prior to this playthrough.",
+      "to": "在本次游玩之前，你已经完成了 {{#0}} 次速通。",
+      "captureTypes": ["integer"]
+    },
+    {
+      "from": "Reach {{#0}} / {{#1}} completions in {{#2}}.",
+      "to": "在 {{#2}} 中达到 {{#0}} / {{#1}} 次完成。",
+      "captureTypes": ["numeric", "numeric", "text"],
+      "captureTransforms": {"2": "translate"}
+    },
+
     {
       "from": "-{{#0}} ({{#1}} total)",
       "to": "-{{#0}}（{{#1}} 总计）",
@@ -8611,7 +8648,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": "Active as long as neither of the other offline milestones\n({{#0}} or {{#1}}) are also active",
-      "to": "只要另外两个离线里程碑（{{#0}} 或 {{#1}}）均未激活，此效果即生效。"
+      "to": "仅当另外两个离线里程碑（{{#0}} 和 {{#1}}）均未生效时，此效果才会生效。"
     },
     {
       "from": "Use the definition panel to define {{#0}} in order to reference it, or check for typos",
@@ -12768,7 +12805,10 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     },
     {
       "from": " Your current input will be {{#0}} the number ",
-      "to": "你当前的输入将{{#0}}数字 "
+      "to": "你当前的输入将{{#0}}数字 " ,
+      "captureTransforms": {
+        "0": "translate"
+      }
     },
     {
       "from": " The \"{{#0}}\" Set contains the following {{#1}}: ",
@@ -13166,6 +13206,7 @@ globalThis.__AD_ZH_CN_CATALOG__ = Object.freeze({
     {
       "from": "You have unlocked V-Achievement\r\n        '{{#0}}' tier {{#1}}",
       "to": "你已解锁薇成就“{{#0}}”第 {{#1}} 层",
+      "captureTransforms": {"0": "translate"},
       "captureTypes": [
         null,
         "numeric"

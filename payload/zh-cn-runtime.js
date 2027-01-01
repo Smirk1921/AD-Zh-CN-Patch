@@ -46,6 +46,12 @@
     return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
   }
 
+  function isProtectedString(value) {
+    return /(?:https?|ftp):\/\//iu.test(value) ||
+      /\bAntimatterDimensions(?:Savefile|Automator)[A-Za-z0-9]*\b/u.test(value) ||
+      /(?:^|[\s"'])(?:[A-Za-z]:\\|\.\.?[\\/]|~[\\/])/u.test(value);
+  }
+
   function splitTemplate(template) {
     const captures = [];
     const segments = [];
@@ -82,6 +88,7 @@
       structured: /<[^>]+>/u.test(template),
       captureOrderPreserved: captures.length === replacementCaptures.length &&
         captures.every((capture, index) => capture === replacementCaptures[index]),
+      specificity: segments.reduce((total, segment) => total + segment.trim().length, 0),
       priority
     };
   }
@@ -136,13 +143,18 @@
     if (!targetPatternBuckets.has(rule.bucketKey)) targetPatternBuckets.set(rule.bucketKey, []);
     targetPatternBuckets.get(rule.bucketKey).push(rule);
   }
-  const fragmentRules = catalogue.fragments
-    .filter(rule => rule.from && rule.to)
-    .sort((left, right) => right.from.length - left.from.length)
-    .map(rule => ({
-      expression: new RegExp(escapeRegularExpression(rule.from), "giu"),
-      replacement: rule.to
-    }));
+    const fragmentRules = catalogue.fragments
+      .filter(rule => rule.from && rule.to)
+      .sort((left, right) => right.from.length - left.from.length)
+      .map(rule => ({
+        expression: new RegExp(
+          /[A-Za-z0-9]$/u.test(rule.from) && /^[A-Za-z0-9]/u.test(rule.to)
+            ? `\\b${escapeRegularExpression(rule.from)}\\b`
+            : escapeRegularExpression(rule.from),
+          "giu"
+        ),
+        replacement: rule.to
+      }));
   const translatedStructuredHtml = new WeakMap();
 
   const DURATION_UNITS = new Map([
@@ -605,7 +617,7 @@
     }
     return [...candidates]
       .filter(rule => !structuredOnly || rule.structured)
-      .sort((left, right) => left.priority - right.priority);
+      .sort((left, right) => right.specificity - left.specificity || left.priority - right.priority);
   }
 
   function isKnownTranslatedTarget(value) {
@@ -625,10 +637,9 @@
     const normalized = canonicalForMatching(core);
     const normalizedSource = canonicalSource(core);
     if (!allowNewsOnly && newsOnlyCanonical.has(normalizedSource)) return core;
-    const direct = catalogue.exact[core];
-    if (direct !== undefined) {
+    if (Object.prototype.hasOwnProperty.call(catalogue.exact, core)) {
       counters.exact += 1;
-      return direct;
+      return catalogue.exact[core];
     }
 
     const normalizedExact = canonicalExact.get(normalizedSource);
@@ -667,7 +678,9 @@
 
     // Fragment replacement is intentionally a final fallback. It handles
     // dynamic labels such as "1e400 Infinity Points" while exact and template
-    // translations retain priority for complete sentences.
+    // translations retain priority for complete sentences. Protocol strings,
+    // URLs, paths and save/export identifiers are never fragment-translated.
+    if (isProtectedString(core)) return core;
     let fragmented = core;
     for (const rule of fragmentRules) fragmented = fragmented.replace(rule.expression, rule.replacement);
     if (fragmented !== core) {
@@ -993,8 +1006,9 @@
   }
 
   function translateStructuredHtml(element) {
-    if (isExcluded(element) || !element.childElementCount || typeof element.innerHTML !== "string") return false;
+    if (isExcluded(element) || !element.childElementCount) return false;
     const original = element.innerHTML;
+    if (typeof original !== "string") return false;
     const previous = translatedStructuredHtml.get(element);
     if (previous !== undefined) {
       if (previous === original) return true;
@@ -1075,7 +1089,10 @@
       return true;
     });
     pending.clear();
-    for (const node of nodes) translateSubtree(node);
+    for (const node of nodes) {
+      if (!node.isConnected && node !== document.documentElement) continue;
+      translateSubtree(node);
+    }
   }
 
   function schedule(node) {

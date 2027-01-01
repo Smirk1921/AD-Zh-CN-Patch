@@ -25,12 +25,15 @@ $Script:PatchDirectory = Split-Path -Parent $Script:ScriptPath
 $Script:ManifestPath = Join-Path $Script:PatchDirectory "patch-manifest.json"
 $Script:StateDirectory = Join-Path $env:LOCALAPPDATA "AntimatterDimensionsZhPatch"
 $Script:StatePath = Join-Path $Script:StateDirectory "state.json"
+$Script:PendingPath = Join-Path $Script:StateDirectory "pending.json"
+$Script:LockPath = Join-Path $Script:StateDirectory "operation.lock"
+$Script:OperationLockOwned = $false
 $Script:AdditionalSteamRoots = @($SteamRoot)
 # Bump both lines together with patch-manifest.json whenever the payload changes.
 # SupportedManifestVersion is the version this script ships with; the upgrade
 # list is every earlier released version whose install can be rebuilt safely.
-$Script:SupportedManifestVersion = "0.3.15"
-$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6", "0.3.7", "0.3.8", "0.3.9", "0.3.10", "0.3.11", "0.3.12", "0.3.13", "0.3.14")
+$Script:SupportedManifestVersion = "0.3.16"
+$Script:CompatibleUpgradeVersions = @("0.1.0", "0.1.1", "0.2.0", "0.2.1", "0.2.2", "0.2.3", "0.2.4", "0.2.5", "0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.3.0", "0.3.1", "0.3.2", "0.3.3", "0.3.4", "0.3.5", "0.3.6", "0.3.7", "0.3.8", "0.3.9", "0.3.10", "0.3.11", "0.3.12", "0.3.13", "0.3.14", "0.3.15")
 
 function Write-Step {
     param([string]$Message)
@@ -128,6 +131,48 @@ function Get-ExistingState {
     }
     catch {
         throw "Patch state is unreadable at $Script:StatePath. Refusing to guess: $($_.Exception.Message)"
+    }
+}
+
+function Get-PendingOperation {
+    if (-not (Test-Path -LiteralPath $Script:PendingPath -PathType Leaf)) { return $null }
+    try {
+        return Read-JsonFile -Path $Script:PendingPath
+    }
+    catch {
+        throw "Patch recovery record is unreadable at $Script:PendingPath. Refusing to guess: $($_.Exception.Message)"
+    }
+}
+
+function Enter-PatchOperation {
+    if (-not (Test-Path -LiteralPath $Script:StateDirectory -PathType Container)) {
+        New-Item -ItemType Directory -Path $Script:StateDirectory -Force | Out-Null
+    }
+    try {
+        $stream = [IO.File]::Open($Script:LockPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        $stream.Dispose()
+        $Script:OperationLockOwned = $true
+    }
+    catch {
+        throw "Another patch operation is already running, or its lock was left behind: $Script:LockPath"
+    }
+}
+
+function Exit-PatchOperation {
+    if ($Script:OperationLockOwned -and (Test-Path -LiteralPath $Script:LockPath -PathType Leaf)) {
+        Remove-Item -LiteralPath $Script:LockPath -Force
+        $Script:OperationLockOwned = $false
+    }
+}
+
+function Write-PendingOperation {
+    param([Parameter(Mandatory = $true)][object]$Value)
+    Write-JsonFileAtomic -Value $Value -Path $Script:PendingPath
+}
+
+function Clear-PendingOperation {
+    if (Test-Path -LiteralPath $Script:PendingPath -PathType Leaf) {
+        Remove-Item -LiteralPath $Script:PendingPath -Force
     }
 }
 
@@ -569,6 +614,7 @@ function Get-ThirdPartyPatchKind {
     param([Parameter(Mandatory = $true)][string]$AsarPath)
     try {
         $header = Read-AsarHeader -Path $AsarPath
+        $holdKeys = Get-HoldKeysFingerprint -AsarPath $AsarPath
         foreach ($own in @("AppFiles/js/zh-cn-catalog.js", "AppFiles/js/zh-cn-runtime.js",
                 "AppFiles/stylesheets/fonts/LXGWWenKai-Medium.ttf")) {
             if (Get-AsarEntry -Tree $header.Tree -ArchivePath $own) { return $null }
@@ -615,6 +661,47 @@ function Get-ForeignBackupFiles {
     return ,$found.ToArray()
 }
 
+function Get-HoldKeysFingerprint {
+    param([Parameter(Mandatory = $true)][string]$AsarPath)
+    try {
+        $header = Read-AsarHeader -Path $AsarPath
+        $required = @(
+            "AppFiles/js/hold-keys-main.js",
+            "AppFiles/js/hold-keys.js",
+            "AppFiles/stylesheets/hold-keys.css"
+        )
+        foreach ($path in $required) {
+            if (-not (Get-AsarEntry -Tree $header.Tree -ArchivePath $path)) { return $null }
+        }
+        $indexBytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath "AppFiles/index.html"
+        $indexText = (New-Object Text.UTF8Encoding($false)).GetString($indexBytes)
+        $marker = [regex]::Match($indexText, 'AD-HOLDKEYS-MOD:[0-9.]+', [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+        if (-not $marker.Success -or $indexText -notmatch 'src="js/hold-keys\.js"' -or
+            $indexText -notmatch 'href="stylesheets/hold-keys\.css"') { return $null }
+        $compat = @($Script:Manifest.compat.holdKeys | Where-Object { [string]$_.marker -eq $marker.Value })
+        if ($compat.Count -ne 1) { return $null }
+        $mainBytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath "main.js"
+        if ((Get-BytesSha256 -Bytes $mainBytes) -ne ([string]$compat[0].mainSha256).ToUpperInvariant()) { return $null }
+        $entries = @{}
+        foreach ($path in $required) {
+            $bytes = Read-AsarFileBytes -ArchivePath $AsarPath -Header $header -InternalPath $path
+            $expected = [string]$compat[0].payload.$path
+            if ((Get-BytesSha256 -Bytes $bytes) -ne $expected.ToUpperInvariant()) { return $null }
+            $entries[$path] = $bytes
+        }
+        return [pscustomobject]@{
+            Marker = $marker.Value
+            Header = $header
+            IndexText = $indexText
+            MainBytes = $mainBytes
+            Entries = $entries
+            ScriptTag = '<!-- ' + $marker.Value + ' -->' + "`n" + '<script defer src="js/hold-keys.js"></script>'
+            StyleTag = '<link rel="stylesheet" type="text/css" href="stylesheets/hold-keys.css">'
+        }
+    }
+    catch { return $null }
+}
+
 function Get-PreservedScriptTags {
     # Keep <script src> tags a player added to the active index.html (chart
     # plugins and similar) when the archive is rebuilt from the original copy.
@@ -659,7 +746,9 @@ function Assert-PayloadIntegrity {
 function Build-PatchedIndex {
     param(
         [Parameter(Mandatory = $true)][byte[]]$OriginalBytes,
-        [string[]]$ExtraScriptTags = @()
+        [string[]]$ExtraScriptTags = @(),
+        [string[]]$ExtraStyleTags = @(),
+        [switch]$IncludeChinesePatch
     )
     $encoding = New-Object Text.UTF8Encoding($false)
     $html = $encoding.GetString($OriginalBytes)
@@ -669,23 +758,30 @@ function Build-PatchedIndex {
     if (-not $html.Contains('<html lang="en">') -or -not $html.Contains('<title>Antimatter Dimensions</title>')) {
         throw "The source index layout is not the supported build."
     }
-    $html = $html.Replace('<html lang="en">', '<html lang="zh-CN">')
-    # Keep this source file ASCII so Windows PowerShell 5.1 can parse it on
-    # every system locale. The UTF-8 runtime sets the visible Chinese title.
-    $html = $html.Replace('<title>Antimatter Dimensions</title>', '<title>Antimatter Dimensions (Zh-CN)</title>')
-    $styleTag = '  <link rel="stylesheet" type="text/css" href="stylesheets/zh-cn.css">' + "`n"
-    $html = $html.Replace('</head>', $styleTag + '</head>')
     $scriptAnchor = '<script defer src="js/app.js"></script>'
     if (-not $html.Contains($scriptAnchor)) { throw "The game script anchor was not found in index.html." }
-    $injection = $scriptAnchor + "`n" +
-        '  <!-- ' + [string]$Script:Manifest.indexMarker + ' -->' + "`n" +
-        '  <script defer src="js/zh-cn-catalog.js"></script>' + "`n" +
-        '  <script defer src="js/zh-cn-runtime.js"></script>'
+    $injection = $scriptAnchor
+    if ($IncludeChinesePatch) {
+        $html = $html.Replace('<html lang="en">', '<html lang="zh-CN">')
+        # Keep this source file ASCII so Windows PowerShell 5.1 can parse it on
+        # every system locale. The UTF-8 runtime sets the visible Chinese title.
+        $html = $html.Replace('<title>Antimatter Dimensions</title>', '<title>Antimatter Dimensions (Zh-CN)</title>')
+        $styleTag = '  <link rel="stylesheet" type="text/css" href="stylesheets/zh-cn.css">' + "`n"
+        $html = $html.Replace('</head>', $styleTag + '</head>')
+        $injection += "`n" +
+            '  <!-- ' + [string]$Script:Manifest.indexMarker + ' -->' + "`n" +
+            '  <script defer src="js/zh-cn-catalog.js"></script>' + "`n" +
+            '  <script defer src="js/zh-cn-runtime.js"></script>'
+    }
     foreach ($tag in $ExtraScriptTags) {
         if ([string]::IsNullOrWhiteSpace($tag)) { continue }
         $injection += "`n  " + $tag.Trim()
     }
     $html = $html.Replace($scriptAnchor, $injection)
+    foreach ($tag in $ExtraStyleTags) {
+        if ([string]::IsNullOrWhiteSpace($tag)) { continue }
+        $html = $html.Replace('</head>', "  $($tag.Trim())`n</head>")
+    }
     return ,$encoding.GetBytes($html)
 }
 
@@ -710,24 +806,35 @@ function Build-PatchedAsar {
     param(
         [Parameter(Mandatory = $true)][string]$OriginalPath,
         [Parameter(Mandatory = $true)][string]$OutputPath,
-        [string[]]$ExtraScriptTags = @()
+        [string[]]$ExtraScriptTags = @(),
+        [string[]]$ExtraStyleTags = @(),
+        [hashtable]$ExtraEntries = @{},
+        [switch]$IncludeChinesePatch
     )
-    Assert-PayloadIntegrity
+    if ($IncludeChinesePatch) { Assert-PayloadIntegrity }
     $header = Read-AsarHeader -Path $OriginalPath
     $originalDataLength = [int64]$header.ArchiveLength - [int64]$header.DataOffset
     $indexBytes = Read-AsarFileBytes -ArchivePath $OriginalPath -Header $header -InternalPath "AppFiles/index.html"
-    $patchedIndex = Build-PatchedIndex -OriginalBytes $indexBytes -ExtraScriptTags $ExtraScriptTags
+    $patchedIndex = Build-PatchedIndex -OriginalBytes $indexBytes -ExtraScriptTags $ExtraScriptTags -ExtraStyleTags $ExtraStyleTags -IncludeChinesePatch
 
     $appendItems = New-Object Collections.ArrayList
     [void]$appendItems.Add([pscustomobject]@{
         ArchivePath = "AppFiles/index.html"
         Bytes = $patchedIndex
     })
-    foreach ($payload in $Script:Manifest.payload) {
-        $source = Join-Path $Script:PatchDirectory ([string]$payload.source)
+    if ($IncludeChinesePatch) {
+        foreach ($payload in $Script:Manifest.payload) {
+            $source = Join-Path $Script:PatchDirectory ([string]$payload.source)
+            [void]$appendItems.Add([pscustomobject]@{
+                ArchivePath = [string]$payload.archivePath
+                Bytes = [IO.File]::ReadAllBytes($source)
+            })
+        }
+    }
+    foreach ($archivePath in $ExtraEntries.Keys) {
         [void]$appendItems.Add([pscustomobject]@{
-            ArchivePath = [string]$payload.archivePath
-            Bytes = [IO.File]::ReadAllBytes($source)
+            ArchivePath = [string]$archivePath
+            Bytes = [byte[]]$ExtraEntries[$archivePath]
         })
     }
 
@@ -931,11 +1038,33 @@ function Resolve-InstallSource {
     # patch. The new archive is then rebuilt from the pristine backup.
     if (-not $State -or [string]$State.status -ne "installed" -or
         -not $State.patchedSha256 -or $CurrentHash -ne ([string]$State.patchedSha256).ToUpperInvariant()) {
-        # Another Chinese patch may own the archive. When it left a byte-exact
-        # copy of the supported original next to app.asar, rebuild from that
-        # copy so the player does not have to verify game files manually.
+        # A neighboring original backup proves only that a pristine source is
+        # available; it does not prove that the active archive belongs to a
+        # recognized patch. Never overwrite an unknown MOD just because an
+        # app.asar.bak happens to match the supported original.
+        $thirdParty = Get-ThirdPartyPatchKind -AsarPath $AsarPath
+        $holdKeys = Get-HoldKeysFingerprint -AsarPath $AsarPath
+        if (-not $thirdParty -and -not $holdKeys) {
+            throw "Unsupported app.asar SHA-256: $CurrentHash. A verified neighboring backup cannot authorize overwriting an unknown archive; restore the original files first."
+        }
+        if ($holdKeys -and $State -and [string]$State.status -eq "installed" -and
+            $State.originalSha256 -and ([string]$State.originalSha256).ToUpperInvariant() -eq $originalHash -and
+            $State.backupPath -and (Test-Path -LiteralPath ([string]$State.backupPath) -PathType Leaf) -and
+            (Get-Sha256 -Path ([string]$State.backupPath)) -eq $originalHash) {
+            $activeHeader = $holdKeys.Header
+            $oldIndexMarker = "AD-ZH-CN-PATCH:$([string]$State.patchVersion)"
+            if ($holdKeys.IndexText.Contains($oldIndexMarker)) {
+                Assert-CompatibleOriginal -ResolvedGameRoot $ResolvedGameRoot -AsarPath ([string]$State.backupPath) -CurrentHash $originalHash
+                Write-Step "Detected a verified HoldKeys modification on top of this patch; rebuilding from the original backup and preserving HoldKeys."
+                return [pscustomobject]@{
+                    OriginalPath = [string]$State.backupPath
+                    BackupPath = [string]$State.backupPath
+                    IsUpgrade = $true
+                }
+            }
+        }
         $reclaimable = Find-ReclaimableOriginal -AsarPath $AsarPath -OriginalHash $originalHash
-        if ($reclaimable) {
+        if ($reclaimable -and ($thirdParty -or $holdKeys)) {
             Assert-CompatibleOriginal -ResolvedGameRoot $ResolvedGameRoot -AsarPath $reclaimable -CurrentHash $originalHash
             Write-Step "Detected another Chinese patch. Its backup is the supported original: $reclaimable"
             Write-Step "The new patch will be built from that verified original archive."
@@ -997,14 +1126,61 @@ function Resolve-InstallSource {
 function Replace-FileAtomically {
     param(
         [Parameter(Mandatory = $true)][string]$Replacement,
-        [Parameter(Mandatory = $true)][string]$Destination
+        [Parameter(Mandatory = $true)][string]$Destination,
+        [string]$RollbackPath
     )
     $directory = Split-Path -Parent $Destination
-    $rollback = Join-Path $directory (".ad-zh-rollback-{0}.asar" -f [Guid]::NewGuid().ToString("N"))
-    [IO.File]::Replace($Replacement, $Destination, $rollback, $true)
-    if (Test-Path -LiteralPath $rollback -PathType Leaf) {
-        Remove-Item -LiteralPath $rollback -Force
+    if (-not $RollbackPath) {
+        $RollbackPath = Join-Path $directory (".ad-zh-rollback-{0}.asar" -f [Guid]::NewGuid().ToString("N"))
     }
+    [IO.File]::Replace($Replacement, $Destination, $RollbackPath, $true)
+    return $RollbackPath
+}
+
+function Remove-RollbackFile {
+    param([string]$Path)
+    if ($Path -and (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        Remove-Item -LiteralPath $Path -Force
+    }
+}
+
+function Recover-PendingOperation {
+    param(
+        [Parameter(Mandatory = $true)][string]$ResolvedGameRoot,
+        [Parameter(Mandatory = $true)][object]$Pending
+    )
+    if (-not (Test-SamePath -Left ([string]$Pending.gameRoot) -Right $ResolvedGameRoot)) {
+        throw "A pending patch operation belongs to another game directory: $($Pending.gameRoot)"
+    }
+    $target = [string]$Pending.targetPath
+    if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
+        throw "The pending patch operation target is missing: $target"
+    }
+    $currentHash = Get-Sha256 -Path $target
+    $oldHash = ([string]$Pending.oldSha256).ToUpperInvariant()
+    $newHash = ([string]$Pending.newSha256).ToUpperInvariant()
+    if ($currentHash -eq $newHash) {
+        $recoveredState = $Pending.newState
+        if ([string]$Pending.operation -eq "uninstall") {
+            $recoveredState.status = "uninstalled"
+            $recoveredState.gameRoot = $ResolvedGameRoot
+        }
+        else {
+            $recoveredState.status = "installed"
+        }
+        Write-JsonFileAtomic -Value $recoveredState -Path $Script:StatePath
+        Remove-RollbackFile -Path ([string]$Pending.rollbackPath)
+        Clear-PendingOperation
+        Write-Step "Recovered a completed patch replacement from its pending record."
+        return
+    }
+    if ($currentHash -eq $oldHash) {
+        Remove-RollbackFile -Path ([string]$Pending.rollbackPath)
+        Clear-PendingOperation
+        Write-Step "Discarded an interrupted patch replacement; the previous archive is still active."
+        return
+    }
+    throw "Pending patch operation has an unexpected app.asar hash: $currentHash. Refusing to guess or overwrite."
 }
 
 function Show-Status {
@@ -1045,7 +1221,7 @@ function Show-Status {
     }
     catch { }
     $reclaimable = Find-ReclaimableOriginal -AsarPath $asarPath -OriginalHash $originalHash
-    if ($reclaimable) {
+    if ($reclaimable -and (Get-ThirdPartyPatchKind -AsarPath $asarPath)) {
         Write-Step "Status: another Simplified Chinese patch is installed; it left the supported original at $reclaimable."
         Write-Step "Run Install to rebuild this patch from that verified original archive."
         return
@@ -1131,7 +1307,20 @@ function Install-Patch {
                 Write-Step ("Preserving {0} existing user script tag(s) from the active index.html." -f $preservedScripts.Count)
             }
         }
-        Build-PatchedAsar -OriginalPath ([string]$installSource.OriginalPath) -OutputPath $temporary -ExtraScriptTags $preservedScripts
+        $holdKeys = Get-HoldKeysFingerprint -AsarPath $asarPath
+        $extraScripts = @($preservedScripts)
+        $extraStyles = @()
+        $extraEntries = @{}
+        if ($holdKeys) {
+            $extraScripts += $holdKeys.ScriptTag
+            $extraStyles += $holdKeys.StyleTag
+        $extraEntries["main.js"] = $holdKeys.MainBytes
+        $extraEntries["AppFiles/js/hold-keys-main.js"] = $holdKeys.Entries["AppFiles/js/hold-keys-main.js"]
+        $extraEntries["AppFiles/js/hold-keys.js"] = $holdKeys.Entries["AppFiles/js/hold-keys.js"]
+            $extraEntries["AppFiles/stylesheets/hold-keys.css"] = $holdKeys.Entries["AppFiles/stylesheets/hold-keys.css"]
+        }
+        Build-PatchedAsar -OriginalPath ([string]$installSource.OriginalPath) -OutputPath $temporary `
+            -ExtraScriptTags $extraScripts -ExtraStyleTags $extraStyles -ExtraEntries $extraEntries -IncludeChinesePatch
         Assert-PatchedAsar -Path $temporary
         $patchedHash = Get-Sha256 -Path $temporary
 
@@ -1146,11 +1335,23 @@ function Install-Patch {
             steamBuildId = [string]$Script:Manifest.game.buildId
             installedAt = [DateTime]::UtcNow.ToString("o")
         }
-        Write-JsonFileAtomic -Value $stateValue -Path $Script:StatePath
-        Replace-FileAtomically -Replacement $temporary -Destination $asarPath
+        $pending = [ordered]@{
+            schemaVersion = 1
+            operation = "install"
+            gameRoot = $ResolvedGameRoot
+            targetPath = $asarPath
+            oldSha256 = $currentHash
+            newSha256 = $patchedHash
+            rollbackPath = (Join-Path $resources (".ad-zh-rollback-{0}.asar" -f [Guid]::NewGuid().ToString("N")))
+            newState = $stateValue
+        }
+        Write-PendingOperation -Value $pending
+        $rollbackPath = Replace-FileAtomically -Replacement $temporary -Destination $asarPath -RollbackPath $pending.rollbackPath
         if ((Get-Sha256 -Path $asarPath) -ne $patchedHash) { throw "Installed archive failed final SHA-256 verification." }
         $stateValue.status = "installed"
         Write-JsonFileAtomic -Value $stateValue -Path $Script:StatePath
+        Remove-RollbackFile -Path $rollbackPath
+        Clear-PendingOperation
         Write-Step "Patch installed successfully. Original backup: $backupPath"
     }
     finally {
@@ -1207,8 +1408,16 @@ function Uninstall-Patch {
         Write-Step "The original archive is already active. Nothing to remove."
         return
     }
-    if (-not $State.patchedSha256 -or $currentHash -ne ([string]$State.patchedSha256).ToUpperInvariant()) {
-        throw "Current app.asar is not the archive installed by this patch. Steam may have updated it; refusing to overwrite."
+    $holdKeys = Get-HoldKeysFingerprint -AsarPath $asarPath
+    $hasVerifiedHoldKeysCombination = $false
+    if ($holdKeys -and $State.patchedSha256 -and $State.gameRoot -and
+        $holdKeys.IndexText.Contains("AD-ZH-CN-PATCH:$([string]$State.patchVersion)") -and
+        $State.originalSha256 -and ([string]$State.originalSha256).ToUpperInvariant() -eq $originalHash) {
+        $hasVerifiedHoldKeysCombination = $true
+    }
+    if (-not $hasVerifiedHoldKeysCombination -and
+        (-not $State.patchedSha256 -or $currentHash -ne ([string]$State.patchedSha256).ToUpperInvariant())) {
+        throw "Current app.asar is not the archive installed by this patch. Steam may have updated it or contains an unverified MOD; refusing to overwrite."
     }
     $backupPath = [string]$State.backupPath
     if (-not (Test-Path -LiteralPath $backupPath -PathType Leaf) -or (Get-Sha256 -Path $backupPath) -ne $originalHash) {
@@ -1221,11 +1430,38 @@ function Uninstall-Patch {
 
     $temporary = Join-Path $resources (".app.asar.restore.{0}.tmp" -f [Guid]::NewGuid().ToString("N"))
     try {
-        [IO.File]::Copy($backupPath, $temporary, $false)
-        if ((Get-Sha256 -Path $temporary) -ne $originalHash) { throw "Restore copy failed SHA-256 verification." }
-        Read-AsarHeader -Path $temporary | Out-Null
-        Replace-FileAtomically -Replacement $temporary -Destination $asarPath
-        if ((Get-Sha256 -Path $asarPath) -ne $originalHash) { throw "Restored archive failed final SHA-256 verification." }
+        if ($hasVerifiedHoldKeysCombination) {
+            Build-PatchedAsar -OriginalPath $backupPath -OutputPath $temporary `
+                -ExtraScriptTags @($holdKeys.ScriptTag) -ExtraStyleTags @($holdKeys.StyleTag) `
+                -ExtraEntries @{
+                    "main.js" = $holdKeys.MainBytes
+                    "AppFiles/js/hold-keys-main.js" = $holdKeys.Entries["AppFiles/js/hold-keys-main.js"]
+                    "AppFiles/js/hold-keys.js" = $holdKeys.Entries["AppFiles/js/hold-keys.js"]
+                    "AppFiles/stylesheets/hold-keys.css" = $holdKeys.Entries["AppFiles/stylesheets/hold-keys.css"]
+                }
+        }
+        else {
+            [IO.File]::Copy($backupPath, $temporary, $false)
+        }
+        if ($hasVerifiedHoldKeysCombination) {
+            Read-AsarHeader -Path $temporary | Out-Null
+        }
+        elseif ((Get-Sha256 -Path $temporary) -ne $originalHash) { throw "Restore copy failed SHA-256 verification." }
+        $restoreHash = Get-Sha256 -Path $temporary
+        $pending = [ordered]@{
+            schemaVersion = 1
+            operation = "uninstall"
+            gameRoot = $ResolvedGameRoot
+            targetPath = $asarPath
+            oldSha256 = $currentHash
+            newSha256 = $restoreHash
+            rollbackPath = (Join-Path $resources (".ad-zh-rollback-{0}.asar" -f [Guid]::NewGuid().ToString("N")))
+            newState = $State
+        }
+        Write-PendingOperation -Value $pending
+        $rollbackPath = Replace-FileAtomically -Replacement $temporary -Destination $asarPath -RollbackPath $pending.rollbackPath
+        if ((Get-Sha256 -Path $asarPath) -ne $restoreHash) { throw "Restored archive failed final SHA-256 verification." }
+
         $State.status = "uninstalled"
         $State.gameRoot = $ResolvedGameRoot
         $uninstalledAt = [DateTime]::UtcNow.ToString("o")
@@ -1236,6 +1472,8 @@ function Uninstall-Patch {
             $State | Add-Member -MemberType NoteProperty -Name "uninstalledAt" -Value $uninstalledAt
         }
         Write-JsonFileAtomic -Value $State -Path $Script:StatePath
+        Remove-RollbackFile -Path $rollbackPath
+        Clear-PendingOperation
         Write-Step "Patch removed successfully. The original archive was restored byte-for-byte."
     }
     finally {
@@ -1244,13 +1482,19 @@ function Uninstall-Patch {
 }
 
 try {
+    if ($Action -ne "Check") { Enter-PatchOperation }
     $Script:Manifest = Read-JsonFile -Path $Script:ManifestPath
     if ([string]$Script:Manifest.patchVersion -ne $Script:SupportedManifestVersion) {
         throw "Unsupported patch manifest version."
     }
     $state = Get-ExistingState
+    $pending = Get-PendingOperation
     $resolvedRoot = Resolve-GameInstallation -RequestedRoot $GameRoot -State $state `
         -AllowInteractiveSelection:$Interactive
+    if ($pending -and $Action -ne "Check") {
+        Recover-PendingOperation -ResolvedGameRoot $resolvedRoot -Pending $pending
+        $state = Get-ExistingState
+    }
     if ($Interactive) {
         Write-Step "Selected game directory: $resolvedRoot"
         if ($Action -eq "Install") {
@@ -1272,5 +1516,9 @@ catch {
     if ($env:AD_ZH_DEBUG -eq "1") {
         Write-Host $_.ScriptStackTrace -ForegroundColor DarkGray
     }
+    if ($Action -ne "Check") { try { Exit-PatchOperation } catch { } }
     exit 1
+}
+finally {
+    if ($Action -ne "Check") { try { Exit-PatchOperation } catch { } }
 }

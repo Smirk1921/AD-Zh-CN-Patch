@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "patchVersion": "0.3.15",
+  "patchVersion": "0.3.16",
   "displayName": "Antimatter Dimensions Simplified Chinese Patch",
-  "indexMarker": "AD-ZH-CN-PATCH:0.3.15",
+  "indexMarker": "AD-ZH-CN-PATCH:0.3.16",
   "game": {
     "appId": "1399720",
     "buildId": "16370635",
@@ -16,9 +16,9 @@
     "parseErrors": 0,
     "alignedScriptPairs": 4283,
     "alignedTemplatePairs": 932,
-    "exactEntries": 4816,
-    "patternEntries": 1084,
-    "fragmentEntries": 17,
+    "exactEntries": 5722,
+    "patternEntries": 1558,
+    "fragmentEntries": 32,
     "newsOnlyExactEntries": 1412,
     "newsOnlyPatternEntries": 57,
     "conflictsSkipped": 75,
@@ -30,18 +30,31 @@
     "unsafePatternsSkipped": 0,
     "runtimeEquivalentPatternsSkipped": 5
   },
+  "compat": {
+    "holdKeys": [
+      {
+        "marker": "AD-HOLDKEYS-MOD:1.3.0",
+        "mainSha256": "9DE4C04D79F367C48848B78E0907831C191331D7B037C53011E049CE69A2A1AD",
+        "payload": {
+          "AppFiles/js/hold-keys-main.js": "7371426000111FDA4B4B334663F0A8A1E4BB9F1B9DF5B1268852F72CA3B45AEF",
+          "AppFiles/js/hold-keys.js": "E52CC05E72B681B86DA19C18B0925B0642E16FF5732D0CC308E4997878BD66AC",
+          "AppFiles/stylesheets/hold-keys.css": "B019DFD3F35DED37309BAEE5CDAAC6FDD73A480B58479CAC1D38F3E88A353419"
+        }
+      }
+    ]
+  },
   "payload": [
     {
       "source": "payload\\zh-cn-catalog.js",
       "archivePath": "AppFiles/js/zh-cn-catalog.js",
-      "size": 1576534,
-      "sha256": "4B4966BC8A91E054827EE4F415708122ECADD727569ABAB7745069C93005EF77"
+      "size": 1577938,
+      "sha256": "1F302FA90D07C3CCDB13143E7FFE9CA16A31D9016EC95B48BEB68F8F8CDEF1F4"
     },
     {
       "source": "payload\\zh-cn-runtime.js",
       "archivePath": "AppFiles/js/zh-cn-runtime.js",
-      "size": 48697,
-      "sha256": "B6B8D7C44A438CD4C42E26716DE1093B744061B606BAAB216C9A35D96A21A526"
+      "size": 49509,
+      "sha256": "918AB00E5A1A3387A25B8001360AFC8FB7E2DDBBD746866BDB47B07B00C6396A"
     },
     {
       "source": "payload\\zh-cn.css",
